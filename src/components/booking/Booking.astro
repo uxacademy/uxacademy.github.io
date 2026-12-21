@@ -1,14 +1,14 @@
 ---
 import './Button.css';
-import { Check, Ticket, AudioLines, ArrowRight, RotateCcw, CalendarDays } from '@lucide/astro';
+import { Check, Ticket, X, ArrowRight, RotateCcw, CalendarDays } from '@lucide/astro';
 ---
 <div class="pair">
   {[false,true].map(after => (
     <figure>
-      <figcaption class="note">{after ? 'แบบ B' : 'แบบ A'}</figcaption>
+      <figcaption class="note"><span class:list={['mark',{ok:after}]} role="img" aria-label={after ? 'ถูก' : 'ผิด'}>{after ? <Check aria-hidden="true"/> : <X aria-hidden="true"/>}</span>{after ? 'B · AI ที่เข้าใจ UX' : 'A · AI ไม่สนใจ UX'}</figcaption>
       <div class="receipt ss-stage">
-        <div class="top"><AudioLines aria-hidden="true"/> บัตรคอนเสิร์ต <small>ตัวอย่าง</small></div>
         <div class="stage" aria-live="polite" aria-atomic="true">
+          <button class="close" data-to="home" aria-label="ปิด"><X aria-hidden="true"/></button>
           <div data-view="start">
             <div class="check"><Check aria-hidden="true"/></div>
             <strong>{after ? 'จองบัตรสำเร็จ 1 ใบ' : 'ส่งข้อมูลเรียบร้อย'}</strong>
@@ -16,13 +16,13 @@ import { Check, Ticket, AudioLines, ArrowRight, RotateCcw, CalendarDays } from '
             <p class="hint">{after ? 'ปิดหน้านี้ได้ เปิดบัตรอีกครั้งที่ “บัตรของฉัน”' : 'หมายเลขรายการ CT–024'}</p>
             <button class="ss-button" data-to={after?'ticket':'home'}>{after ? 'ดูบัตร CT–024' : 'ตกลง'}{after && <ArrowRight aria-hidden="true"/>}</button>
           </div>
-          {!after && <div data-view="home" hidden>
+          <div data-view="home" hidden>
             <div class="check"><CalendarDays aria-hidden="true"/></div>
             <strong>คอนเสิร์ตเดือนมีนาคม</strong>
             <p>เลือกดูงานที่คุณสนใจ</p>
             <p class="hint">กลับมาที่หน้าแรกแล้ว</p>
             <button class="ss-button" data-to="ticket"><Ticket aria-hidden="true"/> บัตรของฉัน</button>
-          </div>}
+          </div>
           <div data-view="ticket" hidden>
             <div class="stub"><Ticket aria-hidden="true"/> บัตรของฉัน · 1 ใบ
               <strong>CT–024</strong>
@@ -54,6 +54,7 @@ import { Check, Ticket, AudioLines, ArrowRight, RotateCcw, CalendarDays } from '
     for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-to]')) {
       button.onclick = () => {
         stage.classList.add('playing');
+        stage.dataset.at = button.dataset.to; // หน้าแรกไม่ใช่หน้าต่างยืนยัน จึงไม่มีปุ่มปิด
         for (const view of views) view.hidden = view.dataset.view !== button.dataset.to;
         stage.querySelector<HTMLButtonElement>('[data-view]:not([hidden]) button')?.focus({preventScroll:true});
       };
@@ -64,17 +65,22 @@ import { Check, Ticket, AudioLines, ArrowRight, RotateCcw, CalendarDays } from '
   .pair,.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
   .pair{max-width:936px;margin:38px auto}
   figure{margin:0}
-  figcaption{font-size:24px;margin-bottom:10px}
+  figcaption{font-size:24px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--coral);color:var(--navy)}
+  .mark.ok{background:var(--mint)}
+  .mark :global(svg){width:20px;height:20px;stroke-width:3}
   .receipt{background:white;border-radius:21px;box-shadow:0 2px 4px #002a4a0a,0 16px 36px -16px #002a4a30;font-size:16px;line-height:1.55}
-  .top{background:var(--navy);color:white;display:flex;gap:9px;align-items:center;padding:18px 20px;border-radius:20px 20px 0 0;font-weight:600}
-  .top :global(svg){color:var(--mint)}
-  small{margin-left:auto;font-weight:400;font-size:14px}
-  [data-view]:not([hidden]){display:flex;align-items:center;flex-direction:column;text-align:center;min-height:270px;padding:20px;gap:8px}
+  .stage{position:relative}
+  .close{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--navy);cursor:pointer}
+  .close:hover{background:var(--sky-t)}
+  .close :global(svg){width:24px;height:24px}
+  .stage[data-at=home] .close{visibility:hidden}
+  [data-view]:not([hidden]){display:flex;align-items:center;flex-direction:column;text-align:center;min-height:320px;padding:44px 20px 20px;gap:8px}
   .check{background:var(--mint-t);border-radius:50%;display:grid;place-items:center;width:44px;height:44px;margin-bottom:2px}
   .check :global(svg){width:24px;height:24px;stroke-width:2.6}
   strong{font-size:25px;line-height:1.4;display:block}
   .hint{color:#435869;font-size:16px;margin-bottom:8px}
-  .stub{background:var(--honey-t);width:100%;padding:16px;border-radius:12px}
+  .stub{background:var(--honey-t);width:100%;padding:16px;border-radius:12px;margin-top:8px}
   .stub strong{font-size:32px;padding:6px 0;border-bottom:2px dashed #002a4a52;margin-bottom:10px}
   .ss-button{--ss-radius-sm:12px;--ss-surface:var(--navy);--ss-text-strong:white;--ss-button-height:50px;font:600 17px var(--body);margin-top:auto;width:100%;width:round(down,100%,2px);cursor:pointer;border:none}
   .ss-button:hover{background:#114b69}
@@ -82,13 +88,12 @@ import { Check, Ticket, AudioLines, ArrowRight, RotateCcw, CalendarDays } from '
   .compare{text-align:center;max-width:936px;margin:auto}
   .compare .note{font-size:clamp(24px,2.5vw,32px);line-height:1.5}
   .diff,.compare details p{text-align:left}
-  .diff{margin-block:24px}.compare details p+p{margin-top:12px}.diff p+p{margin-top:0}
+  .diff{margin-block:24px}.compare details p+p{margin-top:12px}.compare details .diff p+p{margin-top:0}
   .diff b{display:block;font-size:22px}
   @media(max-width:740px){.pair{gap:16px}figcaption{font-size:20px;margin-bottom:4px}.pair,.diff{grid-template-columns:1fr;max-width:440px;margin-inline:auto}}
   @media(max-width:740px) and (max-height:760px){
     .pair{gap:12px}
-    .top{padding:10px 16px}
-    [data-view]:not([hidden]){min-height:222px;padding:14px 16px;gap:5px}
+    [data-view]:not([hidden]){min-height:250px;padding:40px 16px 14px;gap:5px}
     .check{width:34px;height:34px}
     .check :global(svg){width:20px;height:20px}
     strong{font-size:22px}
