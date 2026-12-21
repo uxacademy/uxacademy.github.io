@@ -52,11 +52,12 @@ import { workshops } from '../data/workshops';
   .cards .coral{--tint:var(--coral-t)}
   .cards .sky{--tint:var(--sky-t)}
   .cover{container-type:inline-size;position:relative;align-self:start;color:var(--ink)}
-  .cover img{width:100%}
-  .cover div{position:absolute;inset:71% 9.375% auto}
-  .cover h2{font:700 6cqi/1.1 Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
-  .coral .cover h2{font-size:5.15cqi}
-  .cover p{margin-top:3.2cqi;font:400 max(14px,4cqi)/1.3 Arial,sans-serif}
+  /* รูปปกมีขอบว่าง 28.5/640 รอบเส้นกรอบ ขยายรูปให้เส้นกรอบชนขอบคอลัมน์พอดี */
+  .cover img{width:109.78%;max-width:none;margin:-4.89%}
+  .cover div{position:absolute;inset:72.6% 5.4% auto}
+  .cover h2{font:700 6.59cqi/1.1 Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+  .coral .cover h2{font-size:5.65cqi}
+  .cover p{margin-top:3.5cqi;font:400 max(14px,4.39cqi)/1.3 Arial,sans-serif}
   .cards li>div{padding-block:18px;border-top:1px solid var(--line)}
   .cards h3{font:600 14px/1.5 var(--body);letter-spacing:.06em;margin-bottom:6px}
   .cards li>.intro{border:0;padding-block:24px 22px;font-size:18px}
