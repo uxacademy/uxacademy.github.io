@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#292526" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <title>Sky เล่าเรื่องหลังจองบัตรให้ Coral ฟังและจดบันทึก</title>
+  <path stroke="#69B6D1" opacity=".42" stroke-width="8" d="M26 217Q58 214 100 218M255 218L333 217"/>
+  <g id="sky-think" transform="translate(64 79) scale(0.71 0.71)" color="#292526" stroke-width="8"><path d="M-18 120L-22 189L-34 192M19 120Q26 153 25 191L37 192M33 57L66 81L94 43M-33 61L-55 98L30 100"/><path d="M-33 120L-34 44Q0 40 33 44L36 121Q2 124 -33 120Z" fill="#FAF7F6" stroke="currentColor" stroke-width="8"/><circle cx="3" cy="66" r="7" stroke="none" fill="#69B6D1"/><circle cx="14" cy="58" r="4" stroke="none" fill="#69B6D1"/><g transform="rotate(-9)"><path d="M-6 -33C-43 -34 -47 22 -11 31C38 44 49 -40 -6 -33Z" fill="#FAF7F6"/><path d="M-54 -14Q-29 -12 -21 -28Q18 -65 34 -14L52 2L29 -6L19 -25Q-3 -9 -29 -11Z" fill="#292526"/><circle cx="9" cy="-2" r="6" stroke="none" fill="#292526"/></g></g>
+  <g id="coral-listen" transform="translate(294 80) scale(0.71 0.71)" color="#292526" stroke-width="8"><path d="M-18 120L-22 189L-34 192M19 120Q26 153 25 191L37 192M-33 59L-78 95M33 58L54 102L-48 121"/><path d="M-33 120L-34 44Q0 40 33 44L36 121Q2 124 -33 120Z" fill="#FAF7F6" stroke="currentColor" stroke-width="8"/><circle cx="3" cy="66" r="7" stroke="none" fill="#FF7154"/><circle cx="3" cy="85" r="5" stroke="none" fill="#FF7154"/><g transform="rotate(-12)"><path d="M-6 -33C-43 -34 -47 22 -11 31C38 44 49 -40 -6 -33Z" fill="#FAF7F6"/><path d="M-47 -20L45 -28M-28 -25L-28 -49L24 -57L30 -29Z" fill="#292526"/><circle cx="3" cy="-5" r="6" stroke="none" fill="#292526"/><circle cx="4" cy="15" r="6" stroke="none" fill="#292526"/></g></g>
+  <g id="phone" transform="translate(116 88) rotate(-12)"><rect width="23" height="41" rx="4" fill="#69B6D1"/><circle cx="6" cy="6" r="1"/></g>
+  <g id="notes" transform="translate(210 130) rotate(12)"><path d="M0 0H50V60L1 62Z" fill="white"/><path d="M9 -4V4M22 -4V4M36 -4V4M10 18L36 17M10 29H30M11 40L24 39" stroke-width="2"/><path d="M27 41L50 3L57 7L35 44L26 49Z" fill="#FF7154"/></g>
+  <g id="story"><path fill="white" d="M107 52C85 10 154 9 185 10C276 5 278 79 201 78Q156 82 127 64L105 68L114 60Z"/>
+  <path stroke="#69B6D1" stroke-width="6" d="M119 43L127 52L144 30"/>
+  <g transform="translate(154 31) rotate(-5) scale(0.68)" stroke-width="3">
+    <path fill="#F6BD50" d="M0 0Q45 -2 85 0V15C72 15 74 31 85 31L84 47L0 46V30C11 29 13 16 0 15Z"/>
+    <path d="M62 3V44" stroke-dasharray="4 6"/>
+    <path d="M27 29V14L46 10V26"/><g fill="#292526"><ellipse cx="22" cy="31" rx="5" ry="4"/><ellipse cx="41" cy="28" rx="5" ry="4"/></g>
+  </g>
+  <path d="M227 26Q229 13 240 19Q251 26 236 35L235 39M235 48V49" stroke="#FF7154" stroke-width="4" transform="translate(-7 9)"/>
+  </g>
+</svg>

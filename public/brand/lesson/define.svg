@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#292526" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <title>Coral เชื่อมการกดซ้ำและข้อความถามเข้ากับข้อสงสัยเรื่องบัตร</title>
+  <path stroke="#FF7154" opacity=".35" stroke-width="8" d="M35 218Q69 215 118 218"/>
+  <g id="coral-think" transform="translate(74 76) scale(0.73 0.73)" color="#292526" stroke-width="8"><path d="M-18 120L-22 189L-34 192M19 120Q26 153 25 191L37 192"/><path d="M-33 120L-34 44Q0 40 33 44L36 121Q2 124 -33 120Z" fill="#FAF7F6" stroke="currentColor" stroke-width="8"/><circle cx="3" cy="66" r="7" stroke="none" fill="#FF7154"/><circle cx="3" cy="85" r="5" stroke="none" fill="#FF7154"/><g transform="rotate(12)"><path d="M-6 -33C-43 -34 -47 22 -11 31C38 44 49 -40 -6 -33Z" fill="#FAF7F6"/><path d="M-47 -20L45 -28M-28 -25L-28 -49L24 -57L30 -29Z" fill="#292526"/><circle cx="3" cy="-5" r="6" stroke="none" fill="#292526"/><circle cx="4" cy="15" r="6" stroke="none" fill="#292526"/></g><path d="M-33 56L-54 96L12 105M33 56L60 88L21 30"/></g>
+  <g id="repeat" transform="translate(142 28) rotate(-7)">
+  <path fill="#BCE3EF" d="M0 0L70 1L69 65L0 64Z"/>
+  <path d="M18 32C14 12 47 5 53 26L44 22M53 26L56 15M53 36C51 58 20 56 18 39L15 49M18 39L27 42"/>
+  </g>
+  <g id="message" transform="translate(264 19) rotate(6)"><path fill="#BCE3EF" d="M0 0H73L71 65L-1 63Z"/><path d="M24 13Q61 8 57 33Q57 44 36 44L21 52L23 43C6 40 9 15 24 13Z" fill="white"/><path stroke-width="5" d="M25 29H26M35 29H36M45 29H46"/></g>
+  <path stroke="#FF7154" d="M177 100Q182 124 217 124L207 116M217 124L205 132M296 99Q283 125 251 124L263 113M251 124L265 130"/>
+  <g id="hypothesis">
+  <g transform="translate(164 161) rotate(-6) scale(1.03)" stroke-width="3">
+    <path fill="#F6BD50" d="M0 0Q45 -2 85 0V15C72 15 74 31 85 31L84 47L0 46V30C11 29 13 16 0 15Z"/>
+    <path d="M62 3V44" stroke-dasharray="4 6"/>
+    <path d="M27 29V14L46 10V26"/><g fill="#292526"><ellipse cx="22" cy="31" rx="5" ry="4"/><ellipse cx="41" cy="28" rx="5" ry="4"/></g>
+  </g>
+  <path stroke="#FF7154" stroke-width="7" d="M269 159C268 126 324 130 307 158C301 168 288 166 289 182M289 197V199"/>
+  </g>
+</svg>

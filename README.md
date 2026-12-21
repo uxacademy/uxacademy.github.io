@@ -1,3 +1,54 @@
-# uxacademy.github.io
+# uxacademy.in.th (Astro)
 
-All information about UXAcademy and blog knowledge
+เว็บ UX Academy ภาษาไทย สร้างแบบ static ด้วย Astro + TypeScript
+เว็บ Jekyll เดิมเก็บไว้ที่ branch `jekyll`
+
+## เปิดดูในเครื่อง
+
+```bash
+npm install
+npm run dev
+npm run build    # ตรวจ type แล้ว build ลง dist/
+npm test         # ตรวจ dist: URL ที่ต้องคงไว้ + ลิงก์ภายในเสีย
+npm run preview  # เปิด dist/ ดูเหมือนเว็บจริง
+```
+
+## แก้ข้อมูลที่ไหน
+
+| เรื่อง | ไฟล์ |
+| --- | --- |
+| การ์ดเวิร์กช็อป 3 รายการและภาพ Many Minds | `src/data/workshops.ts` และ `public/brand/courses/many/` |
+| บทความและภาพแรกจากฟีด Medium | `src/data/articles.ts` และ `public/images/medium/` |
+| LINE อีเมล เมนู ลิงก์ Medium | `src/data/site.ts` |
+| ปุ่มติดต่อและข้อความตัวอย่าง | `src/components/Inquiry.astro`, `src/pages/contact.astro`, `src/pages/workshop.astro` |
+| ภาพเปิดเรื่องและภาพบทเรียน 10 ภาพ | `public/brand/lesson/` และ `src/components/LessonArt.astro` |
+| หน้าจอจองบัตรและเฉลย | `src/components/booking/Booking.astro` |
+| แผนภาพศัพท์และตัวอย่างเครื่องมือ | `src/pages/index.astro` และ `src/components/Toolbox.astro` |
+| บทความเดิมปี 2557–2558 | `src/content/posts/*.md` |
+| สี ฟอนต์ สไตล์กลาง | `src/styles/global.css` |
+| โลโก้ ตัวละคร ฟอนต์ (คัดลอกจาก Brand Book) | `public/brand/`, `public/fonts/` |
+
+## แผนรักษา URL เดิม
+
+| URL เดิม | สถานะในเว็บใหม่ |
+| --- | --- |
+| `/` | หน้า Home ใหม่ |
+| `/#course` | ยังกระโดดได้ ไปที่ส่วน “เราช่วยคุณได้อย่างไร” ซึ่งมีลิงก์ไป `/workshop/` |
+| `/blog/` | หน้า Blog ใหม่ นำด้วยบทความ Medium ต่อด้วยคลังเดิม 10 เรื่องแรก |
+| `/blog/page2/` | คงไว้ แสดงคลังเดิมเรื่องที่ 11–17 |
+| `/feed.xml` | คงไว้ สร้างจากบทความคลังเดิม 10 เรื่องล่าสุด |
+| บทความ 17 เรื่อง เช่น `/study/2015/04/01/question-as-ux/` | คง URL เดิมทุกเรื่อง สร้างจาก `src/content/posts` ด้วยสูตร `/:categories/:year/:month/:day/:title/` (`src/data/legacy.ts`) ไม่ redirect ไปหน้าแรก |
+| `/cert/*.pdf`, `/assets/*`, `/images/blog/*` | คง path เดิมใน `public/` |
+| `/sitemap.xml` (เดิม 404) | สร้างใหม่เป็น `/sitemap-index.xml` |
+| `/live.html`, `/live-admin.html`, `/table.html`, `/schedule.json` | ลบตามที่ตกลง จะตอบ 404 |
+| รูปเก่าของหน้า Home เดิมใน `/images/` | ลบ เหลือเฉพาะรูปที่บทความอ้างถึง |
+
+ก่อนเปิดจริง: ดู Search Console หา URL ที่ตกหล่น ตรวจ `blog.uxacademy.in.th` และทดสอบ 200/404 หลัง deploy
+
+## ยังไม่ได้ทำ
+
+- ยังไม่ deploy และยังไม่มี GitHub Actions สำหรับ build Astro ขึ้น GitHub Pages (Pages เดิม build ด้วย Jekyll)
+- LINE ใช้ @uxacademy ปุ่มเปิดลิงก์ตรง ส่วน QR ใช้ https://lin.ee/ObX8Per ของบัญชีเดียวกัน หากเปลี่ยนบัญชี ให้ปรับ LINE_ID ใน `src/data/site.ts` พร้อมภาพ `public/images/line-uxacademy.png`
+- ข้อมูลรอบ สถานที่ และราคาจะอยู่ที่หน้าของแต่ละหลักสูตรในอนาคต
+
+[ภาพหน้าแรก ผลทดสอบ และบันทึกรีวิว](docs/review/README.md)

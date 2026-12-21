@@ -1,0 +1,101 @@
+---
+import './Button.css';
+import { Check, Ticket, AudioLines, ArrowRight, RotateCcw, CalendarDays } from '@lucide/astro';
+---
+<div class="pair">
+  {[false,true].map(after => (
+    <figure>
+      <figcaption class="note">{after ? 'แบบ B' : 'แบบ A'}</figcaption>
+      <div class="receipt ss-stage">
+        <div class="top"><AudioLines aria-hidden="true"/> บัตรคอนเสิร์ต <small>ตัวอย่าง</small></div>
+        <div class="stage" aria-live="polite" aria-atomic="true">
+          <div data-view="start">
+            <div class="check"><Check aria-hidden="true"/></div>
+            <strong>{after ? 'จองบัตรสำเร็จ 1 ใบ' : 'ส่งข้อมูลเรียบร้อย'}</strong>
+            <p>{after ? 'เสาร์ 6 มี.ค. 2570 · 19.00 น.' : 'ขอบคุณสำหรับการทำรายการ'}</p>
+            <p class="hint">{after ? 'ปิดหน้านี้ได้ เปิดบัตรอีกครั้งที่ “บัตรของฉัน”' : 'หมายเลขรายการ CT–024'}</p>
+            <button class="ss-button" data-to={after?'ticket':'home'}>{after ? 'ดูบัตร CT–024' : 'ตกลง'}{after && <ArrowRight aria-hidden="true"/>}</button>
+          </div>
+          {!after && <div data-view="home" hidden>
+            <div class="check"><CalendarDays aria-hidden="true"/></div>
+            <strong>คอนเสิร์ตเดือนมีนาคม</strong>
+            <p>เลือกดูงานที่คุณสนใจ</p>
+            <p class="hint">กลับมาที่หน้าแรกแล้ว</p>
+            <button class="ss-button" data-to="ticket"><Ticket aria-hidden="true"/> บัตรของฉัน</button>
+          </div>}
+          <div data-view="ticket" hidden>
+            <div class="stub"><Ticket aria-hidden="true"/> บัตรของฉัน · 1 ใบ
+              <strong>CT–024</strong>
+              เสาร์ 6 มี.ค. 2570 · 19.00 น.
+            </div>
+            <p class="hint">บัตรจำลอง ใช้เข้างานไม่ได้</p>
+            <button class="ss-button" data-to="start"><RotateCcw aria-hidden="true"/> ลองอีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </figure>
+  ))}
+</div>
+<div class="compare">
+  <p class="note">ข้อความไหนยืนยันว่าได้บัตรแล้ว?<br/>ถ้าปิดหน้านี้ไป วันงานจะหาบัตรจากไหน?</p>
+  <details>
+    <summary>ทำไมลูกค้าอาจลังเลที่จะกด “ตกลง”?</summary>
+    <div class="diff">
+      <p><b>A · แจ้งว่าส่งข้อมูลแล้ว</b>ในร่างแรกจาก AI เครื่องหมายถูกบอกว่าส่งข้อมูลแล้ว แต่ยังไม่บอกว่าได้บัตรไหม กด “ตกลง” แล้วต้องหาทางไปดูบัตรเอง</p>
+      <p><b>B · ยืนยันการจองและบอกทางไปดูบัตร</b>เห็นจำนวนบัตรและวันเวลา ตรวจรอบได้ทันที ชื่อปุ่มบอกทางไปดูบัตร และรู้ว่าจะกลับมาหาที่ไหน</p>
+    </div>
+    <p>ระบบจองบัตรสำเร็จทั้งสองกรณี แต่มีเพียงแบบ B ที่บอกผู้จองทันทีว่าได้บัตรแล้ว ลองนับว่าต้องกดกี่ครั้งกว่าจะเห็นบัตร ตัวอย่างนี้ไม่มีปุ่มจองซ้ำ เราจึงยังสรุปไม่ได้ว่าแบบไหนช่วยลดการจองซ้ำ</p>
+    <p>ถ้ายังรอผล ควรบอกตามจริง เช่น “กำลังตรวจสอบการจอง ดูผลได้ที่บัตรของฉัน”</p>
+  </details>
+</div>
+<script>
+  for (const stage of document.querySelectorAll<HTMLElement>('.stage')) {
+    const views = stage.querySelectorAll<HTMLElement>('[data-view]');
+    for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-to]')) {
+      button.onclick = () => {
+        stage.classList.add('playing');
+        for (const view of views) view.hidden = view.dataset.view !== button.dataset.to;
+        stage.querySelector<HTMLButtonElement>('[data-view]:not([hidden]) button')?.focus({preventScroll:true});
+      };
+    }
+  }
+</script>
+<style>
+  .pair,.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+  .pair{max-width:936px;margin:38px auto}
+  figure{margin:0}
+  figcaption{font-size:24px;margin-bottom:10px}
+  .receipt{background:white;border-radius:21px;box-shadow:0 2px 4px #002a4a0a,0 16px 36px -16px #002a4a30;font-size:16px;line-height:1.55}
+  .top{background:var(--navy);color:white;display:flex;gap:9px;align-items:center;padding:18px 20px;border-radius:20px 20px 0 0;font-weight:600}
+  .top :global(svg){color:var(--mint)}
+  small{margin-left:auto;font-weight:400;font-size:14px}
+  [data-view]:not([hidden]){display:flex;align-items:center;flex-direction:column;text-align:center;min-height:270px;padding:20px;gap:8px}
+  .check{background:var(--mint-t);border-radius:50%;display:grid;place-items:center;width:44px;height:44px;margin-bottom:2px}
+  .check :global(svg){width:24px;height:24px;stroke-width:2.6}
+  strong{font-size:25px;line-height:1.4;display:block}
+  .hint{color:#435869;font-size:16px;margin-bottom:8px}
+  .stub{background:var(--honey-t);width:100%;padding:16px;border-radius:12px}
+  .stub strong{font-size:32px;padding:6px 0;border-bottom:2px dashed #002a4a52;margin-bottom:10px}
+  .ss-button{--ss-radius-sm:12px;--ss-surface:var(--navy);--ss-text-strong:white;--ss-button-height:50px;font:600 17px var(--body);margin-top:auto;width:100%;width:round(down,100%,2px);cursor:pointer;border:none}
+  .ss-button:hover{background:#114b69}
+  .ss-button:active{transform:scale(.98)}
+  .compare{text-align:center;max-width:936px;margin:auto}
+  .compare .note{font-size:clamp(24px,2.5vw,32px);line-height:1.5}
+  .diff,.compare details p{text-align:left}
+  .diff{margin-block:24px}.compare details p+p{margin-top:12px}.diff p+p{margin-top:0}
+  .diff b{display:block;font-size:22px}
+  @media(max-width:740px){.pair{gap:16px}figcaption{font-size:20px;margin-bottom:4px}.pair,.diff{grid-template-columns:1fr;max-width:440px;margin-inline:auto}}
+  @media(max-width:740px) and (max-height:760px){
+    .pair{gap:12px}
+    .top{padding:10px 16px}
+    [data-view]:not([hidden]){min-height:222px;padding:14px 16px;gap:5px}
+    .check{width:34px;height:34px}
+    .check :global(svg){width:20px;height:20px}
+    strong{font-size:22px}
+    .stub{padding:8px}
+    .stub strong{font-size:24px;padding:2px 0}
+    .ss-button{--ss-button-height:46px}
+  }
+  @media(prefers-reduced-motion:no-preference){.stage.playing [data-view]:not([hidden]){animation:enter .24s ease-out}}
+  @keyframes enter{from{opacity:0;transform:translateY(6px)}}
+</style>

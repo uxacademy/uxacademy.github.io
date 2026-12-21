@@ -1,0 +1,16 @@
+---
+import { LINE_ID, LINE_URL } from '../data/site';
+---
+<aside aria-label="เพิ่มเพื่อนใน LINE">
+  <a href={LINE_URL} target="_blank" rel="noopener">
+    <img src="/images/line-uxacademy.png" width="180" height="180" alt="QR Code เพิ่มเพื่อน UX Academy ใน LINE" />
+    <span>สแกนเพื่อเพิ่มเพื่อนใน LINE<br/><strong>{LINE_ID}</strong></span>
+  </a>
+</aside>
+<style>
+  aside{margin-top:48px;display:flex;justify-content:center}
+  a{display:flex;align-items:center;gap:24px;text-decoration:none}
+  img{background:white;padding:10px;width:200px}
+  strong{font-size:24px;text-decoration:underline;text-underline-offset:5px}
+  @media(max-width:640px){aside{display:none}}
+</style>

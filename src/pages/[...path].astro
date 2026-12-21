@@ -1,0 +1,36 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { legacyPosts, thaiDate } from '../data/legacy';
+
+export async function getStaticPaths() {
+  return (await legacyPosts()).map(p => ({ params: { path: p.path }, props: p }));
+}
+const { post, title, date, author } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={`${title} | UX Academy`} description={`บทความจากคลังเดิมของ UX Academy: ${title}`}>
+  <article class="wrap post">
+    <span class="eyebrow">บทความจากคลังเดิม · {thaiDate(date)}{author && ` · ${author}`}</span>
+    <h1>{title}</h1>
+    <p class="old note">บทความนี้เขียนไว้ตั้งแต่ปี {Number(date.slice(0, 4)) + 543} เครื่องมือและตัวอย่างบางส่วนอาจเปลี่ยนไปแล้ว</p>
+    <div class="body"><Content /></div>
+    <p class="back"><a href="/blog/"><ArrowLeft /> กลับไปหน้า Blog</a></p>
+  </article>
+</Base>
+<style>
+  .post{max-width:760px;padding-top:clamp(40px,6vw,80px)}
+  .post h1{font-size:clamp(30px,3.6vw,46px)}
+  .old{font-size:19px;margin:18px 0 28px;border-left:5px solid var(--honey);padding-left:16px}
+  .body{color:var(--ink)}
+  .body :global(p),.body :global(ul),.body :global(ol){margin:1.1em 0}
+  .body :global(h2),.body :global(h3),.body :global(h4){color:var(--navy);margin:1.8em 0 .5em;font-size:26px;line-height:1.35}
+  .body :global(h3),.body :global(h4){font-size:22px}
+  .body :global(img),.body :global(iframe){max-width:100%;height:auto;margin:1.2em auto}
+  .body :global(blockquote){margin:1.4em 0;border-left:5px solid var(--mint);padding:4px 5%;background:#fff}
+  .body :global(pre){overflow:auto;background:#fff;padding:14px}
+  .body :global(table){display:block;overflow-x:auto;border-collapse:collapse}
+  .body :global(td),.body :global(th){border-bottom:1px solid var(--line);padding:8px}
+  .back{margin-top:48px}
+</style>

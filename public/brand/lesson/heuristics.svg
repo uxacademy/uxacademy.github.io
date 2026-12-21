@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="lesson-heuristics">
+  <title id="lesson-heuristics">หน้าจอบอกสถานะและสิ่งที่ทำต่อได้ ทั้งตอนกำลังจอง จองสำเร็จ และจองไม่สำเร็จ</title>
+  <g stroke="#292526" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M17 83Q183 81 343 84M17 156Q165 158 343 155" stroke-dasharray="5 8" stroke-width="2"/>
+    <circle cx="41" cy="46" r="24" fill="#FBE0A8"/>
+    <path d="M41 32V46L51 52"/>
+    <circle cx="41" cy="120" r="24" fill="#78CBBB"/>
+    <path d="M29 119L38 129L55 109"/>
+    <circle cx="41" cy="194" r="24" fill="#FF7154"/>
+    <path d="M31 184L51 204M50 184L31 204"/>
+    <path d="M193 46h23l-7 -7M216 46l-7 7M193 120h23l-7 -7M216 120l-7 7M193 194h23l-7 -7M216 194l-7 7"/>
+    <path fill="#C2E8E0" d="M230 100L347 99L346 139L231 140Z"/>
+    <path fill="#FFC2B5" d="M230 174L346 173L347 214L230 215Z"/>
+
+  </g>
+  <g fill="#002A4A" font-family="Itim, Thonburi, sans-serif" text-anchor="middle" font-size="19">
+    <text x="127" y="53">กำลังจอง</text>
+    <text x="288" y="53">รอสักครู่</text>
+    <text x="127" y="127">จองสำเร็จ</text>
+    <text x="288" y="127">ดูบัตร</text>
+    <text x="127" y="201">จองไม่สำเร็จ</text>
+    <text x="288" y="201">ลองอีกครั้ง</text>
+  </g>
+</svg>

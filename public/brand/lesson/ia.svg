@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="lesson-ia">
+  <title id="lesson-ia">หน้าแรกแยกเป็นเมนูคอนเสิร์ต บัตรของฉัน และบัญชี บัตร CT–024 อยู่ในบัตรของฉัน</title>
+  <g stroke="#292526" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M56 102L55 78Q178 76 305 78V100"/>
+    <path stroke="#FF7154" stroke-width="6" d="M180 54L179 100M180 141L181 178"/>
+    <path fill="#FFF" d="M119 15L241 14L240 56L119 54ZM6 100L106 99L105 142L7 141ZM258 100L350 101L351 142L257 141Z"/>
+    <path fill="#C2E8E0" d="M119 100L240 98L241 142L119 143Z"/>
+    <path fill="#FBE0A8" d="M105 177L256 175V191C240 191 242 211 256 211V225L105 226V211C119 211 119 192 105 192Z"/>
+    <path stroke-dasharray="4 5" stroke-width="2" d="M143 179V224"/>
+    <path stroke="#FF7154" stroke-width="4" d="M90 181L82 174M86 197H72M270 183L280 173M274 198L288 197"/>
+
+  </g>
+  <g fill="#002A4A" font-family="Itim, Thonburi, sans-serif" text-anchor="middle" font-size="19">
+    <text x="180" y="42">หน้าแรก</text>
+    <text x="56" y="128">คอนเสิร์ต</text>
+    <text x="180" y="128">บัตรของฉัน</text>
+    <text x="304" y="128">บัญชี</text>
+    <text x="195" y="208">CT–024</text>
+  </g>
+</svg>

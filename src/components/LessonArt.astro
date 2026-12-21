@@ -1,0 +1,13 @@
+---
+import { readFileSync } from 'node:fs';
+interface Props { name: string }
+const { name } = Astro.props;
+const svg = readFileSync(`public/brand/lesson/${name}.svg`, 'utf8')
+  .replace(/aria-labelledby="([^"]+)"/g, `aria-labelledby="${name}-$1"`)
+  .replace(/id="([^"]+)"/g, `id="${name}-$1"`)
+  .replace(/(url\(|href=")#/g, `$1#${name}-`);
+---
+<div class="art" role="img" aria-label={svg.match(/<title[^>]*>(.*?)<\/title>/)?.[1]} set:html={svg}></div>
+<style>
+  .art :global(svg){width:100%;height:auto}
+</style>

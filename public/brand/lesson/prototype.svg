@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="lesson-prototype">
+  <title id="lesson-prototype">กดจอง ยืนยันว่าจองสำเร็จ แล้วกดดูบัตรเพื่อเปิดบัตรคอนเสิร์ต CT–024</title>
+  <g stroke="#292526" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path fill="#FFF" d="M20 36Q8 36 8 51L10 190Q10 204 23 204L93 203Q106 203 105 191L104 50Q104 36 92 36ZM145 36Q132 36 132 50L131 191Q131 204 143 204L216 205Q229 205 229 190L228 50Q228 36 216 36ZM268 36Q254 36 254 50L255 190Q255 204 267 204L339 203Q352 203 351 190L352 50Q352 36 339 36Z"/>
+    <path d="M47 47h18M171 47h18M294 47h18M46 193h20M170 193h20M293 193h20"/>
+    <path fill="#FBE0A8" d="M18 136L95 135L94 174L18 175Z"/>
+    <path fill="#C2E8E0" d="M142 135L218 136L219 174L141 175Z"/>
+    <path fill="#BFE0EC" d="M264 65L342 64V124Q327 132 342 140V174L264 175V140Q279 132 264 124Z"/>
+    <path stroke-dasharray="3 5" stroke-width="2" d="M274 132H333"/>
+    <path stroke-width="4" d="M41 94V74L74 67V86M286 110V89L318 82V101"/>
+    <g fill="#292526"><ellipse cx="35" cy="94" rx="6" ry="4"/><ellipse cx="68" cy="87" rx="6" ry="4"/><ellipse cx="280" cy="110" rx="6" ry="4"/><ellipse cx="312" cy="101" rx="6" ry="4"/></g>
+    <circle cx="180" cy="83" r="18" fill="#78CBBB"/>
+    <path d="M171 83L177 90L191 76"/>
+    <path stroke="#FF7154" stroke-width="4" d="M79 164Q105 159 122 126L109 129M122 126L124 140M203 164Q229 159 246 126L233 129M246 126L248 140"/>
+
+  </g>
+  <g fill="#002A4A" font-family="Itim, Thonburi, sans-serif" text-anchor="middle" font-size="19">
+    <text x="56" y="122">6 มี.ค.</text>
+    <text x="56" y="162">จอง</text>
+    <text x="180" y="123">จองสำเร็จ</text>
+    <text x="180" y="162">ดูบัตร</text>
+    <text x="303" y="161">CT–024</text>
+  </g>
+</svg>

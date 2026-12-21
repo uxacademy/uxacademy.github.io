@@ -1,0 +1,23 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import { legacyPosts, thaiDate, PER_PAGE } from '../data/legacy';
+interface Props { page: 1 | 2; }
+const { page } = Astro.props;
+const all = await legacyPosts();
+const items = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+---
+<ul class="archive">
+  {items.map(p => <li><a href={p.url}>{p.title}</a><time datetime={p.date}>{thaiDate(p.date)}</time></li>)}
+</ul>
+<p class="pager">
+  {page === 1 ? <a href="/blog/page2/">บทความเก่ากว่านี้ <ArrowRight /></a> : <a href="/blog/"><ArrowLeft /> บทความใหม่กว่า</a>}
+</p>
+<style>
+  .archive{list-style:none;padding:0;margin:24px 0 0}
+  .archive li{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
+  .archive a{font-weight:600;text-decoration:none}
+  .archive a:hover{text-decoration:underline}
+  .archive time{font-size:15px;color:var(--ink);white-space:nowrap}
+  .pager{margin-top:20px;font-weight:600}
+  @media(max-width:640px){.archive li{flex-direction:column;gap:4px}}
+</style>

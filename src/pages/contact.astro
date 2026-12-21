@@ -1,0 +1,75 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import LineQr from '../components/LineQr.astro';
+import Inquiry from '../components/Inquiry.astro';
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../data/site';
+
+const topics = [
+  { id: 'individual', tag: '01 / บุคคล', title: 'สนใจเวิร์กช็อป', tint: 'coral', subject: 'สอบถามเวิร์กช็อป',
+    prepare: ['งานที่ทำอยู่ตอนนี้', 'สิ่งที่อยากฝึกหรือโจทย์ที่กำลังเจอ', 'ประสบการณ์ที่มีในเรื่องนี้'],
+    sample: 'สนใจเวิร์กช็อปสำหรับคนดูแลร้านค้าออนไลน์ อยากลองใช้ AI ร่างต้นแบบ แต่ยังไม่เคยทดสอบกับลูกค้า ควรเริ่มจากเรื่องไหนดี' },
+  { id: 'team', tag: '02 / องค์กร', title: 'จัดอบรมภายใน', tint: 'sky', subject: 'สนใจจัดอบรมภายใน',
+    prepare: ['โจทย์ของทีมหรือสิ่งที่อยากให้ทีมทำได้', 'จำนวนคนและบทบาทของผู้เรียน', 'ตัวอย่างงานที่อยากนำมาฝึก'],
+    sample: 'สนใจจัดอบรมภายในให้ทีมออกแบบและทีมบริการลูกค้า 8 คน อยากฝึกสัมภาษณ์ลูกค้าเพื่อนำมาปรับระบบจอง เริ่มต้นอย่างไรดี' },
+  { id: 'project', tag: '03 / โครงการ', title: 'หาที่ปรึกษา', tint: 'mint', subject: 'ปรึกษาโครงการ UX',
+    prepare: ['ผลิตภัณฑ์หรือบริการที่ทำอยู่', 'จุดที่ผู้ใช้ติดหรือสิ่งที่สังเกตเห็น', 'เรื่องที่ทีมกำลังต้องตัดสินใจ'],
+    sample: 'เรามีแอปนัดคิวคลินิก ลูกค้าหลายคนนัดแล้วยังโทรมายืนยันอีกรอบ ทีมกำลังตัดสินใจว่าจะแก้หน้าไหนก่อน อยากปรึกษาว่าควรเริ่มเก็บข้อมูลอย่างไรครับ' },
+];
+---
+<Base title="Contact | ติดต่อ UX Academy" description="ติดต่อ UX Academy ทาง LINE และอีเมล สอบถามเวิร์กช็อปรายบุคคล จัดอบรมภายใน และปรึกษาโครงการ UX พร้อมตัวอย่างข้อความ">
+  <div class="wrap">
+    <header class="page-head">
+      <div>
+        <span class="eyebrow">CONTACT</span>
+        <h1>อยากคุยเรื่องไหน<wbr/>กับเรา?</h1>
+        <p class="lead">เลือกเรื่องที่อยากคุย แล้วเพิ่มเพื่อนใน LINE หรือเปิดอีเมลเพื่อแก้ข้อความตัวอย่างก่อนส่ง</p>
+      </div>
+      <img src="/brand/cast/coral-listen.svg" width="340" height="350" alt="">
+    </header>
+
+    <ol class="topics">
+      {topics.map(t => (
+        <li id={t.id} class={t.tint}>
+          <span class="eyebrow">{t.tag}</span>
+          <h2>{t.title}</h2>
+          <h3>ลองเล่าให้เราฟัง</h3>
+          <ul>{t.prepare.map(p => <li>{p}</li>)}</ul>
+          <h3>ตัวอย่างข้อความ</h3>
+          <blockquote class="note">“{t.sample}”</blockquote>
+          <Inquiry title={t.title} subject={t.subject} message={t.sample} />
+        </li>
+      ))}
+    </ol>
+    <LineQr />
+    <div class="back">
+      <a href="/workshop/"><ArrowLeft /> กลับไปดูเวิร์กช็อป</a>
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </div>
+  </div>
+</Base>
+<style>
+  .page-head{display:grid;grid-template-columns:1fr minmax(120px,240px);gap:clamp(20px,4vw,56px);align-items:center}
+  h1{word-break:keep-all;text-wrap:balance}
+  .topics{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+  .topics>li{--wash:var(--coral-t);--accent:var(--coral);display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;border-top:5px solid var(--accent);padding-top:24px;scroll-margin-top:24px}
+  .topics>li.sky{--wash:var(--sky-t);--accent:var(--sky)}
+  .topics>li.mint{--wash:var(--mint-t);--accent:var(--mint)}
+  .topics>li:target h2{text-decoration:underline 4px var(--accent);text-underline-offset:7px}
+  .topics .eyebrow{margin:0 0 6px}
+  .topics h2{font-size:clamp(26px,2.25vw,32px)}
+  .topics h3{font:600 17px/1.5 var(--body);margin:24px 0 8px}
+  .topics ul{margin:0;padding-left:1.2em}
+  .topics blockquote{margin:0 0 20px;font-size:20px;line-height:1.55;background:color-mix(in srgb,var(--wash) 52%,var(--paper));border-radius:4px 20px 20px 20px;padding:16px 20px}
+  .back{display:flex;flex-wrap:wrap;gap:16px 28px;border-top:1px solid var(--line);padding-top:28px;margin-top:52px;font-weight:600}
+  .back a:first-child{margin-right:auto}
+  @media(max-width:960px){
+    .topics{grid-template-columns:1fr;max-width:640px;margin-inline:auto;gap:44px}
+    .topics>li{display:block;grid-row:auto}
+  }
+  @media(max-width:640px){
+    .page-head{grid-template-columns:1fr;position:relative}
+    .page-head img{width:84px;position:absolute;top:12px;right:0}
+    .page-head h1{margin-top:36px}
+  }
+</style>

@@ -1,0 +1,27 @@
+// ตรวจหลัง build: URL ที่ต้องคงไว้มีครบ และลิงก์ภายในทุกหน้าไม่เสีย (รัน: npm test)
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+
+const must = [
+  '/', '/workshop/', '/blog/', '/contact/', '/brand/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
+  '/case-study/ui/2015/08/03/outlook-new-look/', '/event/2015/05/04/ux-talk-first-skeaker-arnon-homepirom/',
+  '/study/2014/10/22/case-study-olx-and-kaidee/', '/study/2015/04/01/question-as-ux/',
+  '/study/2015/11/02/why-everyone-should-learn-ux-2/', '/study/prototype/2015/10/03/three-pillars-of-agile-discovery/',
+  '/presentation/2015/03/15/good-presentation-not-best-for-everyone/',
+];
+const file = u => join('dist', decodeURIComponent(u), u.endsWith('/') ? 'index.html' : '');
+for (const u of must) assert(existsSync(file(u)), `ขาด ${u}`);
+
+const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p; });
+const pages = walk('dist').filter(p => p.endsWith('.html'));
+let bad = 0;
+for (const p of pages) {
+  for (const [, u] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    if (!existsSync(file(u)) && !existsSync(join('dist', decodeURIComponent(u)))) { console.error(`${p}: ลิงก์เสีย ${u}`); bad++; }
+  }
+}
+assert.equal(readFileSync('dist/index.html', 'utf8').includes('id="course"'), true, 'ขาด /#course');
+assert.equal(readFileSync('dist/workshop/index.html', 'utf8').includes('[รอข้อมูล]'), false, 'build เผยแพร่ต้องไม่มีช่องรอข้อมูล');
+console.log(`ตรวจ ${pages.length} หน้า ลิงก์ภายในเสีย ${bad} จุด`);
+process.exit(bad ? 1 : 0);

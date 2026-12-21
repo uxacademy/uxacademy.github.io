@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="lesson-journey">
+  <title id="lesson-journey">เลือกวัน จอง กังวลตอนรอผล จากนั้นหาบัตรแล้วเข้างาน</title>
+  <g stroke="#292526" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path fill="#FBE0A8" stroke="none" d="M123 22Q176 17 237 24L235 69L213 71L215 199L145 198L145 71L125 72Z"/>
+    <path stroke-dasharray="3 7" stroke-width="2" d="M39 93V188M106 69V188M180 163V188M250 102V188M321 51V188"/>
+    <path stroke-width="4" d="M39 93Q75 53 106 69C132 82 141 165 180 163S225 119 250 102Q297 61 321 51"/>
+    <g fill="#78CBBB"><circle cx="39" cy="93" r="8"/><circle cx="106" cy="69" r="8"/><circle cx="250" cy="102" r="8"/><circle cx="321" cy="51" r="8"/></g>
+    <circle fill="#FF7154" cx="180" cy="163" r="11"/>
+    <path d="M166 125Q180 107 194 125M171 95v8M189 95v8M163 90l10 -6M188 84l10 5M311 24v6M332 24v6M313 35Q322 44 331 35"/>
+    <path d="M145 36Q186 30 213 36" stroke="#FF7154" stroke-width="5"/>
+
+  </g>
+  <g fill="#002A4A" font-family="Itim, Thonburi, sans-serif" text-anchor="middle" font-size="19">
+    <text x="180" y="61">ได้บัตรไหม?</text>
+    <text x="39" y="216">เลือกวัน</text>
+    <text x="106" y="216">จอง</text>
+    <text x="180" y="216">รอผล</text>
+    <text x="250" y="216">หาบัตร</text>
+    <text x="321" y="216">เข้างาน</text>
+  </g>
+</svg>

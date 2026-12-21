@@ -1,0 +1,68 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import Archive from '../../components/Archive.astro';
+import { articles } from '../../data/articles';
+import { MEDIUM } from '../../data/site';
+const lead = articles.find(a => a.featured)!;
+const rest = articles.filter(a => a !== lead);
+---
+<Base title="Blog | บทความจาก UX Academy" description="บทความ UX ที่คัดไว้ เริ่มจาก User Journey คืออะไร ใช้ตอนไหนบ้าง เลือกอ่านตามโจทย์ที่กำลังเจอ เปิดอ่านฉบับเต็มที่ Medium">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">BLOG</span>
+      <h1>บทความจาก UX Academy</h1>
+      <p class="lead">เลือกอ่านตามโจทย์ที่กำลังเจอ · เปิด {articles.length} เรื่องแรกที่ Medium ในแท็บใหม่ <ArrowUpRight /></p>
+    </header>
+
+    <article class="lead-post">
+      <img src={lead.image} width="753" height="313" alt={lead.alt} />
+      <div>
+        <span class="eyebrow">อ่านต่อจากบทเรียนหน้าแรก · {lead.topic}</span>
+        <h2><a href={lead.url} target="_blank" rel="noopener">{lead.title.split(' ').map((word,i) => <>{i > 0 && ' '}<span class="phrase">{word}</span></>)} <ArrowUpRight /><span class="sr">(เปิดที่ Medium ในแท็บใหม่)</span></a></h2>
+        <p class="note">{lead.teaser}</p>
+        <p>จาก<a href="/#lesson">เรื่องจองบัตรหน้าแรก</a> ลองนึกต่อว่า ถ้าวันงานไม่มีสัญญาณมือถือ คนจะเปิดบัตรให้เจ้าหน้าที่ดูได้อย่างไร?</p>
+      </div>
+    </article>
+
+    <ul class="picks">
+      {rest.map((a,i) => (
+        <li>
+          <img src={a.image} width="1024" height="768" alt={a.alt} loading="lazy" />
+          <span class="eyebrow"><i class:list={["blob", ["coral","mint","honey"][i%3]]}></i>{a.topic}</span>
+          <h2><a href={a.url} target="_blank" rel="noopener">{a.title} <ArrowUpRight /><span class="sr">(เปิดที่ Medium ในแท็บใหม่)</span></a></h2>
+          <p class="note">{a.teaser}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a class="button" href={MEDIUM} target="_blank" rel="noopener">ดูคลังบทความทั้งหมดบน Medium <ArrowUpRight /></a> <a href="/workshop/">อยากลองฝึกจริง ดูเวิร์กช็อป <ArrowRight /></a></p>
+
+    <section class="old">
+      <h2>บทความจากคลังเดิม</h2>
+      <p>เรื่องที่เขียนไว้บนเว็บนี้ช่วงปี 2557–2558 ยังเปิดอ่านได้ที่ลิงก์เดิม</p>
+      <Archive page={1} />
+    </section>
+  </div>
+</Base>
+<style>
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lead-post{display:grid;grid-template-columns:minmax(320px,42%) 1fr;gap:clamp(20px,4vw,56px);align-items:center;border-block:1px solid var(--line);padding-block:clamp(24px,4vw,56px)}
+  .lead-post img,.picks img{width:100%;border-radius:14px}
+  .picks img{aspect-ratio:4/3;object-fit:contain;background:#f6f5f1;margin-bottom:20px}
+  .lead-post,.picks li{position:relative}
+  .lead-post h2 a::after,.picks h2 a::after{content:"";position:absolute;inset:0}
+  .lead-post p a{position:relative;z-index:1}
+  .phrase{white-space:nowrap}
+  .lead-post h2,.picks h2{text-wrap:balance}
+  .lead-post h2 a,.picks h2 a{text-decoration:none}
+  .lead-post h2 a:hover,.picks h2 a:hover{text-decoration:underline;text-decoration-color:var(--coral)}
+  .lead-post .note{font-size:clamp(21px,2vw,26px);line-height:1.5;margin:12px 0;color:var(--navy)}
+  .picks{list-style:none;padding:0;margin:clamp(40px,5vw,72px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+  .picks li{padding-top:8px}
+  .picks h2{font-size:clamp(22px,2vw,27px)}
+  .picks .note{font-size:20px;line-height:1.5;margin-top:10px}
+  .more{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:44px;font-weight:600}
+  .old{margin-top:clamp(64px,8vw,112px);max-width:860px}
+  .old h2{font-size:clamp(26px,2.8vw,36px)}
+  @media(max-width:860px){.picks{grid-template-columns:1fr}.picks li{max-width:560px;margin-inline:auto;width:100%}.lead-post{grid-template-columns:1fr}.lead-post img{max-width:560px;justify-self:center}}
+</style>

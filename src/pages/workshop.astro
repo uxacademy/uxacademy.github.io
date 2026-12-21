@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import LineQr from '../components/LineQr.astro';
+import Inquiry from '../components/Inquiry.astro';
+import { workshops } from '../data/workshops';
+---
+<Base title="Workshop | เวิร์กช็อป UX Academy" description="เลือกเวิร์กช็อปจากโจทย์ที่อยากฝึก ดูตัวอย่างงานที่จะได้ลองทำ แล้วสอบถาม UX Academy ทาง LINE หรืออีเมล">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">WORKSHOP</span>
+      <h1>อยากฝึกอะไรไปใช้กับงาน?</h1>
+      <p class="lead">ลองเทียบโจทย์กับงานของคุณ ทั้งสามเวิร์กช็อปอยู่ระหว่างพัฒนา สนใจเรื่องไหน สอบถามเราได้ทาง LINE หรืออีเมล</p>
+      <nav aria-label="เลือกเวิร์กช็อปตามโจทย์" class="chooser">
+        {workshops.map((w,i) => <a href={'#course-'+i}>{w.task} ↓</a>)}
+      </nav>
+    </header>
+    <ol class="cards">
+      {workshops.map((w,i) => {
+        const message = `สนใจเรียน ${w.name} อยากทราบรายละเอียดและวิธีสมัคร`;
+        return (
+          <li id={'course-'+i} class={w.tint}>
+            <header class="cover" lang="en">
+              <img src={w.cover} alt="" width="640" height="800" />
+              <div>
+                <h2>{w.name}</h2>
+                <p>{w.tagline}</p>
+              </div>
+            </header>
+            <div class="intro">
+              <h3>{w.audience}</h3>
+              <p>{w.outcome}</p>
+            </div>
+            <div><h3>ตัวอย่างโจทย์ฝึก</h3><p>{w.exercise}</p></div>
+            <div><h3>ชิ้นงานที่ได้ลองทำ</h3><p>{w.artifact}</p></div>
+            <div class="send">
+              <h3>ตัวอย่างข้อความ</h3>
+              <blockquote class="note">“{message}”</blockquote>
+              <Inquiry title={w.name} subject={`สนใจเรียน ${w.name}`} message={message} />
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <LineQr />
+  </div>
+</Base>
+<style>
+  .chooser{display:none}
+  .page-head{padding-block:clamp(36px,4.5vw,68px) clamp(28px,3.2vw,48px)}
+  .cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,46px)}
+  .cards li{--tint:var(--mint-t);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;scroll-margin-top:18px;font-size:17px;line-height:1.6}
+  .cards .coral{--tint:var(--coral-t)}
+  .cards .sky{--tint:var(--sky-t)}
+  .cover{container-type:inline-size;position:relative;align-self:start;color:var(--ink);box-shadow:0 8px 22px -5px #29252617}
+  .cover img{width:100%}
+  .cover div{position:absolute;inset:71% 9.375% auto}
+  .cover h2{font:700 6cqi/1.1 Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+  .coral .cover h2{font-size:5.15cqi}
+  .cover p{margin-top:3.2cqi;font:400 max(14px,4cqi)/1.3 Arial,sans-serif}
+  .cards li>div{padding-block:18px;border-top:1px solid var(--line)}
+  .cards h3{font:600 14px/1.5 var(--body);letter-spacing:.06em;margin-bottom:6px}
+  .cards li>.intro{border:0;padding-block:24px 22px;font-size:18px}
+  .cards .intro h3{font:700 22px/1.3 var(--body);letter-spacing:-.01em;margin-bottom:8px}
+  .cards li>.send{display:flex;flex-direction:column;padding-bottom:0}
+  blockquote{font-size:19px;line-height:1.45;background:color-mix(in srgb,var(--tint) 42%,var(--paper));margin:6px 0 18px;padding:14px 16px;border-radius:4px 16px 16px;flex:1}
+  @media(max-width:960px){
+    .chooser{display:grid;margin-top:20px;font-weight:600}
+    .chooser a{padding:8px 0;min-height:44px}
+    .cards,.page-head{max-width:500px;margin:auto}
+    .cards{grid-template-columns:1fr;gap:40px}
+    .cards li{grid-row:auto;display:block}
+    .cover{max-width:400px;margin-inline:auto}
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import { Mail, MessageCircle } from '@lucide/astro';
+import { LINE_ID, LINE_URL, mailto } from '../data/site';
+interface Props { title: string; subject: string; message: string }
+const { title, subject, message } = Astro.props;
+---
+<div class="inquiry">
+  <a class="button" href={mailto(subject, [message])} aria-label={`ส่งอีเมลเรื่อง${title}`}><Mail aria-hidden="true" />ส่งอีเมล</a>
+  <a class="button line" href={LINE_URL} target="_blank" rel="noopener" aria-label={`เพิ่มเพื่อน LINE ${LINE_ID} เพื่อสอบถามเรื่อง${title} (เปิดในแท็บใหม่)`}><MessageCircle aria-hidden="true" />เพิ่มเพื่อน LINE</a>
+</div>
+<style>
+  .inquiry{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .inquiry .button{font-size:16px;justify-content:center;padding:10px 12px;white-space:nowrap;flex:1}
+  .inquiry .line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy)}
+  .inquiry .line:hover{background:var(--sky-t)}
+</style>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#292526" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <title>Sky ทดลองเปิดบัตรบนมือถือด้วยตัวเอง ขณะที่ Honey สังเกต</title>
+  <path stroke="#F6BD50" opacity=".46" stroke-width="8" d="M17 217L100 217M257 218Q295 216 340 219"/>
+  <g id="sky-think" transform="translate(60 80) scale(0.71 0.71)" color="#292526" stroke-width="8"><path d="M-18 120L-22 189L-34 192M19 120Q26 153 25 191L37 192M-33 56L-57 116L-47 134"/><path d="M-33 120L-34 44Q0 40 33 44L36 121Q2 124 -33 120Z" fill="#FAF7F6" stroke="currentColor" stroke-width="8"/><circle cx="3" cy="66" r="7" stroke="none" fill="#69B6D1"/><circle cx="14" cy="58" r="4" stroke="none" fill="#69B6D1"/><g transform="rotate(10)"><path d="M-6 -33C-43 -34 -47 22 -11 31C38 44 49 -40 -6 -33Z" fill="#FAF7F6"/><path d="M-54 -14Q-29 -12 -21 -28Q18 -65 34 -14L52 2L29 -6L19 -25Q-3 -9 -29 -11Z" fill="#292526"/><circle cx="9" cy="-2" r="6" stroke="none" fill="#292526"/></g></g>
+  <g id="honey-listen" transform="translate(294 108) scale(0.56 0.56)" color="#292526" stroke-width="8"><path d="M-18 120L-22 189L-34 192M19 120Q26 153 25 191L37 192M-33 58L-63 91L30 107M33 56L58 94L-30 107"/><path d="M-33 120L-34 44Q0 40 33 44L36 121Q2 124 -33 120Z" fill="#FAF7F6" stroke="currentColor" stroke-width="8"/><circle cx="3" cy="66" r="7" stroke="none" fill="#F6BD50"/><circle cx="14" cy="67" r="4" stroke="none" fill="#F6BD50"/><g transform="rotate(-8)"><path d="M-6 -33C-43 -34 -47 22 -11 31C38 44 49 -40 -6 -33Z" fill="#FAF7F6"/><path d="M-39 -10Q-2 -61 29 -24L34 1L12 -21Q-14 -2 -39 -10Z" fill="#292526"/><circle cx="-13" cy="1" r="6" stroke="none" fill="#292526"/><circle cx="9" cy="2" r="6" stroke="none" fill="#292526"/></g></g>
+  <g id="prototype" transform="translate(111 70) rotate(-4)">
+  <path d="M0 14Q0 0 12 0H75Q88 0 87 14L88 131Q88 143 77 144L12 143Q0 144 0 131Z" fill="white"/>
+  <path d="M34 10H54M33 132H52M25 64Q39 67 65 64" />
+  <path stroke="#78CBBB" stroke-width="7" d="M26 42L38 54L63 29"/>
+  <rect x="12" y="86" width="64" height="26" rx="7" fill="#78CBBB"/>
+  <path d="M33 99H55L49 93M55 99L49 105"/>
+  </g>
+  <path d="M84 120L106 165L142 159" stroke-width="5"/>
+  <path d="M209 155Q258 135 249 83L239 96M249 83L261 96" stroke="#69B6D1" stroke-width="4" />
+  <g transform="translate(190 11) rotate(6) scale(1.02)" stroke-width="3">
+    <path fill="#F6BD50" d="M0 0Q45 -2 85 0V15C72 15 74 31 85 31L84 47L0 46V30C11 29 13 16 0 15Z"/>
+    <path d="M62 3V44" stroke-dasharray="4 6"/>
+    <path d="M27 29V14L46 10V26"/><g fill="#292526"><ellipse cx="22" cy="31" rx="5" ry="4"/><ellipse cx="41" cy="28" rx="5" ry="4"/></g>
+  </g>
+  <path stroke="#F6BD50" stroke-width="4" d="M279 26L290 16M284 40L302 39M281 53L294 61"/>
+</svg>

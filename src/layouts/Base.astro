@@ -1,0 +1,63 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import '../styles/global.css';
+import { NAV, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" type="image/svg+xml" href="/brand/logos/symbol.svg">
+  <link rel="alternate" type="application/rss+xml" title="UX Academy" href="/feed.xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preload" href="/fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:locale" content="th_TH">
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="UX Academy กลับหน้าแรก"><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
+      <nav aria-label="เมนูหลัก">
+        {NAV.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-foot dark">
+    <div class="wrap">
+      <div>
+        <img src="/brand/logos/light.svg" alt="UX Academy" width="190" height="54" loading="lazy">
+        <p class="note" style="font-size:20px;margin-top:10px">เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น</p>
+      </div>
+      <div>
+        <b>ไปที่</b>
+        <ul>{NAV.map(n => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <b>ติดต่อและสื่อ</b>
+        <ul>
+          <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li><a href={LINE_URL} target="_blank" rel="noopener">LINE {LINE_ID} <ArrowUpRight /></a></li>
+          <li><a href={MEDIUM} rel="noopener">บทความบน Medium <ArrowUpRight /></a></li>
+          <li><a href="/brand/">โลโก้และแบรนด์ สำหรับสื่อและผู้สนับสนุน</a></li>
+        </ul>
+      </div>
+      <p class="fine">© UX Academy</p>
+    </div>
+  </footer>
+</body>
+</html>
