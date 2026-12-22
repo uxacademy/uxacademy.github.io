@@ -6,10 +6,10 @@ import Toolbox from '../components/Toolbox.astro';
 import { ArrowDown, ArrowRight } from '@lucide/astro';
 
 const process = [
-  { n: '01', en: 'Understand', th: 'เข้าใจ', scene: 'understand', text: 'ชวนลูกค้าเล่าว่าหลังกดจองเห็นอะไร แล้วทำอะไรต่อ ฟังและจดคำที่เขาพูดจริง' },
-  { n: '02', en: 'Define', th: 'ระบุปัญหา', scene: 'define', text: 'รวมเบาะแสเป็นสมมติฐานหนึ่งข้อ ลูกค้าไม่แน่ใจว่าได้บัตรหรือยัง' },
-  { n: '03', en: 'Ideation', th: 'คิดหลายทาง', scene: 'design', text: 'ร่างมากกว่าหนึ่งแบบ แสดงบัตรทันที หรือยืนยันแล้วบอกทางไปดูบัตร' },
-  { n: '04', en: 'Prototype & Test', th: 'ทำต้นแบบแล้วทดสอบ', scene: 'test', text: 'ให้คนลองเปิดบัตรเองโดยไม่ชี้ทาง ถ้าอยากรู้ว่าจะจองซ้ำไหม ต้องเพิ่มหน้าที่กดจองซ้ำได้ด้วย' },
+  { n: '01', en: 'Understand', th: 'เข้าใจ', scene: 'understand', text: 'ชวนให้ผู้ใช้เล่าประสบการณ์ในการจองบัตรครั้งล่าสุด' },
+  { n: '02', en: 'Define', th: 'ระบุปัญหา', scene: 'define', text: 'รวบรวมความกังวล และสิ่งที่อยากได้ เอามาถกเถียงกับ AI เพื่อจัดลำดับความสำคัญ' },
+  { n: '03', en: 'Ideation', th: 'คิดหลายทาง', scene: 'design', text: 'ให้ AI ช่วยวาดมาหลายๆ แบบ วิเคราะห์ทางเลือกที่เป็นไปได้ทั้งหมด' },
+  { n: '04', en: 'Prototype & Test', th: 'ทำต้นแบบแล้วทดสอบ', scene: 'test', text: 'ให้ผู้ใช้มาลองดูว่าแบบต่างๆ เขารู้สึกอย่างที่เราคิดหรือเปล่า' },
 ] as const;
 
 // แผนที่คำศัพท์ เรียงจากใกล้ธุรกิจ ไปถึงสิ่งที่ตาเห็นบนจอ
@@ -17,25 +17,25 @@ const process = [
 // ตัวที่สามเป็น true = คำที่ปรากฏในเรื่องจองบัตรด้านบน
 type Word = readonly [string, string, boolean?];
 const zones: { key: string; en: string; th: string; words: Word[] }[] = [
-  { key: 'honey', en: 'Business', th: 'ทำไมต้องสร้าง', words: [
+  { key: 'honey', en: 'Business', th: 'เราเข้าใจธุรกิจ', words: [
     ['Product–Market Fit', 'มีคนต้องการของชิ้นนี้จริงไหม'],
-    ['Jobs to Be Done', 'ลูกค้าใช้ของเราเพื่อทำงานอะไรให้เสร็จ'],
+    ['Jobs to Be Done', 'ผู้ใช้เลือกของเราเพื่อทำงานอะไรให้เสร็จ'],
     ['Business Model', 'สร้างรายได้และอยู่ต่อได้อย่างไร'],
     ['Product Metrics', 'วัดจากอะไรว่าดีขึ้นจริง'],
   ] },
-  { key: 'coral', en: 'UX Research', th: 'เข้าใจคน', words: [
+  { key: 'coral', en: 'UX Research', th: 'เราเข้าใจผู้ใช้', words: [
     ['User Interview', 'ฟังสิ่งที่เขาทำจริง', true],
     ['Persona', 'กลุ่มผู้ใช้ตามพฤติกรรม'],
     ['Journey Map', 'เส้นทางและจุดที่กังวล'],
-    ['Usability Testing', 'ดูคนลองใช้เอง', true],
+    ['Usability Testing', 'ดูผู้ใช้ลองใช้เอง', true],
   ] },
-  { key: 'sky', en: 'UX Design', th: 'วางโครง', words: [
+  { key: 'sky', en: 'UX Design', th: 'เราออกแบบได้', words: [
     ['Information Architecture', 'จัดหมวดและเมนู'],
     ['User Flow', 'ลำดับหน้าจอจากต้นจนจบ'],
     ['Wireframe', 'ร่างโครงหน้าจอ'],
     ['Prototype', 'ต้นแบบที่กดได้', true],
   ] },
-  { key: 'mint', en: 'UI Design', th: 'สิ่งที่ตาเห็น', words: [
+  { key: 'mint', en: 'UI Design', th: 'ผู้ใช้เข้าใจเรา', words: [
     ['Usability Heuristics', 'หลักตรวจความใช้ง่าย'],
     ['UX Writing', 'คำบนปุ่มและข้อความ', true],
     ['Visual Design', 'สี ตัวอักษร จังหวะ'],
@@ -57,9 +57,9 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
 
   <section class="case" id="lesson">
     <div class="wrap">
-      <span class="eyebrow">01 / ลองเป็นลูกค้า · กรณีสมมติ</span>
-      <h2>รู้ได้อย่างไรว่าจองบัตรสำเร็จ?</h2>
-      <p class="lead">คุณเพิ่งจองบัตรคอนเสิร์ต ลองอ่านทั้งสองจอก่อนกดปุ่ม ดูว่าข้อความไหนบอกผลชัดกว่า แล้วลองกดหาบัตรใบเดียวกันทั้งสองแบบ ไม่มีการจองจริง</p>
+      <span class="eyebrow">01 / ลองเป็นผู้ใช้</span>
+      <h2>ให้ AI สร้างหน้าจอมา 2&nbsp;แบบ ลองมาเทียบกันดู</h2>
+      <p class="lead">สมมติว่าคุณเพิ่งกดจ่ายเงินค่าบัตรคอนเสิร์ต แล้วมีหน้าจอนี้ขึ้นมา คิดว่าหน้าจอไหนที่คุณวางใจในการจองบัตรมากกว่ากัน</p>
       <Booking />
     </div>
   </section>
@@ -67,12 +67,12 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
   <section class="band whatis">
     <div class="wrap">
       <span class="eyebrow">02 / UX คืออะไร</span>
-      <h2>ความลังเลเป็นส่วนหนึ่งของ UX</h2>
-      <p class="lead"><strong>User Experience</strong> คือประสบการณ์ของคนที่ใช้สินค้าหรือบริการ ตั้งแต่ก่อนใช้ ระหว่างใช้ จนหลังใช้</p>
+      <h2>การที่ผู้ใช้ “วางใจ” ก็เป็น Experience ที่ออกแบบได้</h2>
+      <p class="lead"><strong>User Experience</strong> คือสิ่งที่เราต้องออกแบบไว้ ตั้งแต่ก่อนจะออกแบบ User Interface เราต้องคิดให้ครบทุกกระบวนการ</p>
       <ol class="phases">
-        <li><b>ก่อนใช้</b><span class="note">“กดจองแล้วน่าจะได้บัตร”</span></li>
-        <li><b>ระหว่างใช้</b><span class="note">“ส่งข้อมูลแล้ว… ได้หรือยัง?”</span></li>
-        <li><b>หลังใช้</b><span class="note">“วันงานจะเปิดบัตรจากไหน?”</span></li>
+        <li><b>ก่อนเริ่มจอง</b><span class="note">“ฉันจะกดบัตรทันมั๊ย กดไปแล้วจะแย่งคนอื่นทันหรือเปล่า”</span><p>เราต้องสื่อสารตั้งแต่ก่อนผู้ใช้กดบัตรว่าเราจะจัดคิวการจองอย่างไร</p></li>
+        <li><b>ระหว่างจอง</b><span class="note">“ระบบส่งข้อมูลแล้ว... แต่ฉันได้บัตรหรือยัง”</span><p>ถ้ายังไม่ได้บัตรก็ยังไม่สบายใจ ถ้าผู้ใช้ได้บัตรแล้วต้องสื่อสารทันที</p></li>
+        <li><b>หลังจากปิดหน้าจอง</b><span class="note">“บัตรอยู่ไหน เปิดดูได้ยังไง”</span><p>ประสบการณ์ Digital มันไม่มีของในมือ เราต้องคิดเรื่องนี้ด้วย</p></li>
       </ol>
 
     </div>
@@ -80,9 +80,9 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
 
   <section class="band process">
     <div class="wrap">
-      <span class="eyebrow">03 / DESIGN PROCESS · ลองหาสาเหตุก่อนแก้</span>
-      <h2>จากปัญหาไปสู่ทางแก้</h2>
-      <p class="lead">ในเรื่องสมมตินี้ หลังเปิดขายบัตร ทีมเห็นคนกดจองซ้ำ และมีข้อความถามเข้าเพจว่าได้บัตรหรือยัง ก่อนรีบแก้หน้าจอ ลองเดินสี่ขั้นนี้</p>
+      <span class="eyebrow">03 / DESIGN PROCESS</span>
+      <h2>เข้าใจผู้ใช้ก่อน แล้วค่อยออกแบบ</h2>
+      <p class="lead">ก่อนที่ทีมงานจะเริ่มออกแบบระบบขายบัตร ทีมงานต้องเข้าใจผู้ใช้ก่อน</p>
       <ol class="steps">
         {process.map(p => (
           <li>
@@ -100,7 +100,7 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
       </ol>
       <div class="loop">
         <svg viewBox="0 0 600 90" aria-hidden="true" preserveAspectRatio="none"><path d="M585 12C560 78 120 96 22 34M40 62L20 32l36-6" fill="none" stroke="#FF7154" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-        <p class="note"><strong>ลองอีกครั้ง</strong> เทียบสัดส่วนคนที่เปิดบัตรได้เองโดยไม่จองซ้ำจากผู้ลองแต่ละแบบ ถ้ายังติด ให้กลับไปฟังใหม่ ปัญหาอาจอยู่ที่ระบบตอบช้าก็ได้</p>
+        <p class="note">เอาผลที่ได้มาปรับแก้ให้ดีขึ้นอีก</p>
       </div>
     </div>
   </section>
@@ -109,8 +109,8 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
     <div class="skyline">
       <div class="wrap">
         <span class="eyebrow">04 / จักรวาล UX</span>
-        <h2>คำที่คนทำ UX UI ใช้กัน<br/>อยู่ตรงไหนของแผนที่?</h2>
-        <p class="lead">จากเหตุผลทางธุรกิจไปจนถึงคำบนปุ่ม แต่ละเรื่องซ้อนกันได้ เลือกวงกลมเพื่อดูคำศัพท์ในแต่ละกลุ่ม</p>
+        <h2>คน UX เขาคุยอะไรกัน</h2>
+        <p class="lead">พวกเรามีเครื่องมือมากมาย ถึงเราจะไม่ต้องใช้เก่งทุกตัว แต่เราต้องรู้ว่าแต่ละตัวคืออะไร จะได้หยิบมาใช้ได้เมื่อต้องการ</p>
         <div class="orbits">
           {zones.map((z,i) => (
             <a class={z.key} href={'#zone-'+i}>
@@ -118,11 +118,9 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
             </a>
           ))}
         </div>
-        <p class="note bridge">อยากลดการจองซ้ำ ต้องรู้ทั้งเหตุผลที่คนกดซ้ำ และสิ่งที่เขาเห็นบนจอ</p>
       </div>
     </div>
     <div class="wrap">
-      <p class="key"><span class="on">คำที่ไฮไลต์</span> ใช้ในตัวอย่างการจองบัตร</p>
       <div class="map">
         {zones.map((z,i) => (
           <section class={z.key} id={'zone-'+i} tabindex="-1">
@@ -135,7 +133,8 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
           </section>
         ))}
       </div>
-      <p class="legend">เราจัดกลุ่มเพื่อช่วยให้เริ่มสำรวจได้ง่ายขึ้น โดยได้แรงบันดาลใจจาก The Elements of User Experience ของ Jesse James Garrett</p>
+      <p class="key"><span class="on">คำที่ไฮไลต์</span> ใช้ในตัวอย่างการจองบัตร</p>
+      <p class="legend">เราจัดกลุ่มเพื่อช่วยให้เห็นภาพได้ง่ายขึ้น โดยได้แรงบันดาลใจจาก The Elements of User Experience ของ Jesse James Garrett</p>
     </div>
     <Toolbox />
   </section>
@@ -143,19 +142,19 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
   <section class="band help" id="course">
     <div class="wrap">
       <span class="eyebrow">05 / เราช่วยคุณได้อย่างไร</span>
-      <h2>เรียนรู้ไปด้วยกันได้สามทาง</h2>
+      <h2>เราเรียนรู้ไปด้วยกันได้หลายทาง</h2>
       <ul class="ways">
         <li>
           <h3><a href="/workshop/">Workshop <ArrowRight /></a></h3>
-          <p>ลงมือฝึกกับโจทย์ ดูแนวคิด 3 เวิร์กช็อป</p>
+          <p>เรามีหลายเวิร์กช็อปให้มาเรียนกัน ทั้ง Public และ In-house</p>
         </li>
         <li>
           <h3><a href="/blog/">Blog <ArrowRight /></a></h3>
-          <p>อ่านต่อ เริ่มที่ “User Journey คืออะไร”</p>
+          <p>มีบทความของ UX Academy ให้อ่าน</p>
         </li>
         <li>
           <h3><a href="/contact/#project">Consulting สำหรับองค์กร <ArrowRight /></a></h3>
-          <p>ปรึกษาโครงการ UX หรือ<a href="/contact/#team">คุยเรื่องการฝึกทีม</a></p>
+          <p>เรารับเป็นที่ปรึกษาให้กับองค์กรชั้นนำหลายที่</p>
         </li>
       </ul>
     </div>
@@ -190,6 +189,7 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
   .phases{list-style:none;padding:0;margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
   .phases li{border-top:3px solid var(--navy);padding-top:14px}
   .phases b{display:block;font-size:clamp(22px,2.3vw,32px);letter-spacing:-.02em}
+  .phases p{margin-top:8px}
   .phases .note{display:block;font-size:clamp(21px,2vw,26px);line-height:1.5;margin-top:6px;color:var(--navy)}
 
   @media(max-width:760px){.phases{grid-template-columns:1fr}}
@@ -208,9 +208,9 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
   .cap p{grid-column:1/-1;margin-top:12px;font-size:17px;line-height:1.65}
   .loop{margin-top:clamp(28px,4vw,48px)}
   .loop svg{width:100%;height:clamp(50px,7vw,90px)}
-  .loop p{max-width:640px;font-size:clamp(20px,1.9vw,25px);line-height:1.55;margin-top:8px}
+  .loop p{max-width:640px;font-size:clamp(20px,1.9vw,25px);line-height:1.55;margin:8px auto 0;text-align:center}
   @media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}.steps :global(.art){max-width:320px}}
-  @media(max-width:760px){.steps{grid-template-columns:1fr}.loop svg{display:none}.loop p{border-left:5px solid var(--coral);padding-left:16px}}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}.loop svg{display:none}.loop p{border-left:5px solid var(--coral);padding-left:16px;margin-inline:0;text-align:left}}
 
   .skyline{background:var(--navy);color:var(--paper);padding:clamp(48px,7vw,100px) 0 48px}
   .skyline h2{text-wrap:balance}
@@ -227,14 +227,13 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
   .orbits a:focus-visible{outline-color:white}
   .orbits b{font-size:clamp(20px,2.4vw,34px);line-height:1.25;letter-spacing:-.04em}
   .orbits .note{font-size:clamp(18px,1.8vw,26px)}
-  .bridge{text-align:center;font-size:clamp(20px,2vw,28px);color:var(--paper)}
-  .map{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding:22px 0}
+  .map{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding:40px 0 22px}
   .map section{border-top:5px solid var(--c);padding-top:16px;scroll-margin-top:24px}
   .map section:target{background:color-mix(in srgb,var(--c) 18%,var(--paper));box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 18%,var(--paper))}
   .map ul{list-style:none;padding:0;margin:0}
   .map li{margin-top:16px;line-height:1.45}
   .map li span{display:block;font-size:16px}
-  .key{margin-top:40px;font-size:16px}
+  .key{font-size:16px}
   .on{background:linear-gradient(transparent 45%,var(--coral-t) 45% 90%,transparent 90%)}
   .legend{font-size:16px;max-width:62em}
   @media(max-width:960px){.map{grid-template-columns:1fr 1fr}}

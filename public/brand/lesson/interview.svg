@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="lesson-interview">
-  <title id="lesson-interview">Coral ถามถึงการจองครั้งล่าสุด Sky เล่าว่าแคปจอแล้วทักเพจถาม</title>
+  <title id="lesson-interview">Coral ถามว่าจองเสร็จแล้วทำอะไรต่อ Sky เล่าว่าแคปจอแล้วทักถามเพจ</title>
   <g stroke="#292526" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
     
     <path fill="#FFC2B5" d="M22 13Q95 9 152 13Q168 13 167 28L165 67Q165 78 151 78L105 79L87 100L86 79H23Q8 78 9 62L10 28Q10 14 22 13Z"/>
@@ -10,9 +10,9 @@
 
   </g>
   <g fill="#002A4A" font-family="Itim, Thonburi, sans-serif" text-anchor="middle" font-size="19">
-    <text x="88" y="40">ครั้งล่าสุดที่จอง</text>
+    <text x="88" y="40">จองเสร็จแล้ว</text>
     <text x="88" y="65">ทำอะไรต่อครับ?</text>
     <text x="268" y="56">ผมแคปจอไว้</text>
-    <text x="268" y="81">แล้วทักเพจถาม</text>
+    <text x="268" y="81">แล้วทักถามเพจ</text>
   </g>
 </svg>

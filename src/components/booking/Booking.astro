@@ -8,12 +8,12 @@ import { Check, Ticket, X, ArrowRight, RotateCcw, CalendarDays } from '@lucide/a
       <figcaption class="note"><span class:list={['mark',{ok:after}]} role="img" aria-label={after ? 'ถูก' : 'ผิด'}>{after ? <Check aria-hidden="true"/> : <X aria-hidden="true"/>}</span>{after ? 'B · AI ที่เข้าใจ UX' : 'A · AI ไม่สนใจ UX'}</figcaption>
       <div class="receipt ss-stage">
         <div class="stage" aria-live="polite" aria-atomic="true">
-          <button class="close" data-to="home" aria-label="ปิด"><X aria-hidden="true"/></button>
+          <button class="close" aria-label="ปิด"><X aria-hidden="true"/></button>
           <div data-view="start">
             <div class="check"><Check aria-hidden="true"/></div>
             <strong>{after ? 'จองบัตรสำเร็จ 1 ใบ' : 'ส่งข้อมูลเรียบร้อย'}</strong>
             <p>{after ? 'เสาร์ 6 มี.ค. 2570 · 19.00 น.' : 'ขอบคุณสำหรับการทำรายการ'}</p>
-            <p class="hint">{after ? 'ปิดหน้านี้ได้ เปิดบัตรอีกครั้งที่ “บัตรของฉัน”' : 'หมายเลขรายการ CT–024'}</p>
+            <p class="hint">{after ? 'บัตรถูกส่งไปที่อีเมล์ของคุณแล้ว' : 'หมายเลขรายการ CT–024'}</p>
             <button class="ss-button" data-to={after?'ticket':'home'}>{after ? 'ดูบัตร CT–024' : 'ตกลง'}{after && <ArrowRight aria-hidden="true"/>}</button>
           </div>
           <div data-view="home" hidden>
@@ -37,28 +37,34 @@ import { Check, Ticket, X, ArrowRight, RotateCcw, CalendarDays } from '@lucide/a
   ))}
 </div>
 <div class="compare">
-  <p class="note">ข้อความไหนยืนยันว่าได้บัตรแล้ว?<br/>ถ้าปิดหน้านี้ไป วันงานจะหาบัตรจากไหน?</p>
   <details>
-    <summary>ทำไมลูกค้าอาจลังเลที่จะกด “ตกลง”?</summary>
+    <summary>อะไรที่ทำให้หน้าจอ B สร้างความมั่นใจได้มากกว่า?</summary>
     <div class="diff">
-      <p><b>A · แจ้งว่าส่งข้อมูลแล้ว</b>ในร่างแรกจาก AI เครื่องหมายถูกบอกว่าส่งข้อมูลแล้ว แต่ยังไม่บอกว่าได้บัตรไหม กด “ตกลง” แล้วต้องหาทางไปดูบัตรเอง</p>
-      <p><b>B · ยืนยันการจองและบอกทางไปดูบัตร</b>เห็นจำนวนบัตรและวันเวลา ตรวจรอบได้ทันที ชื่อปุ่มบอกทางไปดูบัตร และรู้ว่าจะกลับมาหาที่ไหน</p>
+      <p><b>A · AI สื่อสารว่าระบบทำอะไร</b>ข้อความว่าส่งข้อมูลเรียบร้อยเป็นการบอกว่าระบบทำอะไรสำเร็จ แต่ผู้ใช้ไม่ได้อยากรู้ว่าระบบทำอะไร ผู้ใช้อยากไปดูคอนเสิร์ต</p>
+      <p><b>B · AI สื่อสารให้ผู้ใช้มั่นใจ</b>ข้อความหลักสื่อสารให้ผู้ใช้สบายใจว่าได้บัตรแล้ว นอกจากนั้นยังรู้ด้วยว่าบัตรไปที่อีเมล์แล้ว และถ้ายังไม่วางใจสามารถกดไปดูบัตรได้ด้วย</p>
     </div>
-    <p>ระบบจองบัตรสำเร็จทั้งสองกรณี แต่มีเพียงแบบ B ที่บอกผู้จองทันทีว่าได้บัตรแล้ว ลองนับว่าต้องกดกี่ครั้งกว่าจะเห็นบัตร ตัวอย่างนี้ไม่มีปุ่มจองซ้ำ เราจึงยังสรุปไม่ได้ว่าแบบไหนช่วยลดการจองซ้ำ</p>
-    <p>ถ้ายังรอผล ควรบอกตามจริง เช่น “กำลังตรวจสอบการจอง ดูผลได้ที่บัตรของฉัน”</p>
+    <p>นอกจากเราเข้าใจก็ต้องสื่อสารให้ AI เข้าใจบริบทของผู้ใช้ และความคาดหวังของเราด้วย เพราะยิ่งบัตรราคาแพง หรือยิ่งเป็นงานที่มีความสำคัญ ผู้ใช้จะมีความกังวลสูง หน้าที่ของเราคือต้องสร้าง experience ที่ทำให้ผู้ใช้วางใจ แล้วถ้าเราทำสำเร็จ ผู้ใช้จะเชื่อใจ และการตัดสินใจซื้อครั้งถัดไปก็จะง่ายขึ้นแน่ๆ</p>
   </details>
 </div>
 <script>
   for (const stage of document.querySelectorAll<HTMLElement>('.stage')) {
     const views = stage.querySelectorAll<HTMLElement>('[data-view]');
+    const show = (to?: string) => {
+      stage.classList.add('playing');
+      stage.dataset.at = to; // หน้าแรกไม่ใช่หน้าต่างยืนยัน จึงไม่มีปุ่มปิด
+      for (const view of views) view.hidden = view.dataset.view !== to;
+    };
     for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-to]')) {
       button.onclick = () => {
-        stage.classList.add('playing');
-        stage.dataset.at = button.dataset.to; // หน้าแรกไม่ใช่หน้าต่างยืนยัน จึงไม่มีปุ่มปิด
-        for (const view of views) view.hidden = view.dataset.view !== button.dataset.to;
+        show(button.dataset.to);
         stage.querySelector<HTMLButtonElement>('[data-view]:not([hidden]) button')?.focus({preventScroll:true});
       };
     }
+    // ปิดแล้วหน้าต่างหายไป จากนั้นค่อยกลับมาเริ่มใหม่
+    stage.querySelector<HTMLButtonElement>('.close')!.onclick = () => {
+      stage.classList.add('closed');
+      setTimeout(() => { show('start'); stage.classList.remove('closed'); }, 1500);
+    };
   }
 </script>
 <style>
@@ -70,7 +76,8 @@ import { Check, Ticket, X, ArrowRight, RotateCcw, CalendarDays } from '@lucide/a
   .mark.ok{background:var(--mint)}
   .mark :global(svg){width:20px;height:20px;stroke-width:3}
   .receipt{background:white;border-radius:21px;box-shadow:0 2px 4px #002a4a0a,0 16px 36px -16px #002a4a30;font-size:16px;line-height:1.55}
-  .stage{position:relative}
+  .stage{position:relative;transition:opacity .4s}
+  .stage.closed{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
   .close{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--navy);cursor:pointer}
   .close:hover{background:var(--sky-t)}
   .close :global(svg){width:24px;height:24px}

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#292526" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <title>Coral เชื่อมการกดซ้ำและข้อความถามเข้ากับข้อสงสัยเรื่องบัตร</title>
+  <title>Coral รวบรวมความกังวลและสิ่งที่ผู้ใช้อยากได้ มาจัดลำดับความสำคัญ</title>
   <path stroke="#FF7154" opacity=".35" stroke-width="8" d="M35 218Q69 215 118 218"/>
   <g id="coral-think" transform="translate(74 76) scale(0.73 0.73)" color="#292526" stroke-width="8"><path d="M-18 120L-22 189L-34 192M19 120Q26 153 25 191L37 192"/><path d="M-33 120L-34 44Q0 40 33 44L36 121Q2 124 -33 120Z" fill="#FAF7F6" stroke="currentColor" stroke-width="8"/><circle cx="3" cy="66" r="7" stroke="none" fill="#FF7154"/><circle cx="3" cy="85" r="5" stroke="none" fill="#FF7154"/><g transform="rotate(12)"><path d="M-6 -33C-43 -34 -47 22 -11 31C38 44 49 -40 -6 -33Z" fill="#FAF7F6"/><path d="M-47 -20L45 -28M-28 -25L-28 -49L24 -57L30 -29Z" fill="#292526"/><circle cx="3" cy="-5" r="6" stroke="none" fill="#292526"/><circle cx="4" cy="15" r="6" stroke="none" fill="#292526"/></g><path d="M-33 56L-54 96L12 105M33 56L60 88L21 30"/></g>
   <g id="repeat" transform="translate(142 28) rotate(-7)">
