@@ -1,0 +1,144 @@
+---
+// การ์ตูนเลื่อนลง ฉากใหญ่ทีละฉาก แอปในเรื่องกดได้
+import { ArrowDown } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import Say from '../../components/landing/Say.astro';
+import AppWindow from '../../components/landing/AppWindow.astro';
+import Scraps from '../../components/landing/Scraps.astro';
+import Ending from '../../components/landing/Ending.astro';
+const problems = [
+  ['ในแชต', 'type', 'ใครตอบไปหรือยังนะ'],
+  ['ใน Excel', 'think', 'ไฟล์ล่าสุดคืออันไหน'],
+  ['ในกองนามบัตร', 'inspect', 'คนนี้สนใจอะไรนะ'],
+];
+const steps = [
+  ['coral', 'listen', 'ฟังทีมก่อน', 'ถามเพื่อนเซลส์ว่าลูกค้าหลุดไปตอนไหน'],
+  ['honey', 'think', 'เลือกเรื่องเดียว', 'ทุกเช้าอยากรู้ว่า วันนี้ต้องติดต่อใคร'],
+  ['mint', 'build', 'ชวน AI สร้างแอป', 'เล่าวิธีทำงานของทีม แล้วทำออกมาหลายๆ แบบ'],
+  ['sky', 'type', 'ให้เพื่อนลองใช้', 'ถ้ายังงง ก็กลับไปแก้ใหม่'],
+];
+---
+<Base title="สำหรับ Sales & Marketing | สร้างแอปตามลูกค้าของทีมเอง | UX Academy" description="ลูกค้าทักมาหลายทางจนตามไม่ทัน ดูว่า Coral ใช้ความเข้าใจคนกับ AI สร้างแอปของทีมขึ้นมาแก้ปัญหาเองได้อย่างไร">
+  <section class="hero wrap">
+    <span class="eyebrow">สำหรับ Sales &amp; Marketing</span>
+    <h1>ลูกค้าทักมาหลายทาง <br>แล้วใครกำลังตามอยู่?</h1>
+    <div class="who">
+      <Say>Sky ทักมาเมื่อวันจันทร์… ใครตอบหรือยังนะ?</Say>
+      <img src="/brand/cast/coral-think.svg" width="340" height="350" alt="">
+    </div>
+    <p class="lead">นี่คือ Coral ทำงานขายและการตลาด ลูกค้าเยอะ แต่กลัวลืมใครไป</p>
+    <a class="next note" href="#problem">ไปดูโต๊ะทำงานของ Coral <ArrowDown /></a>
+  </section>
+
+  <section class="band problems" id="problem">
+    <div class="wrap">
+      <h2>ชื่อลูกค้าอยู่ทุกที่ แต่ไม่เคยอยู่ที่เดียวกัน</h2>
+      <ol>
+        {problems.map(([where, pose, think], i) => (
+          <li class="pop" style={`--i:${i}`}>
+            <Say>{think}</Say>
+            <img src={`/brand/cast/coral-${pose}.svg`} width="340" height="350" alt="">
+            <b>{where}</b>
+          </li>
+        ))}
+      </ol>
+      <p class="tease note">ถ้าไม่มีแอปที่ตรงกับทีมเรา แล้วสร้างขึ้นมาเองล่ะ?</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Coral เลยชวนเพื่อนมาสร้างแอปของทีม</h2>
+      <ol class="steps">
+        {steps.map(([who, pose, name, text], i) => (
+          <li class="pop" style={`--i:${i}`}>
+            <img src={`/brand/cast/${who}-${pose}.svg`} width="340" height="350" alt="">
+            <h3>{name}</h3><p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="tease note">แล้วได้แอปหน้าตาแบบไหน?</p>
+    </div>
+  </section>
+
+  <section class="band built">
+    <div class="wrap">
+      <h2>จากกองข้อมูล กลายเป็นแอปที่ทีมใช้ทุกเช้า</h2>
+      <div class="pair">
+        <div>
+          <p class="note">ก่อนมีแอป</p>
+          <img src="/brand/cast/coral-think.svg" width="340" height="350" alt="Coral ยืนสงสัย">
+          <Scraps items={['LINE', 'Excel', 'นามบัตร', 'อีเมล', 'โพสต์อิท', 'ฟอร์ม']} />
+        </div>
+        <div>
+          <p class="note">แอปที่ Coral สร้าง</p>
+          <img src="/brand/cast/coral-love.svg" width="340" height="350" alt="Coral กอดหัวใจอย่างสบายใจ">
+          <AppWindow name="วันนี้คุยกับใคร" title="ติดต่อ 3 คน" items={['Sky รอใบเสนอราคา', 'Honey นัดดูตัวอย่าง', 'Mint ขอคุยต่อ']} action="ดูเรื่องของ Sky" result="ทักมาวันจันทร์ สนใจแบบทีม 8 คน" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band finale">
+    <div class="wrap">
+      <div class="call">
+        <div class="pop"><Say>สวัสดี Sky เรื่องแบบทีม 8 คน</Say><img src="/brand/cast/coral-hello.svg" width="340" height="350" alt=""></div>
+        <div class="pop" style="--i:3"><Say>จำได้ด้วย!</Say><img src="/brand/cast/sky-yay.svg" width="340" height="350" alt=""></div>
+      </div>
+      <h2>เช้านี้ Coral ไม่ลืมใครแล้ว</h2>
+    </div>
+  </section>
+
+  <Ending
+    learned={['ตอนที่ Coral ถามเพื่อนเซลส์ว่าลูกค้าหลุดไปตอนไหน', 'ตอนที่ชวน AI สร้างแอปออกมาหลายๆ แบบ', 'ตอนที่ให้เพื่อนลองใช้ แล้วกลับไปแก้']}
+    head="ทีมของคุณเสียเวลากับเรื่องไหนทุกวัน?"
+    ideas={[
+      ['ไม่รู้ว่าใครตามลูกค้าคนไหน', 'แอปบอกว่าวันนี้ต้องติดต่อใคร เรื่องอะไร'],
+      ['ทำใบเสนอราคาใหม่ทุกครั้ง', 'แอปเลือกแพ็กเกจแล้วได้ใบเสนอราคาพร้อมส่ง'],
+      ['ไม่รู้ว่าแคมเปญไหนได้ผล', 'แอปรวมผลทุกช่องทางให้ทีมดูด้วยกัน'],
+    ]}
+  />
+</Base>
+<script>
+  // ของแต่ละชิ้นโผล่มาครั้งเดียวเมื่อเลื่อนถึง ถ้าไม่มี JS ก็เห็นครบตั้งแต่แรก
+  const seen = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.remove('wait'); seen.unobserve(e.target); }
+  }, { threshold: .2 });
+  document.querySelectorAll('.pop').forEach(el => { el.classList.add('wait'); seen.observe(el); });
+</script>
+<style>
+  h2{text-align:center;text-wrap:balance}
+  .hero{text-align:center;padding-block:clamp(32px,4vw,56px)}
+  .hero h1{text-wrap:balance}
+  .who{margin-top:28px;font-size:clamp(21px,2.4vw,32px)}
+  .who img{width:clamp(240px,27vw,340px);margin:10px auto -24px}
+  .hero .lead{margin-inline:auto}
+  .next{display:inline-flex;align-items:center;gap:8px;font-size:clamp(23px,2.2vw,28px);text-decoration:none;padding:10px;margin-top:8px}
+  .next :global(svg){color:var(--coral)}
+  .tease{text-align:center;font-size:clamp(23px,2.4vw,32px);line-height:1.45;margin-top:clamp(32px,4vw,56px);text-wrap:balance}
+  .built{background:#edf5f7}
+  .pair,.call{display:flex;justify-content:center;align-items:start;gap:clamp(8px,8vw,120px);margin-top:24px}
+  .pair>div,.call>div{display:flex;flex-direction:column;align-items:center}
+  .pair img{width:210px;margin-bottom:-8px}
+  .pair .note{font-size:clamp(20px,2vw,26px)}
+  .problems{background:var(--honey-t)}
+  ol{list-style:none;padding:0;margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  li img{width:min(100%,260px);margin:4px auto -8px}
+  .problems li{font-size:22px}
+  .problems b{font-size:24px}
+  .finale{background:var(--sky-t)}
+  .call{font-size:clamp(17px,2vw,26px);margin:0 0 20px}
+  .call img{width:clamp(150px,26vw,320px)}
+  @media(prefers-reduced-motion:no-preference){
+    .pop{transition:opacity .4s,transform .55s cubic-bezier(.3,1.5,.6,1);transition-delay:calc(var(--i,0)*.12s)}
+    .pop.wait{opacity:0;transform:translateY(28px) rotate(-3deg)}
+  }
+  @media(max-width:760px){
+    ol{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:28px 16px}
+    li img{width:min(100%,200px)}
+    .steps p{font-size:16px;line-height:1.55}
+    .pair img{width:150px}
+  }
+</style>

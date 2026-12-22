@@ -1,0 +1,29 @@
+---
+// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง
+import { Check } from '@lucide/astro';
+interface Props { name: string; title: string; items: string[]; action?: string; result?: string }
+const { name, title, items, action, result } = Astro.props;
+---
+<div class="app">
+  <span class="bar">{name}</span>
+  <div class="body">
+    <strong>{title}</strong>
+    <ul>{items.map(t => <li><Check aria-hidden="true" />{t}</li>)}</ul>
+    {action && <details><summary>{action}</summary><p>{result}</p></details>}
+  </div>
+</div>
+<style>
+  .app{width:240px;flex:none;background:#fff;color:var(--navy);border:4px solid var(--ink);border-radius:20px;overflow:hidden;text-align:left;font-size:16px;line-height:1.45}
+  .bar{display:block;background:var(--navy);color:#fff;font-weight:600;padding:8px 14px}
+  .body{padding:14px}
+  strong{display:block;font-size:19px;line-height:1.35;text-wrap:balance}
+  ul{list-style:none;padding:0;margin:8px 0 0}
+  li{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+  li :global(svg){color:#1d7a69;margin-top:.15em}
+  details{margin-top:8px}
+  summary{list-style:none;background:var(--navy);color:#fff;border-radius:12px;padding:10px;text-align:center;text-decoration:none}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{background:#114b69}
+  details p{margin-top:10px;font-family:var(--note);font-size:20px;color:var(--ink);text-align:center;text-wrap:balance}
+  @media(max-width:540px){.app{width:164px;font-size:14px;border-radius:16px}.bar{padding:6px 10px}.body{padding:10px}strong{font-size:16px}li{gap:5px;padding:6px 0}}
+</style>

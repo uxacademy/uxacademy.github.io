@@ -1,0 +1,77 @@
+---
+// ท้ายเรื่องของหน้า /for/*: สิ่งที่เพิ่งได้เรียน → ชวนเรียนต่อ → ถ้ายังไม่ไป ชวนคิดถึงปัญหาในทีม
+import { ArrowRight, Check } from '@lucide/astro';
+import { workshops, canBuild } from '../../data/workshops';
+interface Props { learned: [interview: string, prototype: string, testing: string]; head: string; ideas: [problem: string, app: string][] }
+const { learned, head, ideas } = Astro.props;
+const course = workshops.find(w => w.name === 'Anyone Can Build')!;
+const topics = [
+  ['User Interview', 'ฟังคนที่จะใช้ ก่อนลงมือทำ'],
+  ['Prototype', 'ทำของให้ลองได้เร็วๆ ก่อนทำจริง'],
+  ['Usability Testing', 'ดูคนลองใช้ แล้วกลับมาแก้'],
+];
+---
+<section class="band learned">
+  <div class="wrap">
+    <h2>จากเรื่องนี้ คุณได้รู้จัก UX ไปแล้ว 3&nbsp;หัวข้อ</h2>
+    <ol>
+      {topics.map(([name, what], i) => (
+        <li>
+          <span class="tick"><Check aria-label="รู้จักแล้ว" /></span>
+          <h3 lang="en">{name}</h3>
+          <p>{what}</p>
+          <p class="note">{learned[i]}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<section class="band course">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">เรียนต่อ</span>
+      <h2>อยากลองทำทั้ง 3 อย่าง กับงานของคุณเองไหม</h2>
+      <p class="lead">เวิร์กช็อป <b lang="en">{course.name}</b> ชวนคุณ{course.outcome}</p>
+      <a class="button" href={canBuild}>ดูเวิร์กช็อป {course.name} <ArrowRight /></a>
+    </div>
+    <img src="/brand/cast/coral-build.svg" width="340" height="350" loading="lazy" alt="">
+  </div>
+</section>
+<section class="band later">
+  <div class="wrap">
+    <span class="eyebrow">ยังไม่พร้อมเรียน ไม่เป็นไร</span>
+    <h2>{head}</h2>
+    <p class="lead">ลองคิดดูเล่นๆ ว่าเรื่องไหนน่าจะสร้างแอปมาช่วยได้</p>
+    <ul>{ideas.map(([problem, app]) => <li><h3>“{problem}”</h3><p><ArrowRight /> {app}</p></li>)}</ul>
+    <p class="talk note">ถ้าอยากลองสร้างแอปให้คนในทีมใช้ และใช้ง่ายด้วย ลองคุยกับเรา</p>
+    <a class="button" href="/contact/#team">คุยกับเรา <ArrowRight /></a>
+    <p class="other">หรือ <a href="/workshop/">ดูเวิร์กช็อปทั้งหมด</a></p>
+    <p class="safe">เริ่มลองด้วยข้อมูลสมมติก่อน แล้วคุยกับทีม IT ก่อนใช้ข้อมูลจริงขององค์กร</p>
+  </div>
+</section>
+<style>
+  h2,.lead{text-wrap:balance}
+  .learned,.later{text-align:center}
+  ol,ul{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+  .learned li{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:24px 20px}
+  .tick{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--mint);margin:0 auto 10px}
+  .tick :global(svg){width:28px;height:28px;stroke-width:3}
+  .learned .note{font-size:20px;line-height:1.5;margin-top:10px;text-wrap:balance}
+  .course{background:var(--sky-t)}
+  .course .wrap{display:grid;grid-template-columns:1fr minmax(160px,300px);gap:clamp(20px,5vw,72px);align-items:center}
+  .course .button{margin-top:24px}
+  .later{background:var(--mint-t);margin-bottom:calc(-1*clamp(70px,9vw,130px))}
+  .later .lead{margin-inline:auto}
+  .later ul{text-align:left;margin-bottom:clamp(28px,4vw,48px)}
+  .later li{border-top:3px solid var(--navy);padding-top:14px}
+  .later li p{margin-top:4px}
+  .talk{font-size:clamp(22px,2.2vw,30px);line-height:1.45;margin-bottom:18px;text-wrap:balance}
+  .other{margin-top:16px}
+  .safe{font-size:16px;margin-top:28px;text-wrap:balance}
+  @media(max-width:760px){
+    ol,ul{grid-template-columns:1fr}
+    .course .wrap{grid-template-columns:1fr}
+    .course img{width:200px;margin:auto;grid-row:1}
+    .course .button{font-size:16px;padding-inline:18px}
+  }
+</style>

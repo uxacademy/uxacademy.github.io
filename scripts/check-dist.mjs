@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
 const must = [
-  '/', '/workshop/', '/blog/', '/contact/', '/brand/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
+  '/', '/workshop/', '/blog/', '/contact/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
   '/case-study/ui/2015/08/03/outlook-new-look/', '/event/2015/05/04/ux-talk-first-skeaker-arnon-homepirom/',
   '/study/2014/10/22/case-study-olx-and-kaidee/', '/study/2015/04/01/question-as-ux/',
   '/study/2015/11/02/why-everyone-should-learn-ux-2/', '/study/prototype/2015/10/03/three-pillars-of-agile-discovery/',

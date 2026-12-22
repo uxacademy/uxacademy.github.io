@@ -4,7 +4,7 @@ import LessonArt from '../components/LessonArt.astro';
 import Booking from '../components/booking/Booking.astro';
 import Toolbox from '../components/Toolbox.astro';
 import { ArrowDown, ArrowRight } from '@lucide/astro';
-import { workshops } from '../data/workshops';
+import { canBuild } from '../data/workshops';
 
 const process = [
   { n: '01', en: 'Understand', th: 'เข้าใจ', scene: 'understand', text: 'ชวนให้ผู้ใช้เล่าประสบการณ์ในการจองบัตรครั้งล่าสุด' },
@@ -45,15 +45,14 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
   ] },
 ];
 
-const canBuild = `/workshop/#course-${workshops.findIndex(w => w.name === 'Anyone Can Build')}`;
-
+// สามอาชีพแรกมีหน้าของตัวเอง และเป็นสามรายการที่แสดงบนมือถือ
 const cases = [
+  ['HRD', 'ที่อยากทำระบบ E-Learning', 'และให้พนักงานประเมินผลตัวเอง', '/for/hrd/'],
+  ['Sales', 'ที่อยากเติมระบบ CRM', 'เพื่อดูแลลูกค้าเฉพาะกลุ่ม', '/for/sales-marketing/'],
+  ['Procurement', 'ที่อยากทำระบบประมูลใช้เอง', 'เพื่อลดงาน operation ลง', '/for/procurement/'],
   ['HR', 'ที่อยากสร้างระบบ Onboarding', 'ให้พนักงานเริ่มงานได้อย่างมั่นใจ'],
   ['Finance', 'ที่อยากสร้างระบบเบิกจ่าย', 'ให้พนักงานเบิกเงินได้เร็วขึ้น'],
-  ['Sales', 'ที่อยากเติมระบบ CRM', 'เพื่อดูแลลูกค้าเฉพาะกลุ่ม'],
-  ['HRD', 'ที่อยากทำระบบ E-Learning', 'และให้พนักงานประเมินผลตัวเอง'],
   ['PM', 'ที่อยากลองทำระบบจัดการงานเอง', 'เพื่อให้เข้ากับโลกยุค AI'],
-  ['Procurement', 'ที่อยากทำระบบประมูลใช้เอง', 'เพื่อลดงาน operation ลง'],
 ];
 ---
 <Base title="UX Academy | เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น" description="UX ใช้แก้ปัญหาอะไร ดูจากหน้าจองบัตรตั้งแต่หน้าแรก แล้วรู้จัก Design Process และแผนที่คำศัพท์ของคนทำ UX UI กับ UX Academy">
@@ -159,7 +158,7 @@ const cases = [
       <div class="story">
         <p class="ask">AI ช่วยให้เราสร้างสิ่งที่คิดได้ง่ายขึ้น<span class="note">แล้วถ้าเราเริ่มต้นจากการเข้าใจคนที่กำลังจะใช้มันล่ะ?</span></p>
         <ul class="cases">
-          {cases.map(([who, make, goal]) => <li><h3 lang="en">{who}</h3><p>{make}<br>{goal}</p></li>)}
+          {cases.map(([who, make, goal, href]) => <li><h3 lang="en">{href ? <a href={href}>{who} <ArrowRight /></a> : who}</h3><p>{make}<br>{goal}</p></li>)}
         </ul>
         <div class="closing">
           <p>คุณมีความเชี่ยวชาญในงานของคุณอยู่แล้ว<br>เราชวนคุณมาเติมวิธีคิดแบบ UX<br>แล้วใช้ AI สร้างสิ่งที่แก้ปัญหาให้คนได้จริง</p>

@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import '../styles/global.css';
-import { NAV, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
+import { NAV, FOR, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
@@ -46,6 +46,10 @@ const canonical = new URL(path, Astro.site);
       <div>
         <b>ไปที่</b>
         <ul>{NAV.map(n => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <b>สำหรับสายงาน</b>
+        <ul>{FOR.map(n => <li><a href={n.href}>{n.label}</a></li>)}</ul>
       </div>
       <div>
         <b>ติดต่อและสื่อ</b>

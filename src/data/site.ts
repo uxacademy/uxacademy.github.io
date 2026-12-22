@@ -10,6 +10,13 @@ export const NAV = [
   { href: '/contact/', label: 'Contact' },
 ];
 
+// หน้าเล่าเรื่องสำหรับแต่ละสายงาน
+export const FOR = [
+  { href: '/for/hrd/', label: 'HRD' },
+  { href: '/for/sales-marketing/', label: 'Sales & Marketing' },
+  { href: '/for/procurement/', label: 'Procurement' },
+];
+
 export const mailto = (subject: string, lines: string[] = []) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}` +
   (lines.length ? '&body=' + encodeURIComponent(lines.join('\r\n')) : '');

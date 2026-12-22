@@ -53,3 +53,5 @@ export const workshops: Workshop[] = [
     audience: 'ผู้เชี่ยวชาญในสายงาน',
   },
 ];
+
+export const canBuild = `/workshop/#course-${workshops.findIndex(w => w.name === 'Anyone Can Build')}`;
