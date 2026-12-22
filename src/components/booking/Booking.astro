@@ -5,7 +5,7 @@ import { Check, Ticket, X, ArrowRight, RotateCcw, CalendarDays } from '@lucide/a
 <div class="pair">
   {[false,true].map(after => (
     <figure>
-      <figcaption class="note"><span class:list={['mark',{ok:after}]} role="img" aria-label={after ? 'ถูก' : 'ผิด'}>{after ? <Check aria-hidden="true"/> : <X aria-hidden="true"/>}</span>{after ? 'B · AI ที่เข้าใจ UX' : 'A · AI ไม่สนใจ UX'}</figcaption>
+      <figcaption class="note"><span class:list={['mark',{ok:after}]} role="img" aria-label={after ? 'ถูก' : 'ผิด'}>{after ? <Check aria-hidden="true"/> : <X aria-hidden="true"/>}</span>{after ? 'B · สั่ง AI แบบเข้าใจ UX' : 'A · สั่ง AI ตรงๆ'}</figcaption>
       <div class="receipt ss-stage">
         <div class="stage" aria-live="polite" aria-atomic="true">
           <button class="close" aria-label="ปิด"><X aria-hidden="true"/></button>
