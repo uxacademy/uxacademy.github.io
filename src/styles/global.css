@@ -55,8 +55,9 @@ p{margin:0}
 
 /* footer */
 .site-foot{background:var(--navy);color:var(--paper);margin-top:clamp(70px,9vw,130px);padding:clamp(40px,6vw,72px) 0 32px;font-size:16px}
-.site-foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.site-foot .wrap{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:32px}
 .site-foot img{width:190px}
+.site-foot .motto{font:700 clamp(24px,2.3vw,32px)/1.2 Arial,sans-serif;letter-spacing:-.035em;margin-top:24px}
 .site-foot ul{list-style:none;margin:0;padding:0}
 .site-foot li{margin:6px 0}
 .site-foot b{display:block;font:600 14px/1.5 var(--body);letter-spacing:.12em;margin-bottom:10px;color:var(--mint)}

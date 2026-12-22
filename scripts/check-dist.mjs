@@ -22,6 +22,8 @@ for (const p of pages) {
   }
 }
 assert.equal(readFileSync('dist/index.html', 'utf8').includes('id="course"'), true, 'ขาด /#course');
+const anchor = readFileSync('dist/index.html', 'utf8').match(/\/workshop\/#(course-\d+)/)?.[1];
+assert(anchor && readFileSync('dist/workshop/index.html', 'utf8').includes(`id="${anchor}"`), 'CTA Anyone Can Build ต้องชี้ไปที่เวิร์กช็อปที่มีจริง');
 assert.equal(readFileSync('dist/workshop/index.html', 'utf8').includes('[รอข้อมูล]'), false, 'build เผยแพร่ต้องไม่มีช่องรอข้อมูล');
 console.log(`ตรวจ ${pages.length} หน้า ลิงก์ภายในเสีย ${bad} จุด`);
 process.exit(bad ? 1 : 0);

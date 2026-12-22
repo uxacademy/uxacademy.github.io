@@ -4,6 +4,7 @@ import LessonArt from '../components/LessonArt.astro';
 import Booking from '../components/booking/Booking.astro';
 import Toolbox from '../components/Toolbox.astro';
 import { ArrowDown, ArrowRight } from '@lucide/astro';
+import { workshops } from '../data/workshops';
 
 const process = [
   { n: '01', en: 'Understand', th: 'เข้าใจ', scene: 'understand', text: 'ชวนให้ผู้ใช้เล่าประสบการณ์ในการจองบัตรครั้งล่าสุด' },
@@ -43,14 +44,22 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
     ['Accessibility', 'ใช้ได้ทุกคน'],
   ] },
 ];
+
+const canBuild = `/workshop/#course-${workshops.findIndex(w => w.name === 'Anyone Can Build')}`;
+
+const cases = [
+  ['HR', 'ที่อยากสร้างระบบ Onboarding', 'ให้พนักงานเริ่มงานได้อย่างมั่นใจ'],
+  ['Finance', 'ที่อยากสร้างระบบเบิกจ่าย', 'ให้พนักงานเบิกเงินได้เร็วขึ้น'],
+  ['Sales', 'ที่อยากเติมระบบ CRM', 'เพื่อดูแลลูกค้าเฉพาะกลุ่ม'],
+  ['HRD', 'ที่อยากทำระบบ E-Learning', 'และให้พนักงานประเมินผลตัวเอง'],
+  ['PM', 'ที่อยากลองทำระบบจัดการงานเอง', 'เพื่อให้เข้ากับโลกยุค AI'],
+  ['Procurement', 'ที่อยากทำระบบประมูลใช้เอง', 'เพื่อลดงาน operation ลง'],
+];
 ---
 <Base title="UX Academy | เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น" description="UX ใช้แก้ปัญหาอะไร ดูจากหน้าจองบัตรตั้งแต่หน้าแรก แล้วรู้จัก Design Process และแผนที่คำศัพท์ของคนทำ UX UI กับ UX Academy">
   <section class="hero wrap">
-    <div>
-      <h1 lang="en">Understand people.<br>Design better<br>experiences.</h1>
-      <p class="note tagline"><span class="ul">เข้าใจคน<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="#FF7154" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span> ออกแบบประสบการณ์ให้ดีขึ้น</p>
-      <p class="intro">UX Academy ชวนคนทำผลิตภัณฑ์ฝึก UX<br class="wide"/> ลองบทเรียนนี้ ดู<a href="/workshop/">เวิร์กช็อป</a> หรือ<a href="/contact/#team">จัดอบรมให้ทีม</a></p>
-    </div>
+    <h1 class="big" lang="en">Anyone can build.<br>Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="#FF7154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="#FF7154" stroke="#292526" stroke-width="4" stroke-linejoin="round"/></svg></h1>
+    <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น<br/> ลองบทเรียนนี้ ดู<a href="/workshop/">เวิร์กช็อป</a> หรือ<a href="/contact/#team">จัดอบรมให้ทีม</a></p>
     <img src="/brand/lesson/people.svg" width="1000" height="516" alt="Coral, Mint, Sky และ Honey นั่งโต๊ะเดียวกัน กำลังคิดถึงบัตรคอนเสิร์ต วันงาน และวิธีเปิดบัตร">
     <a class="next" href="#lesson"><span class="note">UX ใช้แก้ปัญหาอะไร?</span><ArrowDown /></a>
   </section>
@@ -139,9 +148,30 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
     <Toolbox />
   </section>
 
+  <section class="band matters" id="anyone-can-build">
+    <div class="wrap">
+      <span class="eyebrow">05 / ANYONE CAN BUILD</span>
+      <h2 class="big" lang="en">Anyone can build.<br>Let’s create something <br class="sm"><span class="ringed">that matters<svg viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true"><path d="M240 18C73 -7 -27 37 23 56C88 79 332 60 279 26Q253 10 197 11" fill="none" stroke="#FF7154" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>.</h2>
+      <picture class="payoff">
+        <source media="(max-width:760px)" srcset="/brand/home/people-helped-mobile.svg" width="800" height="600" />
+        <img src="/brand/home/people-helped.svg" width="1500" height="500" loading="lazy" alt="คนทำงานแต่ละฝ่ายสร้างและใช้เครื่องมือของตัวเอง เช่น HR ใช้เช็กลิสต์ต้อนรับพนักงานใหม่ Finance ตรวจใบเบิกเงิน และ Sales ดูข้อมูลลูกค้าระหว่างคุยโทรศัพท์" />
+      </picture>
+      <div class="story">
+        <p class="ask">AI ช่วยให้เราสร้างสิ่งที่คิดได้ง่ายขึ้น<span class="note">แล้วถ้าเราเริ่มต้นจากการเข้าใจคนที่กำลังจะใช้มันล่ะ?</span></p>
+        <ul class="cases">
+          {cases.map(([who, make, goal]) => <li><h3 lang="en">{who}</h3><p>{make}<br>{goal}</p></li>)}
+        </ul>
+        <div class="closing">
+          <p>คุณมีความเชี่ยวชาญในงานของคุณอยู่แล้ว<br>เราชวนคุณมาเติมวิธีคิดแบบ UX<br>แล้วใช้ AI สร้างสิ่งที่แก้ปัญหาให้คนได้จริง</p>
+          <a class="button" href={canBuild}>มาลองสร้างด้วยกันใน Anyone Can Build <ArrowRight /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band help" id="course">
     <div class="wrap">
-      <span class="eyebrow">05 / เราช่วยคุณได้อย่างไร</span>
+      <span class="eyebrow">06 / เราช่วยคุณได้อย่างไร</span>
       <h2>เราเรียนรู้ไปด้วยกันได้หลายทาง</h2>
       <ul class="ways">
         <li>
@@ -163,21 +193,29 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
 
 <style>
   /* hero */
-  .hero{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;column-gap:3%;padding-block:clamp(32px,5vw,82px) 28px}
-  .hero h1{font:700 clamp(36px,4.75vw,68px)/1.04 Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
-  .intro{margin-top:22px;font-size:clamp(16px,1.3vw,19px);line-height:1.65}
-  @media(max-width:1050px){.wide{display:none}}
-  .tagline{font-size:clamp(22px,2.2vw,34px);line-height:1.5;margin-top:26px}
+  /* Headline ภาพเปิดและภาพปิดใช้ขนาดเดียวกัน กว้างเต็มคอลัมน์ในสองบรรทัด */
+  .big{font:700 clamp(36px,5vw,72px)/1.08 Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+  .sm{display:none}
+  /* desktop: ทุกชิ้นอยู่บนแกนกลางเดียว ต่อกับบทเรียน 01 ที่อยู่กึ่งกลาง */
+  .hero{display:grid;justify-items:center;text-align:center;padding-block:clamp(36px,4vw,56px) 24px}
+  .hero img{width:min(100%,600px);margin-top:clamp(20px,2vw,28px)}
+  .intro{margin-top:clamp(28px,2.8vw,40px);font-size:clamp(17px,1.4vw,20px);line-height:1.7}
   .ul{position:relative;white-space:nowrap}
+  /* margin ลบเท่ากับความกว้าง หัวใจจึงห้อยท้ายโดยไม่ดึงแกนกลาง */
+  .heart{display:inline-block;width:.62em;margin:0 -.84em 0 .22em;transform:rotate(9deg)}
   .ul svg{position:absolute;left:-4%;bottom:-.42em;width:108%;height:.5em;max-width:none}
-  .next{grid-column:1/-1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;margin-top:clamp(0px,2vw,32px);padding:8px 16px;text-align:center}
+  .intro a{white-space:nowrap}
+  .next{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;margin-top:12px;padding-block:8px}
   .next .note{font-size:clamp(24px,2.6vw,34px);color:var(--navy)}
   .next :global(svg){width:34px;height:34px;color:var(--coral);stroke-width:2.6}
   .next:hover .note{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:8px}
   @media(max-width:760px){
-    .hero{grid-template-columns:1fr;gap:18px}
-    .hero h1{font-size:min(9.5vw,64px)}
-    .hero img{width:min(100%,520px);margin-inline:auto}
+    .big{font-size:min(8.6vw,64px)}
+    .sm{display:inline}
+    .hero{justify-items:start;text-align:left;row-gap:18px;padding-block:32px}
+    .hero img{width:min(100%,520px);margin:8px auto 0}
+    .intro{margin-top:18px}
+    .next{flex-direction:row;gap:10px;justify-self:center;margin-top:0}
   }
 
   .case{padding:clamp(48px,6vw,84px) 0;background:#edf5f7}
@@ -245,7 +283,30 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
     .orbits b{font-size:clamp(17px,5vw,26px)}
   }
   @media(max-width:540px){.map{grid-template-columns:1fr}.map li{margin-top:10px}}
-  /* 05 help */
+  /* 05 anyone can build */
+  .matters{background:var(--mint-t);padding-block:clamp(48px,5vw,72px)}
+  .ringed{position:relative;isolation:isolate;display:inline-block}
+  .matters h2{line-height:1.2}
+  .ringed svg{position:absolute;z-index:-1;left:-4.5%;top:-8%;width:112%;height:122%;max-width:none}
+  .payoff{display:block;margin-top:clamp(24px,3vw,40px)}
+  .payoff img{width:100%}
+  .story{display:grid;grid-template-columns:1fr 1.7fr;grid-template-rows:auto 1fr;gap:32px 5%;margin-top:clamp(28px,3vw,44px)}
+  .ask{font-size:clamp(17px,1.4vw,20px)}
+  .ask .note{display:block;margin-top:6px;font-size:clamp(24px,2.3vw,33px);line-height:1.45;color:var(--navy);text-wrap:balance}
+  .cases{grid-area:1/2/3/3;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(20px,3vw,48px)}
+  .cases li{border-top:3px solid var(--navy);padding-top:12px}
+  .cases p{margin-top:4px;line-height:1.6}
+  .closing{align-self:end}
+  .closing p{font-size:clamp(16px,1.35vw,19px);line-height:1.65;font-weight:600}
+  .closing .button{margin-top:20px;font-size:17px}
+  @media(max-width:1180px){.story{grid-template:none}.cases{grid-area:auto}}
+  @media(max-width:760px){
+    .cases{grid-template-columns:1fr}
+    .cases li:nth-child(n+4){display:none}
+    .closing p{font-size:min(4.8vw,20px)}
+    .closing .button{font-size:clamp(15px,4.1vw,17px);padding-inline:16px}
+  }
+  /* 06 help */
   .ways{list-style:none;padding:0;margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
   .ways li{border-top:3px solid var(--coral);padding-top:18px}
   .ways h3 a{text-decoration:none;display:inline-block;padding:6px 0}
