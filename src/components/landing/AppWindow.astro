@@ -1,14 +1,14 @@
 ---
-// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง
-import { Check } from '@lucide/astro';
-interface Props { name: string; title: string; items: string[]; action?: string; result?: string }
-const { name, title, items, action, result } = Astro.props;
+// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง ใส่ search เมื่อเป็นแอปค้นหา (ช่องค้นหาแทนหัวเรื่อง)
+import { Check, ChevronRight, Search } from '@lucide/astro';
+interface Props { name: string; title?: string; search?: string; items: string[]; action?: string; result?: string }
+const { name, title, search, items, action, result } = Astro.props;
 ---
 <div class="app">
   <span class="bar">{name}</span>
   <div class="body">
-    <strong>{title}</strong>
-    <ul>{items.map(t => <li><Check aria-hidden="true" />{t}</li>)}</ul>
+    {search ? <span class="find"><Search aria-hidden="true" />{search}</span> : <strong>{title}</strong>}
+    <ul>{items.map(t => <li class:list={{ go: search }}>{search ? <>{t}<ChevronRight aria-hidden="true" /></> : <><Check aria-hidden="true" />{t}</>}</li>)}</ul>
     {action && <details><summary>{action}</summary><p>{result}</p></details>}
   </div>
 </div>
@@ -20,6 +20,9 @@ const { name, title, items, action, result } = Astro.props;
   ul{list-style:none;padding:0;margin:8px 0 0}
   li{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
   li :global(svg){color:#1d7a69;margin-top:.15em}
+  .find{display:flex;align-items:center;gap:8px;background:#e9ecee;color:#5b6772;border-radius:10px;padding:8px 10px}
+  .go{justify-content:space-between;font-weight:600}
+  .go :global(svg){color:#a9b1b9}
   details{margin-top:8px}
   summary{list-style:none;background:var(--navy);color:#fff;border-radius:12px;padding:10px;text-align:center;text-decoration:none}
   summary::-webkit-details-marker{display:none}
