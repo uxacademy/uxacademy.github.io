@@ -1,0 +1,57 @@
+---
+// ด่านรหัสของ /admin: กันคนผ่านมาเห็นเฉยๆ ไม่ใช่ความปลอดภัยจริง
+// shortcut: เนื้อหายังอยู่ใน HTML ที่ใครก็เปิดดู source ได้ ถ้าจะใส่ของที่เป็นความลับ ต้องย้ายไปหลัง login ฝั่ง server
+import Base from '../../layouts/Base.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+const menu = [['/admin/ads/', 'Ads']];
+const path = Astro.url.pathname;
+---
+<Base title={`${title} | Admin | UX Academy`} description="หน้าภายในของ UX Academy" noindex>
+  <div class="wrap admin">
+    <form id="gate">
+      <h1>Admin</h1>
+      <label for="code">รหัสเข้าหน้า admin</label>
+      <div>
+        <input id="code" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gate-msg">
+        <button class="button">เข้า</button>
+      </div>
+      <p id="gate-msg" role="alert"></p>
+    </form>
+    <div id="admin" hidden>
+      <nav aria-label="เมนู admin">
+        <a href="/admin/" aria-current={path === '/admin/' ? 'page' : undefined}>Admin</a>
+        {menu.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<script>
+  // เก็บเป็น SHA-256 ของรหัส ไม่เก็บรหัสตรงๆ ในโค้ด
+  const HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+  const gate = document.querySelector<HTMLFormElement>('#gate')!;
+  const open = () => { gate.hidden = true; document.querySelector<HTMLElement>('#admin')!.hidden = false; };
+  if (sessionStorage.getItem('admin') === HASH) open();
+  gate.onsubmit = async e => {
+    e.preventDefault();
+    const code = gate.querySelector('input')!;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code.value));
+    const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (hex === HASH) { sessionStorage.setItem('admin', HASH); open(); }
+    else { gate.querySelector('p')!.textContent = 'รหัสไม่ถูก ลองใหม่อีกครั้ง'; code.select(); }
+  };
+</script>
+
+<style>
+  .admin{padding-block:clamp(24px,4vw,48px);min-height:60svh}
+  #gate{max-width:360px;margin:8vh auto}
+  #gate label{display:block;margin:16px 0 6px;font-weight:600}
+  #gate div{display:flex;gap:8px}
+  #gate input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff}
+  #gate p{color:#a3271a;font-weight:600;min-height:1.6em;margin-top:8px}
+  nav{display:flex;gap:8px;margin-bottom:28px;border-bottom:3px solid var(--ink);padding-bottom:12px}
+  nav a{font-weight:600;padding:6px 14px;border-radius:40px;min-height:44px;display:inline-flex;align-items:center}
+  nav a[aria-current]{background:var(--navy);color:#fff}
+</style>

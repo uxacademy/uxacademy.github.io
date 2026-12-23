@@ -5,5 +5,5 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://uxacademy.in.th',
   trailingSlash: 'always',
-  integrations: [sitemap(), react()],
+  integrations: [sitemap({ filter: page => !page.includes('/admin/') }), react()],
 });

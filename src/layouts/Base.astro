@@ -2,8 +2,8 @@
 import { ArrowUpRight } from '@lucide/astro';
 import '../styles/global.css';
 import { NAV, FOR, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const canonical = new URL(path, Astro.site);
@@ -15,6 +15,7 @@ const canonical = new URL(path, Astro.site);
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
+  {noindex && <meta name="robots" content="noindex">}
   <link rel="canonical" href={canonical}>
   <link rel="icon" type="image/svg+xml" href="/brand/logos/symbol.svg">
   <link rel="alternate" type="application/rss+xml" title="UX Academy" href="/feed.xml">

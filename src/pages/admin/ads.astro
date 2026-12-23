@@ -1,0 +1,89 @@
+---
+// รวม Ad จำลองของแต่ละอาชีพ ใช้อ้างอิงก่อนทำ Ad จริง ข้อความและภาพเป็นฉบับร่าง
+import Gate from '../../components/admin/Gate.astro';
+import Say from '../../components/landing/Say.astro';
+import Scraps from '../../components/landing/Scraps.astro';
+import HrApp from '../../stageshow/HrApp';
+const promises = ['เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร', 'ใช้ได้ทันที'];
+const asks = ['จอดรถได้ที่ไหน?', 'ค่ารักษาเบิกยังไง?', 'ลาพักร้อนได้กี่วัน?'];
+const scraps = ['อีเมล', 'Excel', 'สไลด์', 'แชต'];
+const groups = [
+  { job: 'HRD', page: '/for/hrd/', ads: [
+    { v: 'A', name: 'สัญญาตรงตัว', note: 'แบบที่เลือกใช้ ส่วนเปิดของหน้าทำตามแบบนี้', text: 'ลดงานซ้ำซ้อนของ HR ด้วยระบบอัตโนมัติที่สร้างเอง เป็นของเราเอง แก้ได้ตลอด ไม่ต้องรอใคร ใช้ได้ทันที', head: 'สร้างระบบของทีม HR เอง ไม่ต้องเขียนโค้ด' },
+    { v: 'B', name: 'เริ่มจากปัญหา', note: 'ไม่ได้เลือก หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'พนักงานใหม่ถามเรื่องเดิมทุกเดือนใช่ไหม ลดงานซ้ำซ้อนด้วยแอปที่ HR สร้างเอง แก้ได้ตลอด ไม่ต้องรอใคร', head: 'ให้แอปตอบแทน สร้างเองได้ ใช้ได้ทันที' },
+    { v: 'C', name: 'ก่อน → หลัง', note: 'ไม่ได้เลือก หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'จากคำตอบที่กระจายอยู่ในอีเมล Excel และแชต เป็นแอปเดียวของทีม HR เป็นของเราเอง แก้ได้ตลอด ไม่ต้องรอใคร', head: 'ลดงานซ้ำซ้อน ด้วยแอปที่ทีมสร้างเอง' },
+  ] },
+  { job: 'Sales & Marketing', page: '/for/sales-marketing/', ads: [] },
+  { job: 'จัดซื้อ', page: '/for/procurement/', ads: [] },
+];
+---
+<Gate title="Ads">
+  <h1>Ads</h1>
+  <p class="lead">Ad จำลองแบบ feed ของแต่ละอาชีพ เป็นฉบับร่างสำหรับอ้างอิง ยังไม่ใช่ชิ้นงานที่ยิงจริง</p>
+  {groups.map(g => (
+    <section>
+      <h2>{g.job}</h2>
+      <p>พาไปที่ <a href={g.page}>{g.page}</a></p>
+      {g.ads.length === 0 && <p class="none">ยังไม่มี Ad ของอาชีพนี้</p>}
+      <div class="ads">
+        {g.ads.map(ad => (
+          <figure>
+            <figcaption><b>{ad.v}: {ad.name}</b>{ad.note}</figcaption>
+            <div class="po-post">
+              <span class="po-page"><img src="/brand/logos/symbol.svg" width="40" height="40" alt=""><span><b>UX Academy</b><small>ได้รับการสนับสนุน</small></span></span>
+              <span class="po-text">{ad.text}</span>
+              <span class="po-art" data-art={ad.v} aria-hidden="true">
+                {ad.v === 'A' && <><strong>ลดงานซ้ำซ้อน ด้วยแอปที่ HR สร้างเอง</strong><span class="po-tags">{promises.map(p => <i>{p}</i>)}</span><span class="po-shot"><HrApp screen="home" client:only="react" /></span></>}
+                {ad.v === 'B' && <><span class="po-bub">{asks.map(a => <Say>{a}</Say>)}</span><span class="po-shot"><img src="/brand/cast/coral-think.svg" width="340" height="350" alt=""><span><HrApp screen="answer" client:only="react" /></span></span><strong>ตอบคำถามเดิม ทุกเดือน?</strong></>}
+                {ad.v === 'C' && <><span class="po-half"><b>ก่อน</b><Scraps items={scraps} /></span><span class="po-half po-top"><b>หลัง</b><span class="po-shot"><HrApp screen="home" client:only="react" /></span></span><strong>แอปของทีม HR เอง แก้ได้ตลอด</strong></>}
+              </span>
+              <span class="po-link"><span><small>UXACADEMY.IN.TH</small><b>{ad.head}</b></span><em>ดูเพิ่มเติม</em></span>
+            </div>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+</Gate>
+
+<style is:global>
+  .admin section{margin-top:40px}
+  .none{color:#5b6772}
+  .ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),400px));gap:32px 24px;margin-top:16px}
+  .ads figure{margin:0}
+  .ads figcaption{margin-bottom:10px;min-height:3.2em}
+  .ads figcaption b{display:block}
+  /* ตัว Ad เลียนหน้าตา feed จึงใช้ฟอนต์ระบบ ไม่ใช่ฟอนต์ของเว็บ */
+  .po-post{font:15px/1.45 system-ui,sans-serif;box-shadow:0 0 0 1px #0002,0 4px 16px #0001}
+  .po-post{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:#fff;color:#1c1e21;text-align:left;}
+  .po-post>span{display:block}
+  .po-page{display:flex!important;gap:10px;align-items:center;padding:12px}
+  .po-page img{width:40px;height:40px;border-radius:50%;background:var(--paper)}
+  .po-page b,.po-page small{display:block}
+  .po-post small{color:#65676b;font-size:12px}
+  .po-text{padding:0 12px 12px}
+  .po-art{position:relative;aspect-ratio:1;overflow:hidden;font-family:var(--body);color:var(--navy);text-align:center}
+  .po-art>strong{display:block;font-size:30px;line-height:1.25;text-wrap:balance}
+  .po-art[data-art=A]{background:var(--navy);color:#fff;padding:28px 20px 0}
+  .po-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+  .po-tags i{font-style:normal;font-weight:600;font-size:14px;background:var(--honey);color:var(--navy);border-radius:40px;padding:2px 12px}
+  .po-shot{display:block;width:200px;margin:10px auto 0;text-align:left;pointer-events:none}
+  .po-art[data-art=B] .po-shot{display:flex;align-items:flex-start;width:auto}
+  .po-art[data-art=B] .po-shot>span{width:150px;flex:none}
+  .po-art[data-art=B] .po-shot img{width:38%;margin:20px -10px 0 0}
+  .po-art[data-art=B]{background:var(--sky-t);padding:22px 12px 0}
+  .po-bub{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px;font-size:17px}
+  .po-bub .say{padding:5px 12px}
+  .po-art[data-art=B]>strong{position:absolute;inset:auto 0 0;background:var(--navy);color:#fff;padding:12px}
+  .po-art[data-art=C]{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+  .po-half{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--coral-t)}
+  .po-half+.po-half{background:var(--mint-t)}
+  .po-half b{font-size:14px;letter-spacing:.12em}
+  .po-half .scraps{zoom:.68}
+  .po-top{justify-content:flex-start;padding-top:14px;gap:0;overflow:hidden}
+  .po-half .po-shot{width:150px;margin-top:4px}
+  .po-art[data-art=C]>strong{grid-column:1/-1;background:var(--navy);color:#fff;padding:12px;font-size:24px}
+  .po-link{display:flex!important;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;background:#f0f2f5}
+  .po-link b{display:block;font-size:16px;line-height:1.3}
+  .po-link em{flex:none;font-style:normal;font-weight:600;background:#e4e6eb;border-radius:6px;padding:8px 12px}
+</style>
