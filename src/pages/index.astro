@@ -58,7 +58,8 @@ const cases = [
 <Base title="UX Academy | เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น" description="UX ใช้แก้ปัญหาอะไร ดูจากหน้าจองบัตรตั้งแต่หน้าแรก แล้วรู้จัก Design Process และแผนที่คำศัพท์ของคนทำ UX UI กับ UX Academy">
   <section class="hero wrap">
     <h1 class="big" lang="en">Anyone can build.<br>Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="#FF7154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="#FF7154" stroke="#292526" stroke-width="4" stroke-linejoin="round"/></svg></h1>
-    <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น<br/> ลองบทเรียนนี้ ดู<a href="/workshop/">เวิร์กช็อป</a> หรือ<a href="/contact/#team">จัดอบรมให้ทีม</a></p>
+    <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น</p>
+    <a class="button" href="/workshop/">ดูเวิร์กช็อป <ArrowRight /></a>
     <img src="/brand/lesson/people.svg" width="1000" height="516" alt="Coral, Mint, Sky และ Honey นั่งโต๊ะเดียวกัน กำลังคิดถึงบัตรคอนเสิร์ต วันงาน และวิธีเปิดบัตร">
     <a class="next" href="#lesson"><span class="note">เล่นเกม "Before & After"</span><ArrowDown /></a>
   </section>
@@ -203,10 +204,10 @@ const cases = [
   /* margin ลบเท่ากับความกว้าง หัวใจจึงห้อยท้ายโดยไม่ดึงแกนกลาง */
   .heart{display:inline-block;width:.62em;margin:0 -.84em 0 .22em;transform:rotate(9deg)}
   .ul svg{position:absolute;left:-4%;bottom:-.42em;width:108%;height:.5em;max-width:none}
-  .intro a{white-space:nowrap}
+  .hero .button{margin-top:20px;font-size:clamp(18px,1.5vw,21px);padding:14px 30px;min-height:56px}
   .next{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;margin-top:12px;padding-block:8px}
-  .next .note{font-size:clamp(24px,2.6vw,34px);color:var(--navy)}
-  .next :global(svg){width:34px;height:34px;color:var(--coral);stroke-width:2.6}
+  .next .note{font-size:clamp(20px,2vw,26px);color:var(--navy)}
+  .next :global(svg){width:26px;height:26px;color:var(--coral);stroke-width:2.6}
   .next:hover .note{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:8px}
   @media(max-width:760px){
     .big{font-size:min(8.6vw,64px)}
@@ -214,6 +215,7 @@ const cases = [
     .hero{justify-items:start;text-align:left;row-gap:18px;padding-block:32px}
     .hero img{width:min(100%,520px);margin:8px auto 0}
     .intro{margin-top:18px}
+    .hero .button{margin-top:0}
     .next{flex-direction:row;gap:10px;justify-self:center;margin-top:0}
   }
 
