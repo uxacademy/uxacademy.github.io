@@ -13,7 +13,7 @@ const path = Astro.url.pathname;
       <h1>Admin</h1>
       <label for="code">รหัสเข้าหน้า admin</label>
       <div>
-        <input id="code" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="gate-msg">
+        <input id="code" type="password" autocomplete="off" required aria-describedby="gate-msg">
         <button class="button">เข้า</button>
       </div>
       <p id="gate-msg" role="alert"></p>
@@ -30,7 +30,7 @@ const path = Astro.url.pathname;
 
 <script>
   // เก็บเป็น SHA-256 ของรหัส ไม่เก็บรหัสตรงๆ ในโค้ด
-  const HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+  const HASH = 'd4ad7345d6bb6e3e8cf792587e4b3c52eb80debe6942ef591db9ac4a2d312c33';
   const gate = document.querySelector<HTMLFormElement>('#gate')!;
   const open = () => { gate.hidden = true; document.querySelector<HTMLElement>('#admin')!.hidden = false; };
   if (sessionStorage.getItem('admin') === HASH) open();
