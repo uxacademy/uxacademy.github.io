@@ -4,17 +4,22 @@ import Gate from '../../components/admin/Gate.astro';
 import Say from '../../components/landing/Say.astro';
 import Scraps from '../../components/landing/Scraps.astro';
 import HrApp from '../../stageshow/HrApp';
-const promises = ['เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร', 'ใช้ได้ทันที'];
-const asks = ['จอดรถได้ที่ไหน?', 'ค่ารักษาเบิกยังไง?', 'ลาพักร้อนได้กี่วัน?'];
-const scraps = ['อีเมล', 'Excel', 'สไลด์', 'แชต'];
-const groups = [
-  { job: 'HRD', page: '/for/hrd/', ads: [
-    { v: 'A', name: 'สัญญาตรงตัว', note: 'แบบที่เลือกใช้ ส่วนเปิดของหน้าทำตามแบบนี้', text: 'ลดงานซ้ำซ้อนของ HR ด้วยระบบอัตโนมัติที่สร้างเอง เป็นของเราเอง แก้ได้ตลอด ไม่ต้องรอใคร ใช้ได้ทันที', head: 'สร้างระบบของทีม HR เอง ไม่ต้องเขียนโค้ด' },
-    { v: 'B', name: 'เริ่มจากปัญหา', note: 'ไม่ได้เลือก หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'พนักงานใหม่ถามเรื่องเดิมทุกเดือนใช่ไหม ลดงานซ้ำซ้อนด้วยแอปที่ HR สร้างเอง แก้ได้ตลอด ไม่ต้องรอใคร', head: 'ให้แอปตอบแทน สร้างเองได้ ใช้ได้ทันที' },
-    { v: 'C', name: 'ก่อน → หลัง', note: 'ไม่ได้เลือก หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'จากคำตอบที่กระจายอยู่ในอีเมล Excel และแชต เป็นแอปเดียวของทีม HR เป็นของเราเอง แก้ได้ตลอด ไม่ต้องรอใคร', head: 'ลดงานซ้ำซ้อน ด้วยแอปที่ทีมสร้างเอง' },
+import SalesApp from '../../stageshow/SalesApp';
+// art คือโครงภาพของ Ad: A หัวเรื่องกับคำสัญญา, B ฟองคำถาม, C ก่อนกับหลัง
+interface Ad { v: string; name: string; note: string; text: string; head: string; art: 'A' | 'B' | 'C'; strong: string; tags?: string[]; screen?: 'home' | 'answer' }
+interface Group { job: string; page: string; asks: string[]; scraps: string[]; ads: Ad[] }
+const groups: Group[] = [
+  { job: 'HRD', page: '/for/hrd/', asks: ['จอดรถได้ที่ไหน?', 'ค่ารักษาเบิกยังไง?', 'ลาพักร้อนได้กี่วัน?'], scraps: ['อีเมล', 'Excel', 'สไลด์', 'แชต'], ads: [
+    { v: 'A', name: 'สัญญาตรงตัว', note: 'แบบที่เลือกใช้ ส่วนเปิดของหน้าทำตามแบบนี้', text: 'ลดงานซ้ำซ้อนของ HR ด้วยระบบอัตโนมัติที่สร้างเอง เป็นของเราเอง แก้ได้ตลอด ไม่ต้องรอใคร ใช้ได้ทันที', head: 'สร้างระบบของทีม HR เอง ไม่ต้องเขียนโค้ด', art: 'A', strong: 'ลดงานซ้ำซ้อน ด้วยแอปที่ HR สร้างเอง', tags: ['เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร', 'ใช้ได้ทันที'] },
+    { v: 'B', name: 'เริ่มจากปัญหา', note: 'ไม่ได้เลือก หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'พนักงานใหม่ถามเรื่องเดิมทุกเดือนใช่ไหม ลดงานซ้ำซ้อนด้วยแอปที่ HR สร้างเอง แก้ได้ตลอด ไม่ต้องรอใคร', head: 'ให้แอปตอบแทน สร้างเองได้ ใช้ได้ทันที', art: 'B', strong: 'ตอบคำถามเดิม ทุกเดือน?', screen: 'answer' },
+    { v: 'C', name: 'ก่อน → หลัง', note: 'ไม่ได้เลือก หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'จากคำตอบที่กระจายอยู่ในอีเมล Excel และแชต เป็นแอปเดียวของทีม HR เป็นของเราเอง แก้ได้ตลอด ไม่ต้องรอใคร', head: 'ลดงานซ้ำซ้อน ด้วยแอปที่ทีมสร้างเอง', art: 'C', strong: 'แอปของทีม HR เอง แก้ได้ตลอด' },
   ] },
-  { job: 'Sales & Marketing', page: '/for/sales-marketing/', ads: [] },
-  { job: 'จัดซื้อ', page: '/for/procurement/', ads: [] },
+  { job: 'Sales & Marketing', page: '/for/sales-marketing/', asks: ['ใครตอบไปหรือยังนะ', 'คนนี้สนใจอะไรนะ', 'นัดไว้วันไหนนะ'], scraps: ['LINE', 'Excel', 'นามบัตร', 'CRM'], ads: [
+    { v: 'A', name: 'กลัวลูกค้าหลุด', note: 'แบบที่เลือกใช้ ส่วนเปิดของหน้าทำตามแบบนี้', text: 'ลูกค้าทักมาทั้ง LINE ทั้งเพจ ทั้งอีเมล จนไม่รู้ว่าวันนี้ต้องตามใคร เวิร์กช็อป Anyone Can Build พาคุณสร้างแอปของทีมเอง โดยไม่ต้องเขียนโค้ด', head: 'สร้างแอปของทีมขึ้นมาตอบเอง ไม่ต้องเขียนโค้ด', art: 'A', strong: 'วันนี้ต้องตามลูกค้าคนไหน?', tags: ['ตรงกับวิธีขายของทีม', 'เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร'] },
+    { v: 'B', name: 'CRM ที่ไม่มีใครกรอก', note: 'ไม่ได้เลือก เก็บไว้อ้างอิง หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'มี CRM แต่ทีมยังกลับไปใช้ Excel กับแชต เพราะมันไม่ตรงกับวิธีขายของคุณ มาเรียนสร้างแอปเล็กๆ ที่ทำหน้าที่เดียวและตรงกับทีม ในเวิร์กช็อป Anyone Can Build', head: 'สร้างแอปตามลูกค้าของทีมเอง ไม่ต้องเขียนโค้ด', art: 'C', strong: 'CRM ไม่ตรงกับทีม? สร้างแอปของคุณเอง' },
+    { v: 'C', name: 'คู่กับ HRD', note: 'ไม่ได้เลือก เก็บไว้อ้างอิง หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'ชื่อลูกค้าอยู่ในแชต ใน Excel ในกองนามบัตร และในหัวของเซลส์แต่ละคน เวิร์กช็อป Anyone Can Build พาคุณสร้างแอปของทีมเอง โดยไม่ต้องเขียนโค้ด', head: 'ด้วยแอปที่คุณสร้างเอง ไม่ต้องเขียนโค้ด', art: 'B', strong: 'เลิกตามลูกค้าจากความจำ' },
+  ] },
+  { job: 'จัดซื้อ', page: '/for/procurement/', asks: [], scraps: [], ads: [] },
 ];
 ---
 <Gate title="Ads">
@@ -26,21 +31,26 @@ const groups = [
       <p>พาไปที่ <a href={g.page}>{g.page}</a></p>
       {g.ads.length === 0 && <p class="none">ยังไม่มี Ad ของอาชีพนี้</p>}
       <div class="ads">
-        {g.ads.map(ad => (
+        {g.ads.map(ad => {
+          const app = g.job === 'HRD'
+            ? <HrApp screen={ad.screen ?? 'home'} client:only="react" />
+            : <SalesApp screen="today" client:only="react" />;
+          return (
           <figure>
             <figcaption><b>{ad.v}: {ad.name}</b>{ad.note}</figcaption>
             <div class="po-post">
               <span class="po-page"><img src="/brand/logos/symbol.svg" width="40" height="40" alt=""><span><b>UX Academy</b><small>ได้รับการสนับสนุน</small></span></span>
               <span class="po-text">{ad.text}</span>
-              <span class="po-art" data-art={ad.v} aria-hidden="true">
-                {ad.v === 'A' && <><strong>ลดงานซ้ำซ้อน ด้วยแอปที่ HR สร้างเอง</strong><span class="po-tags">{promises.map(p => <i>{p}</i>)}</span><span class="po-shot"><HrApp screen="home" client:only="react" /></span></>}
-                {ad.v === 'B' && <><span class="po-bub">{asks.map(a => <Say>{a}</Say>)}</span><span class="po-shot"><img src="/brand/cast/coral-think.svg" width="340" height="350" alt=""><span><HrApp screen="answer" client:only="react" /></span></span><strong>ตอบคำถามเดิม ทุกเดือน?</strong></>}
-                {ad.v === 'C' && <><span class="po-half"><b>ก่อน</b><Scraps items={scraps} /></span><span class="po-half po-top"><b>หลัง</b><span class="po-shot"><HrApp screen="home" client:only="react" /></span></span><strong>แอปของทีม HR เอง แก้ได้ตลอด</strong></>}
+              <span class="po-art" data-art={ad.art} aria-hidden="true">
+                {ad.art === 'A' && <><strong>{ad.strong}</strong><span class="po-tags">{ad.tags?.map(p => <i>{p}</i>)}</span><span class="po-shot">{app}</span></>}
+                {ad.art === 'B' && <><span class="po-bub">{g.asks.map(a => <Say>{a}</Say>)}</span><span class="po-shot"><img src="/brand/cast/coral-think.svg" width="340" height="350" alt=""><span>{app}</span></span><strong>{ad.strong}</strong></>}
+                {ad.art === 'C' && <><span class="po-half"><b>ก่อน</b><Scraps items={g.scraps} /></span><span class="po-half po-top"><b>หลัง</b><span class="po-shot">{app}</span></span><strong>{ad.strong}</strong></>}
               </span>
               <span class="po-link"><span><small>UXACADEMY.IN.TH</small><b>{ad.head}</b></span><em>ดูเพิ่มเติม</em></span>
             </div>
           </figure>
-        ))}
+          );
+        })}
       </div>
     </section>
   ))}
@@ -63,7 +73,7 @@ const groups = [
   .po-post small{color:#65676b;font-size:12px}
   .po-text{padding:0 12px 12px}
   .po-art{position:relative;aspect-ratio:1;overflow:hidden;font-family:var(--body);color:var(--navy);text-align:center}
-  .po-art>strong{display:block;font-size:30px;line-height:1.25;text-wrap:balance}
+  .po-art>strong{display:block;font-size:clamp(22px,6.6vw,30px);line-height:1.25;text-wrap:balance}
   .po-art[data-art=A]{background:var(--navy);color:#fff;padding:28px 20px 0}
   .po-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
   .po-tags i{font-style:normal;font-weight:600;font-size:14px;background:var(--honey);color:var(--navy);border-radius:40px;padding:2px 12px}

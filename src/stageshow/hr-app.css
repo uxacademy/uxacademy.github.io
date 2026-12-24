@@ -7,6 +7,9 @@
 
   .hrk-phone { margin: 20px; }
 
+  /* ก่อนข้อความเปลี่ยนครั้งแรก Roll ค้างความกว้างที่วัดตอน mount ไว้ ซึ่งเป็น 0 ถ้ายังซ่อนอยู่ หรือเพี้ยนถ้าฟอนต์ยังไม่มา ให้กว้างตามข้อความแทน */
+  .ss-roll__mid[style*="transition: none"]:not(:has([data-out])) { width: auto !important; }
+
   .hrk-screen {
     position: absolute; inset: 0; padding: 62px 16px 0; overflow: hidden;
     background: var(--hrk-ground); color: var(--hrk-ink);

@@ -1,13 +1,12 @@
 ---
 // เวทีค้างอยู่กับที่ ตัวละครเปลี่ยนท่าตามประโยคที่เลื่อนผ่าน
 import Base from '../../layouts/Base.astro';
+import Opening from '../../components/landing/Opening.astro';
 import Say from '../../components/landing/Say.astro';
 import AppWindow from '../../components/landing/AppWindow.astro';
 import Scraps from '../../components/landing/Scraps.astro';
 import Ending from '../../components/landing/Ending.astro';
-import { ArrowRight, ArrowDown, Check } from '@lucide/astro';
 import HrApp from '../../stageshow/HrApp';
-import { canBuild } from '../../data/workshops';
 interface Beat { bg: string; cast: string[]; say?: string[]; scraps?: string[]; app?: boolean; head: string; text: string }
 // คำสัญญาชุดเดียวกับใน Ad ที่พามาลงหน้านี้
 const promises = ['เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร', 'ใช้ได้ทันที'];
@@ -25,24 +24,10 @@ const beats: Beat[] = [
 ];
 ---
 <Base title="สำหรับ HRD | สร้างแอปดูแลพนักงานใหม่ด้วยตัวเอง | UX Academy" description="พนักงานใหม่มักถามเรื่องคล้ายๆ กัน ทั้งการเดินทาง ค่ารักษาพยาบาล และวันลา ตาม Coral คนทำงาน HRD ไปดูว่าใช้ความเข้าใจคนกับ AI สร้างแอปขึ้นมาแก้ปัญหาเองได้อย่างไร">
-  <section class="open">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">เรียนกับ UX Academy</span>
-        <h1>ลดงานซ้ำซ้อนของ HR ด้วยแอปที่คุณสร้างเอง</h1>
-        <p class="lead">ไม่ต้องเขียนโค้ด คุณรู้จักปัญหาดีที่สุด AI ช่วยทำออกมาเป็นแอป</p>
-        <ul class="chips">{promises.map(p => <li><Check aria-hidden="true" />{p}</li>)}</ul>
-        <div class="cta">
-          <a class="button" href={canBuild}>ดูเวิร์กช็อป Anyone Can Build <ArrowRight /></a>
-          <a href="#story">ดูตัวอย่างจาก Coral <ArrowDown /></a>
-        </div>
-      </div>
-      <div class="show" aria-hidden="true">
-        <div class="phone"><HrApp screen="home" play client:only="react" /></div>
-        <img src="/brand/cast/coral-point.svg" width="340" height="350" alt="">
-      </div>
-    </div>
-  </section>
+  <Opening tint="mint" lead="ไม่ต้องเขียนโค้ด คุณรู้จักปัญหาดีที่สุด AI ช่วยทำออกมาเป็นแอป" promises={promises}>
+    <Fragment slot="head">ลดงานซ้ำซ้อนของ HR ด้วยแอปที่คุณสร้างเอง</Fragment>
+    <HrApp screen="home" play client:only="react" />
+  </Opening>
   <div class="scrolly" id="story">
     <div class="stage" aria-hidden="true">
       {beats.map((b, i) => (
@@ -91,17 +76,6 @@ const beats: Beat[] = [
   beats.forEach(b => io.observe(b));
 </script>
 <style>
-  .open{display:grid;align-content:center;min-height:calc(100svh - 90px);padding-block:clamp(28px,5vw,64px);background:var(--mint-t)}
-  .open .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,5vw,72px);align-items:center}
-  .open h1,.open .lead{text-wrap:balance}
-  .chips{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-  .chips li{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:40px;padding:4px 14px;font-weight:600}
-  .chips :global(svg){color:#1d7a69;stroke-width:3}
-  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
-  .cta>a:not(.button){display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:44px}
-  .show{display:flex;align-items:flex-end;justify-content:center}
-  .show img{width:150px;margin-left:-24px}
-  .phone{width:280px;flex:none}
   .beat h2{font-size:clamp(26px,2.8vw,40px);text-wrap:balance}
   .scrolly{display:grid;grid-template-columns:1.15fr 1fr;background:var(--paper);transition:background .5s}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:inherit}
@@ -128,17 +102,6 @@ const beats: Beat[] = [
     .stage::after{content:'';position:absolute;inset:100% 0 auto;height:44px;background:inherit;mask-image:linear-gradient(#000,#0000);pointer-events:none}
     .beat{min-height:50vh;justify-content:flex-start;padding:28px 6% 0;text-align:center}
     .beat:last-child{min-height:30vh}
-    /* มือถือ: จัดกลางทั้งส่วนเปิดเหมือนเรื่องเล่าด้านล่าง แอปอยู่ใต้หัวเรื่อง เห็นแค่ครึ่งบนของเครื่อง */
-    .open{min-height:0;text-align:center}
-    .open .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
-    .open .wrap>div:first-child{display:contents}
-    .open .lead{margin-inline:auto}
-    .chips,.cta{order:1;justify-content:center}
-    .chips{margin-top:20px}
-    .show{margin-top:12px}
-    .show img{display:none}
-    .phone{width:270px;max-height:400px;overflow:hidden;mask-image:linear-gradient(#000 82%,#0000)}
-    .cta .button{font-size:16px;padding-inline:18px}
     .says{gap:14px 6px}
     .layer{padding:12px 12px 4px;font-size:17px;justify-content:flex-end}
     .layer :global(.say){padding:6px 12px}

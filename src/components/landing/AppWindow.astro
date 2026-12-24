@@ -1,20 +1,20 @@
 ---
-// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง ใส่ search เมื่อเป็นแอปค้นหา (ช่องค้นหาแทนหัวเรื่อง)
-import { Check, ChevronRight, Search } from '@lucide/astro';
-interface Props { name: string; title?: string; search?: string; items: string[]; action?: string; result?: string }
-const { name, title, search, items, action, result } = Astro.props;
+// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง ใส่ search เมื่อเป็นแอปค้นหา (ช่องค้นหาแทนหัวเรื่อง) ใส่ todo เมื่อเป็นรายการที่ยังไม่ได้ทำ (วงกลมว่างแทนเครื่องหมายถูก)
+import { Check, ChevronRight, Circle, Search } from '@lucide/astro';
+interface Props { name: string; title?: string; search?: string; todo?: boolean; items: string[]; action?: string; result?: string }
+const { name, title, search, todo, items, action, result } = Astro.props;
 ---
 <div class="app">
-  <span class="bar">{name}</span>
+  <span class="bar">{name}{todo && <Search aria-hidden="true" />}</span>
   <div class="body">
     {search ? <span class="find"><Search aria-hidden="true" />{search}</span> : <strong>{title}</strong>}
-    <ul>{items.map(t => <li class:list={{ go: search }}>{search ? <>{t}<ChevronRight aria-hidden="true" /></> : <><Check aria-hidden="true" />{t}</>}</li>)}</ul>
+    <ul>{items.map(t => <li class:list={{ go: search || todo }}>{search ? <>{t}<ChevronRight aria-hidden="true" /></> : todo ? <>{t}<Circle aria-hidden="true" /></> : <><Check aria-hidden="true" />{t}</>}</li>)}</ul>
     {action && <details><summary>{action}</summary><p>{result}</p></details>}
   </div>
 </div>
 <style>
   .app{width:240px;flex:none;background:#fff;color:var(--navy);border:4px solid var(--ink);border-radius:20px;overflow:hidden;text-align:left;font-size:16px;line-height:1.45}
-  .bar{display:block;background:var(--navy);color:#fff;font-weight:600;padding:8px 14px}
+  .bar{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;font-weight:600;padding:8px 14px}
   .body{padding:14px}
   strong{display:block;font-size:19px;line-height:1.35;text-wrap:balance}
   ul{list-style:none;padding:0;margin:8px 0 0}

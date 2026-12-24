@@ -1,0 +1,61 @@
+/* เฉพาะส่วนที่ต่างจาก hr-app.css */
+.sal {
+  --sal-green: #1d7a69;
+
+  /* จอที่ถูกหน้าลูกค้าบังมิดแล้วไม่ต้องวาด */
+  .hrk-layer[data-under] { visibility: hidden; transition: transform .5s var(--hrk-ease), visibility 0s .5s; }
+  .hrk-layer, .sal-days span { will-change: transform; }
+  .hrk-back { gap: 6px; }
+
+  .sal-top { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 14px; }
+  .sal-date { margin-left: 4px; font-size: 15px; font-weight: 600; color: var(--hrk-dim); }
+  .hrk-title { margin: 6px 0 0 4px; }
+  .sal-search { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ss-accent); }
+  .sal-left { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 6px 4px 14px; color: var(--hrk-dim); }
+  .sal-bar { display: flex; gap: 4px; width: 120px; }
+  .sal-bar i { flex: 1; height: 6px; border-radius: 3px; background: #d5dade; transition: background .2s; }
+  .sal-bar i[data-on] { background: var(--sal-green); }
+
+  .hrk-list .ss-row { border-radius: 0; }
+  .hrk-list .ss-row__meta { color: var(--hrk-dim); }
+  .hrk-list .sal-slot .ss-row { border-top: 1px solid var(--hrk-line); }
+  .hrk-list .sal-slot + .ss-row { box-shadow: 0 -1px 0 var(--hrk-line); }
+  .sal-today .ss-row { --ss-row-title: 19px; --ss-row-subtitle: 16px; --ss-row-line-2: 24px; --ss-row-pad: 14px; }
+  .sal-today .ss-row__subtitle b { display: block; font-weight: 500; color: var(--hrk-ink); transition: color .2s; }
+  .sal-today .ss-row__title { transition: color .2s; }
+  .sal-today [data-done] .ss-row__title { color: var(--hrk-dim); }
+  .sal-today [data-done] b { color: var(--sal-green); }
+  /* ตัวหนังสือไทยมีที่ว่างใต้บรรทัดมากกว่าเหนือบรรทัด ขยับให้ระยะบนล่างที่ตาเห็นเท่ากัน */
+  .sal-today .ss-row { padding-block: 19px 17px; }
+  .sal-from { display: flex; align-items: center; gap: 6px; height: 21px; font-size: 14px; line-height: 21px; color: var(--hrk-dim); }
+  .sal-from svg { flex: none; }
+  .sal-flip { display: grid; }
+  .sal-flip span { grid-area: 1 / 1; transition: opacity .15s .1s; }
+  .sal-today .ss-row:not([data-done]) .sal-flip span:last-child, .sal-today [data-done] .sal-flip span:first-child { opacity: 0; transition-delay: 0s; }
+  .ss-check { --ss-success: var(--sal-green); flex: none; }
+
+  .sal-find { display: flex; align-items: center; gap: 12px; padding-top: 14px; color: var(--ss-accent); }
+
+  .sal-who { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .sal-who .hrk-title { margin: 0; }
+  .sal-next { display: grid; margin-top: 18px; padding: 16px; border-radius: 16px; background: var(--ss-accent-soft); transition: background .2s; }
+  .sal-next[data-met] { background: #e2f2ee; }
+  .sal-state { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--ss-accent); transition: color .2s; }
+  .sal-next[data-met] .sal-state { color: var(--sal-green); }
+  .sal-mark { display: grid; }
+  .sal-mark svg { grid-area: 1 / 1; transition: opacity .1s .1s; }
+  .sal-next:not([data-met]) .sal-mark svg:last-child, .sal-next[data-met] .sal-mark svg:first-child { opacity: 0; transition-delay: 0s; }
+  .sal-next b { margin-top: 4px; font-size: 19px; font-weight: 600; line-height: 1.45; }
+  .sal-when { padding-top: 14px; font-size: 15px; color: var(--hrk-dim); }
+  .sal-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 8px; opacity: 0; transition: opacity .1s; }
+  /* ชิปขึ้นมาทั้งชิ้นหลังกล่องเปิดสุด ไม่ถูกขอบกล่องตัดครึ่ง */
+  .sal-next[data-met] .sal-days { opacity: 1; transition: opacity .25s .3s; }
+  .sal-days span { display: grid; place-items: center; height: 44px; border-radius: 12px; background: #fff; font-size: 16px; font-weight: 600; transition: background .15s, color .15s; }
+  .sal-days [data-on] { background: var(--sal-green); color: #fff; }
+  .sal-act { justify-content: center; height: 48px; margin-top: 14px; font-size: 17px; }
+
+  .sal-talks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .sal-talks li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; }
+  .sal-talks span { font-size: 15px; line-height: 25px; color: var(--hrk-dim); }
+  .hrk-screen--page .hrk-list .ss-row__meta { font-size: 16px; color: var(--hrk-ink); }
+}

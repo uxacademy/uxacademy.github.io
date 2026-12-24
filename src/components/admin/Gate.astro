@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 interface Props { title: string }
 const { title } = Astro.props;
-const menu = [['/admin/ads/', 'Ads']];
+const menu = [['/admin/ads/', 'Ads'], ['/admin/ui/', 'UI']];
 const path = Astro.url.pathname;
 ---
 <Base title={`${title} | Admin | UX Academy`} description="หน้าภายในของ UX Academy" noindex>

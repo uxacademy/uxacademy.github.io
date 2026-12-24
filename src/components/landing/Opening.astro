@@ -1,0 +1,51 @@
+---
+// ส่วนเปิดของหน้า /for/* สำหรับคนที่มาจาก Ad: หัวเรื่อง (slot head) กับคำสัญญาต้องเป็นชุดเดียวกับใน Ad แอปอยู่ใน slot หลัก
+import { ArrowRight, ArrowDown, Check } from '@lucide/astro';
+import { canBuild } from '../../data/workshops';
+interface Props { lead: string; promises: string[]; tint: 'mint' | 'sky' | 'honey' | 'coral' }
+const { lead, promises, tint } = Astro.props;
+---
+<section class="open" style={`background:var(--${tint}-t)`}>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">เรียนกับ UX Academy</span>
+      <h1><slot name="head" /></h1>
+      <p class="lead">{lead}</p>
+      <ul class="chips">{promises.map(p => <li><Check aria-hidden="true" />{p}</li>)}</ul>
+      <div class="cta">
+        <a class="button" href={canBuild}>ดูเวิร์กช็อป Anyone Can Build <ArrowRight /></a>
+        <a href="#story">ดูตัวอย่างจาก Coral <ArrowDown /></a>
+      </div>
+    </div>
+    <div class="show" aria-hidden="true">
+      <div class="phone"><slot /></div>
+      <img src="/brand/cast/coral-point.svg" width="340" height="350" alt="">
+    </div>
+  </div>
+</section>
+<style>
+  .open{display:grid;align-content:center;min-height:calc(100svh - 90px);padding-block:clamp(28px,5vw,64px)}
+  .open .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,5vw,72px);align-items:center}
+  h1,.lead{text-wrap:balance}
+  .chips{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:40px;padding:4px 14px;font-weight:600}
+  .chips :global(svg){color:#1d7a69;stroke-width:3}
+  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+  .cta>a:not(.button){display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:44px}
+  .show{display:flex;align-items:flex-end;justify-content:center}
+  .show img{width:150px;margin-left:-24px}
+  .phone{width:320px;flex:none}
+  @media(max-width:760px){
+    /* มือถือ: จัดกลางทั้งส่วนเปิดเหมือนเรื่องเล่าด้านล่าง แอปอยู่ใต้หัวเรื่อง เห็นแค่ครึ่งบนของเครื่อง padding ข้างโทรศัพท์กันเงาถูกตัด */
+    .open{min-height:0;text-align:center}
+    .open .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .open .wrap>div:first-child{display:contents}
+    .lead{margin-inline:auto}
+    .chips,.cta{order:1;justify-content:center}
+    .chips{margin-top:20px}
+    .show{margin-top:12px}
+    .show img{display:none}
+    .phone{width:350px;padding-inline:40px;max-height:400px;overflow:hidden;mask-image:linear-gradient(#000 82%,#0000)}
+    .cta .button{font-size:16px;padding-inline:18px}
+  }
+</style>

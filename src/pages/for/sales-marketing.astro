@@ -1,11 +1,14 @@
 ---
 // การ์ตูนเลื่อนลง ฉากใหญ่ทีละฉาก แอปในเรื่องกดได้
-import { ArrowDown } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
+import Opening from '../../components/landing/Opening.astro';
 import Say from '../../components/landing/Say.astro';
 import AppWindow from '../../components/landing/AppWindow.astro';
 import Scraps from '../../components/landing/Scraps.astro';
 import Ending from '../../components/landing/Ending.astro';
+import SalesApp from '../../stageshow/SalesApp';
+// คำสัญญาชุดเดียวกับใน Ad ที่พามาลงหน้านี้
+const promises = ['ตรงกับวิธีขายของทีม', 'เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร'];
 const problems = [
   ['ในแชต', 'type', 'ใครตอบไปหรือยังนะ'],
   ['ใน Excel', 'think', 'ไฟล์ล่าสุดคืออันไหน'],
@@ -19,18 +22,23 @@ const steps = [
 ];
 ---
 <Base title="สำหรับ Sales & Marketing | สร้างแอปตามลูกค้าของทีมเอง | UX Academy" description="ลูกค้าทักมาหลายทางจนตามไม่ทัน ดูว่า Coral ใช้ความเข้าใจคนกับ AI สร้างแอปของทีมขึ้นมาแก้ปัญหาเองได้อย่างไร">
-  <section class="hero wrap">
-    <span class="eyebrow">สำหรับ Sales &amp; Marketing</span>
-    <h1>ลูกค้าทักมาหลายทาง <br>แล้วใครกำลังตามอยู่?</h1>
-    <div class="who">
-      <Say>Sky ทักมาเมื่อวันจันทร์… ใครตอบหรือยังนะ?</Say>
-      <img src="/brand/cast/coral-think.svg" width="340" height="350" alt="">
+  <Opening tint="sky" lead="ไม่ต้องเขียนโค้ด คุณรู้วิธีขายของทีมดีที่สุด AI ช่วยทำออกมาเป็นแอป" promises={promises}>
+    <Fragment slot="head"><span class="ph">วันนี้ต้องตาม</span><span class="ph">ลูกค้าคนไหน?</span> <br><span class="ph">สร้างแอปของทีม</span><span class="ph">ขึ้นมาตอบเอง</span></Fragment>
+    <SalesApp screen="done" play client:only="react" />
+  </Opening>
+
+  <section class="band meet" id="story">
+    <div class="wrap">
+      <div class="who">
+        <Say>Sky ทักมาเมื่อวันจันทร์… ใครตอบหรือยังนะ?</Say>
+        <img src="/brand/cast/coral-think.svg" width="340" height="350" alt="">
+      </div>
+      <h2>นี่คือ Coral</h2>
+      <p class="lead">ทำงานขายและการตลาด ลูกค้าเยอะ แต่กลัวลืมใครไป</p>
     </div>
-    <p class="lead">นี่คือ Coral ทำงานขายและการตลาด ลูกค้าเยอะ แต่กลัวลืมใครไป</p>
-    <a class="next note" href="#problem">ไปดูโต๊ะทำงานของ Coral <ArrowDown /></a>
   </section>
 
-  <section class="band problems" id="problem">
+  <section class="band problems">
     <div class="wrap">
       <h2>ชื่อลูกค้าอยู่ทุกที่ แต่ไม่เคยอยู่ที่เดียวกัน</h2>
       <ol>
@@ -63,7 +71,7 @@ const steps = [
 
   <section class="band built">
     <div class="wrap">
-      <h2>จากกองข้อมูล กลายเป็นแอปที่ทีมใช้ทุกเช้า</h2>
+      <h2>จากกองข้อมูล กลายเป็นแอปที่บอกว่าวันนี้คุยกับใคร</h2>
       <div class="pair">
         <div>
           <p class="note">ก่อนมีแอป</p>
@@ -73,7 +81,7 @@ const steps = [
         <div>
           <p class="note">แอปที่ Coral สร้าง</p>
           <img src="/brand/cast/coral-love.svg" width="340" height="350" alt="Coral กอดหัวใจอย่างสบายใจ">
-          <AppWindow name="วันนี้คุยกับใคร" title="ติดต่อ 3 คน" items={['Sky รอใบเสนอราคา', 'Honey นัดดูตัวอย่าง', 'Mint ขอคุยต่อ']} action="ดูเรื่องของ Sky" result="ทักมาวันจันทร์ สนใจแบบทีม 8 คน" />
+          <AppWindow name="วันนี้คุยกับใคร" title="ต้องติดต่อ 3 คน" todo items={['Sky รอใบเสนอราคา', 'Honey นัดดูตัวอย่าง', 'Mint ขอคุยต่อ']} action="ดูเรื่องของ Sky" result="ทักมาวันจันทร์ สนใจแบบทีม 8 คน" />
         </div>
       </div>
     </div>
@@ -108,13 +116,12 @@ const steps = [
 </script>
 <style>
   h2{text-align:center;text-wrap:balance}
-  .hero{text-align:center;padding-block:clamp(32px,4vw,56px)}
-  .hero h1{text-wrap:balance}
-  .who{margin-top:28px;font-size:clamp(21px,2.4vw,32px)}
-  .who img{width:clamp(240px,27vw,340px);margin:10px auto -24px}
-  .hero .lead{margin-inline:auto}
-  .next{display:inline-flex;align-items:center;gap:8px;font-size:clamp(23px,2.2vw,28px);text-decoration:none;padding:10px;margin-top:8px}
-  .next :global(svg){color:var(--coral)}
+  /* ตัดบรรทัดหัวเรื่องที่ท้ายวลี ไม่ให้เหลือคำสุดท้ายโดดๆ */
+  .ph{display:inline-block}
+  .meet{text-align:center}
+  .who{font-size:clamp(21px,2.4vw,32px)}
+  .who img{width:clamp(240px,27vw,340px);margin:10px auto 0}
+  .meet .lead{margin-inline:auto;text-wrap:balance}
   .tease{text-align:center;font-size:clamp(23px,2.4vw,32px);line-height:1.45;margin-top:clamp(32px,4vw,56px);text-wrap:balance}
   .built{background:#edf5f7}
   .pair,.call{display:flex;justify-content:center;align-items:start;gap:clamp(8px,8vw,120px);margin-top:24px}
