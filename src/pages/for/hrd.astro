@@ -78,7 +78,7 @@ const beats: Beat[] = [
 <style>
   .beat h2{font-size:clamp(26px,2.8vw,40px);text-wrap:balance}
   .scrolly{display:grid;grid-template-columns:1.15fr 1fr;background:var(--paper);transition:background .5s}
-  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:inherit}
+  .stage{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));overflow:hidden;background:inherit}
   .layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;visibility:hidden;opacity:0;font-size:clamp(19px,2vw,28px)}
   .layer.on{visibility:visible;opacity:1}
   .says{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 12px;margin-bottom:10px}
@@ -89,7 +89,7 @@ const beats: Beat[] = [
   .beat{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:0 10%}
   .beat .note{font-size:clamp(22px,2.1vw,30px);line-height:1.5;margin-top:12px;text-wrap:balance}
   /* ฉากแรกและฉากสุดท้ายสูงเท่าเวที ข้อความจึงอยู่กลางระดับเดียวกับรูปตอนเวทีเริ่มและเลิกค้าง */
-  @media(min-width:761px){.beat:first-child,.beat:last-child{min-height:100vh;min-height:100svh}}
+  @media(min-width:761px){.beat:first-child,.beat:last-child{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head))}}
   @media(prefers-reduced-motion:no-preference){
     .layer{transition:opacity .3s,visibility .3s}
     .layer.on .row{animation:bop .5s cubic-bezier(.3,1.5,.6,1)}

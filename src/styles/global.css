@@ -14,10 +14,11 @@
   --navy:#002A4A;--ink:#292526;--paper:#FAF7F6;--coral:#FF7154;--mint:#78CBBB;--sky:#69B6D1;--honey:#F6BD50;
   --coral-t:#FFC2B5;--mint-t:#C2E8E0;--sky-t:#BFE0EC;--honey-t:#FBE0A8;
   --line:#002a4a2e;
+  --head:89px; /* ความสูงของ header ส่วนที่ค้างบนจอ */
   --body:Plex,Thonburi,sans-serif;--note:Itim,Thonburi,cursive;--pen:Sriracha,Thonburi,cursive;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--navy);font:18px/1.75 var(--body);overflow-wrap:break-word;text-wrap:pretty}
 img,svg{display:block;max-width:100%}
@@ -41,7 +42,7 @@ p{margin:0}
 .skip:focus{left:8px}
 
 /* header */
-.site-head{border-bottom:1px solid var(--line)}
+.site-head{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:18px}
 .site-head .logo img{width:174px}
 .site-head nav{display:flex;gap:clamp(6px,2.4vw,36px)}
@@ -51,6 +52,25 @@ p{margin:0}
 @media(max-width:640px){
   .site-head .logo img{width:146px}
   .site-head nav{width:100%;justify-content:space-between;font-size:16px}
+  /* มือถือ: แถวโลโก้เลื่อนพ้นจอไปกับหน้า เหลือแถวเมนูค้างไว้ */
+  :root{--head:73px}
+  .site-head{top:-62px}
+}
+/* เส้นใต้ header: บนสุดมองไม่เห็น แล้วค่อยๆ เข้มขึ้นตามระยะ scroll */
+@supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+  .site-head{animation:head-line linear both;animation-timeline:scroll(root);animation-range:0px 120px}
+  @keyframes head-line{from{border-color:transparent}}
+}
+/* จอใหญ่: header เลื่อนขึ้นไปกับหน้า 32px แล้วค้าง โลโก้และเมนูเลื่อนลงครึ่งหนึ่งให้อยู่กลางส่วนที่ยังเห็น จึงย่อตามระยะ scroll โดยไม่ขยับ layout */
+@media(min-width:640.02px) and (prefers-reduced-motion:no-preference){
+  @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+    :root{--head:57px}
+    .site-head{top:-32px}
+    .site-head .logo,.site-head nav{animation:head-shrink linear both;animation-timeline:scroll(root);animation-range:0px 32px}
+    .site-head .logo{--to:.72;transform-origin:left}
+    .site-head nav{--to:.88;transform-origin:right}
+    @keyframes head-shrink{to{transform:translateY(16px) scale(var(--to))}}
+  }
 }
 
 /* footer */
