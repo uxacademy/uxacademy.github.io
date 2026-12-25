@@ -57,18 +57,18 @@ const cases = [
 ---
 <Base title="UX Academy | เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น" description="UX ใช้แก้ปัญหาอะไร ดูจากหน้าจองบัตรตั้งแต่หน้าแรก แล้วรู้จัก Design Process และแผนที่คำศัพท์ของคนทำ UX UI กับ UX Academy">
   <section class="hero wrap">
-    <h1 class="big" lang="en">Anyone can build.<br>Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="#FF7154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="#FF7154" stroke="#292526" stroke-width="4" stroke-linejoin="round"/></svg></h1>
+    <h1 class="big" lang="en"><span class="opener">Anyone can build.</span> Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="#FF7154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="#FF7154" stroke="#292526" stroke-width="4" stroke-linejoin="round"/></svg></h1>
     <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น</p>
     <a class="button" href="/workshop/">ดูเวิร์กช็อปทั้งหมด <ArrowRight /></a>
     <img src="/brand/lesson/people.svg" width="1000" height="516" alt="Coral, Mint, Sky และ Honey นั่งโต๊ะเดียวกัน กำลังคิดถึงบัตรคอนเสิร์ต วันงาน และวิธีเปิดบัตร">
-    <a class="next" href="#lesson"><span class="note">เล่นเกม "Before & After"</span><ArrowDown /></a>
+    <a class="next" href="#lesson"><span class="note">เล่นเกมจับผิด AI Slop</span><ArrowDown /></a>
   </section>
 
   <section class="case" id="lesson">
     <div class="wrap">
       <span class="eyebrow">01 / ลองเป็นผู้ใช้</span>
-      <h2>ให้ AI สร้างหน้าจอมา 2&nbsp;แบบ ลองมาเทียบกันดู</h2>
-      <p class="lead">สมมติว่าคุณเพิ่งกดจ่ายเงินค่าบัตรคอนเสิร์ต แล้วมีหน้าจอนี้ขึ้นมา คิดว่าหน้าจอไหนที่คุณวางใจในการจองบัตรมากกว่ากัน</p>
+      <h2 id="booking-question" tabindex="-1">หน้าจอไหนทำให้คุณมั่นใจกว่ากัน?</h2>
+      <p class="lead">สมมติว่าคุณเพิ่งกดจ่ายเงินค่าบัตรคอนเสิร์ต <span>แล้วมีหน้าจอนี้ขึ้นมา</span> <mark>ลองกดเล่นได้เลย</mark></p>
       <Booking />
     </div>
   </section>
@@ -198,6 +198,7 @@ const cases = [
   /* hero */
   /* Headline ภาพเปิดและภาพปิดใช้ขนาดเดียวกัน กว้างเต็มคอลัมน์ในสองบรรทัด */
   .big{font:700 clamp(36px,5vw,72px)/1.08 Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+  .opener{display:block;font-size:.66em;letter-spacing:-.035em;margin-bottom:.24em}
   .sm{display:none}
   /* desktop: ทุกชิ้นอยู่บนแกนกลางเดียว ต่อกับบทเรียน 01 ที่อยู่กึ่งกลาง */
   .hero{display:grid;justify-items:center;text-align:center;padding-block:clamp(36px,4vw,56px) 24px}
@@ -225,7 +226,9 @@ const cases = [
   .case{padding:clamp(48px,6vw,84px) 0;background:#edf5f7}
   .case h2{text-wrap:balance}
   .case h2,.case .eyebrow,.case .lead{text-align:center;margin-inline:auto}
-  .case .lead{max-width:30em}
+  .case .lead{max-width:38em;margin-bottom:24px;text-wrap:balance}
+  .case .lead span{white-space:nowrap}
+  .case mark{background:var(--honey-t);color:inherit;font-weight:700;white-space:nowrap;padding:0 3px}
   /* 02 what is */
   .whatis{background:var(--honey-t)}
   .phases{list-style:none;padding:0;margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
