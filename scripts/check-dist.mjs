@@ -25,5 +25,6 @@ assert.equal(readFileSync('dist/index.html', 'utf8').includes('id="course"'), tr
 const anchor = readFileSync('dist/index.html', 'utf8').match(/\/workshop\/#(course-\d+)/)?.[1];
 assert(anchor && readFileSync('dist/workshop/index.html', 'utf8').includes(`id="${anchor}"`), 'CTA Anyone Can Build ต้องชี้ไปที่เวิร์กช็อปที่มีจริง');
 assert.equal(readFileSync('dist/workshop/index.html', 'utf8').includes('[รอข้อมูล]'), false, 'build เผยแพร่ต้องไม่มีช่องรอข้อมูล');
+for (const p of walk('dist').filter(p => /\.(css|html)$/.test(p))) assert(!/animation:[^;}]*(scroll|view)\(/.test(readFileSync(p, 'utf8')), `${p}: ตัวย่อ CSS รวม animation-timeline เข้า shorthand เบราว์เซอร์จะทิ้งทั้งบรรทัด`);
 console.log(`ตรวจ ${pages.length} หน้า ลิงก์ภายในเสีย ${bad} จุด`);
 process.exit(bad ? 1 : 0);

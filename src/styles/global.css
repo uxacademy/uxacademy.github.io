@@ -57,8 +57,9 @@ p{margin:0}
   .site-head{top:-62px}
 }
 /* เส้นใต้ header: บนสุดมองไม่เห็น แล้วค่อยๆ เข้มขึ้นตามระยะ scroll */
+/* แยกเขียนทีละ property เพราะตัวย่อ CSS ตอน build จะรวม timeline เข้า shorthand animation แล้วเบราว์เซอร์อ่านไม่ได้ */
 @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
-  .site-head{animation:head-line linear both;animation-timeline:scroll(root);animation-range:0px 120px}
+  .site-head{animation-name:head-line;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 120px}
   @keyframes head-line{from{border-color:transparent}}
 }
 /* จอใหญ่: header เลื่อนขึ้นไปกับหน้า 32px แล้วค้าง โลโก้และเมนูเลื่อนลงครึ่งหนึ่งให้อยู่กลางส่วนที่ยังเห็น จึงย่อตามระยะ scroll โดยไม่ขยับ layout */
@@ -66,7 +67,7 @@ p{margin:0}
   @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
     :root{--head:57px}
     .site-head{top:-32px}
-    .site-head .logo,.site-head nav{animation:head-shrink linear both;animation-timeline:scroll(root);animation-range:0px 32px}
+    .site-head .logo,.site-head nav{animation-name:head-shrink;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 32px}
     .site-head .logo{--to:.72;transform-origin:left}
     .site-head nav{--to:.88;transform-origin:right}
     @keyframes head-shrink{to{transform:translateY(16px) scale(var(--to))}}
