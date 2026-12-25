@@ -4,7 +4,7 @@ import LessonArt from '../components/LessonArt.astro';
 import Booking from '../components/booking/Booking.astro';
 import Toolbox from '../components/Toolbox.astro';
 import { ArrowDown, ArrowRight } from '@lucide/astro';
-import { canBuild } from '../data/workshops';
+import { canBuild, workshops } from '../data/workshops';
 
 const process = [
   { n: '01', en: 'Understand', th: 'เข้าใจ', scene: 'understand', text: 'ชวนให้ผู้ใช้เล่าประสบการณ์ในการจองบัตรครั้งล่าสุด' },
@@ -49,7 +49,7 @@ const zones: { key: string; en: string; th: string; words: Word[] }[] = [
 const cases = [
   ['HRD', 'ที่อยากทำระบบ E-Learning', 'และให้พนักงานประเมินผลตัวเอง', '/for/hrd/'],
   ['Sales', 'ที่อยากเติมระบบ CRM', 'เพื่อดูแลลูกค้าเฉพาะกลุ่ม', '/for/sales-marketing/'],
-  ['Procurement', 'ที่อยากทำระบบประมูลใช้เอง', 'เพื่อลดงาน operation ลง', '/for/procurement/'],
+  ['Procurement', 'ที่อยากทำแอปหาซัพพลายเออร์', 'โดยไม่ต้องไล่ดู Excel ทีละราย', '/for/procurement/'],
   ['HR', 'ที่อยากสร้างระบบ Onboarding', 'ให้พนักงานเริ่มงานได้อย่างมั่นใจ'],
   ['Finance', 'ที่อยากสร้างระบบเบิกจ่าย', 'ให้พนักงานเบิกเงินได้เร็วขึ้น'],
   ['PM', 'ที่อยากลองทำระบบจัดการงานเอง', 'เพื่อให้เข้ากับโลกยุค AI'],
@@ -59,7 +59,7 @@ const cases = [
   <section class="hero wrap">
     <h1 class="big" lang="en">Anyone can build.<br>Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="#FF7154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="#FF7154" stroke="#292526" stroke-width="4" stroke-linejoin="round"/></svg></h1>
     <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น</p>
-    <a class="button" href="/workshop/">ดูเวิร์กช็อป <ArrowRight /></a>
+    <a class="button" href="/workshop/">ดูเวิร์กช็อปทั้งหมด <ArrowRight /></a>
     <img src="/brand/lesson/people.svg" width="1000" height="516" alt="Coral, Mint, Sky และ Honey นั่งโต๊ะเดียวกัน กำลังคิดถึงบัตรคอนเสิร์ต วันงาน และวิธีเปิดบัตร">
     <a class="next" href="#lesson"><span class="note">เล่นเกม "Before & After"</span><ArrowDown /></a>
   </section>
@@ -110,6 +110,10 @@ const cases = [
       <div class="loop">
         <svg viewBox="0 0 600 90" aria-hidden="true" preserveAspectRatio="none"><path d="M585 12C560 78 120 96 22 34M40 62L20 32l36-6" fill="none" stroke="#FF7154" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
         <p class="note">เอาผลที่ได้มาปรับแก้ให้ดีขึ้นอีก</p>
+      </div>
+      <div class="practice">
+        <p class="lead">อยากลองสร้างต้นแบบด้วย AI แล้วทดสอบกับผู้ใช้ดูบ้างไหม?</p>
+        <a class="button" href="/workshop/">เลือกเวิร์กช็อปที่อยากฝึก <ArrowRight /></a>
       </div>
     </div>
   </section>
@@ -171,22 +175,21 @@ const cases = [
 
   <section class="band help" id="course">
     <div class="wrap">
-      <span class="eyebrow">06 / เราช่วยคุณได้อย่างไร</span>
-      <h2>เราเรียนรู้ไปด้วยกันได้หลายทาง</h2>
+      <span class="eyebrow">06 / เวิร์กช็อป</span>
+      <h2>อยากลองทำอะไรด้วย AI?</h2>
       <ul class="ways">
-        <li>
-          <h3><a href="/workshop/">Workshop <ArrowRight /></a></h3>
-          <p>เรามีหลายเวิร์กช็อปให้มาเรียนกัน ทั้ง Public และ In-house</p>
-        </li>
-        <li>
-          <h3><a href="/blog/">Blog <ArrowRight /></a></h3>
-          <p>มีบทความของ UX Academy ให้อ่าน</p>
-        </li>
-        <li>
-          <h3><a href="/contact/#project">Consulting สำหรับองค์กร <ArrowRight /></a></h3>
-          <p>เรารับเป็นที่ปรึกษาให้กับองค์กรชั้นนำหลายที่</p>
-        </li>
+        {workshops.map((workshop, i) => (
+          <li style={`border-color:var(--${workshop.tint})`}>
+            <h3 lang="en"><a href={`/workshop/#course-${i}`}>{workshop.name} <ArrowRight /></a></h3>
+            <p>{workshop.task}</p>
+          </li>
+        ))}
       </ul>
+      <div class="options">
+        <a class="button" href="/workshop/">เปรียบเทียบเวิร์กช็อปทั้งหมด <ArrowRight /></a>
+        <a href="/blog/">อ่านบทความ UX</a>
+        <a href="/contact/#project">ปรึกษาโครงการ UX สำหรับองค์กร</a>
+      </div>
     </div>
   </section>
 </Base>
@@ -307,12 +310,16 @@ const cases = [
     .closing p{font-size:min(4.8vw,20px)}
     .closing .button{font-size:clamp(15px,4.1vw,17px);padding-inline:16px}
   }
+  .practice{text-align:center;margin-top:40px}
+  .practice .lead{margin:0 auto 16px}
   /* 06 help */
+  .options{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;margin-top:40px}
+  @media(max-width:760px){.options{flex-direction:column;align-items:flex-start}}
+
   .ways{list-style:none;padding:0;margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
-  .ways li{border-top:3px solid var(--coral);padding-top:18px}
+  .ways li{border-top:3px solid;padding-top:18px}
   .ways h3 a{text-decoration:none;display:inline-block;padding:6px 0}
   .ways h3 a:hover{box-shadow:inset 0 -4px var(--coral)}
-  .ways li:nth-child(2){border-color:var(--sky)}.ways li:nth-child(3){border-color:var(--mint)}
   .ways p{margin-top:6px}
   @media(max-width:760px){.ways{grid-template-columns:1fr}}
 </style>
