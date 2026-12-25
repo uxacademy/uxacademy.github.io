@@ -1,0 +1,54 @@
+/* เฉพาะส่วนที่ต่างจาก hr-app.css ตัวหนังสือรองไม่ต่ำกว่า 17 เพราะบนมือถือจอถูกย่อเหลือราว 0.6 เท่า */
+.pro {
+  .hrk-layer[data-under] { visibility: hidden; transition: transform .5s var(--hrk-ease), visibility 0s .5s; }
+  .hrk-layer, .hrk-bar { will-change: transform; }
+  .hrk-back { gap: 6px; }
+  .hrk-swap { display: flow-root; }
+  /* หัวเรื่องจางก่อนขอบที่พับจะเฉือนตัวหนังสือ */
+  .hrk-fold { transition: height .4s var(--hrk-ease), opacity .1s; }
+  .hrk-screen:not([data-searching]) .hrk-fold { transition: height .4s var(--hrk-ease), opacity .2s .2s; }
+  /* ผลค้นหาจางไปก่อน หน้าแรกจึงค่อยกลับมา สองหน้าไม่ซ้อนกัน */
+  .hrk-screen:not([data-searching]) .hrk-home { transition-delay: .18s; }
+  .pro-near { opacity: 0; transition: opacity .2s; }
+  .hrk-hits[data-show] .pro-near { opacity: 1; transition: opacity .3s .35s; }
+  .pro-near .ss-row { opacity: 1; transform: none; }
+  .hrk-search .ss-field__box { height: 48px; font-size: 19px; }
+  .hrk-clear { width: 22px; height: 22px; background: #6b7680; opacity: 0; transition: opacity .15s; }
+  .hrk-clear[data-show] { opacity: 1; }
+  .hrk-label { font-size: 17px; }
+
+  .hrk-list .ss-row { border-radius: 0; }
+  .pro-big .ss-row { --ss-row-title: 20px; --ss-row-subtitle: 17px; --ss-row-line: 28px; --ss-row-line-2: 24px; --ss-row-pad: 11px; padding-inline: 14px; }
+  .pro-flip span:last-child { color: var(--ss-accent); }
+  .pro-big .ss-check { --ss-success: var(--ss-accent); flex: none; }
+  /* ก่อนส่ง: ติ๊กคือเจ้าที่เลือกไว้ หลังส่ง: เปลี่ยนเป็นคำว่าส่งแล้ว */
+  .pro-pick { display: grid; justify-items: end; align-items: center; color: var(--ss-accent); }
+  .pro-pick > * { grid-area: 1 / 1; transition: opacity .15s calc(.1s + var(--i, 0) * 70ms); }
+  .pro-pick b { font-size: 18px; font-weight: 600; }
+  .pro-big .ss-row:not([data-sent]) .pro-pick b, .pro-big [data-sent] .pro-pick .ss-check { opacity: 0; transition-delay: calc(var(--i, 0) * 70ms); }
+  .pro-flip { display: grid; }
+  .pro-flip mark { display: inline-block; padding: 0 2px; line-height: 22px; }
+  .pro-flip span { grid-area: 1 / 1; transition: opacity .15s calc(.1s + var(--i, 0) * 70ms); }
+  .pro-big .ss-row:not([data-sent]) .pro-flip span:last-child, .pro-big [data-sent] .pro-flip span:first-child { opacity: 0; transition-delay: calc(var(--i, 0) * 70ms); }
+  .pro-lines .ss-row { --ss-row-title: 18px; --ss-row-meta: 18px; padding-inline: 14px; }
+  .pro-lines .ss-row__title { font-weight: 400; }
+  .pro-lines .ss-row__meta { color: var(--hrk-dim); }
+
+  .pro-ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 12px 4px; }
+  .pro-ask b { font-size: 19px; font-weight: 600; }
+  .pro-ask .hrk-btn { height: 48px; font-size: 18px; flex: none; }
+  .pro-ask[data-sent] b, .pro-ask[data-sent] .hrk-btn { color: var(--ss-accent); }
+
+  .pro-mail { margin-top: 12px; border-radius: 16px; background: var(--hrk-ground); font-size: 18px; }
+  .pro-to { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--hrk-line); color: var(--hrk-dim); }
+  .pro-faces { display: flex; gap: 6px; }
+  .pro-body { padding: 12px 16px 14px; }
+  .pro-body b { font-size: 19px; font-weight: 600; }
+  .pro-body p { margin: 6px 0 0; line-height: 1.5; }
+  .pro-body i { padding: 2px 10px; border-radius: 8px; background: #d3ebe5; color: #17604f; font-style: normal; font-weight: 600; }
+  .pro-send { width: 100%; justify-content: center; height: 52px; margin-top: 14px; font-size: 19px; }
+  .pro-each { margin-top: 10px; font-size: 17px; text-align: center; color: var(--hrk-dim); }
+  .pro-file { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 16px; line-height: 28px; background: var(--hrk-ground); color: var(--ss-accent); font-size: 18px; font-weight: 600; }
+  .pro-reply { margin-top: 8px; }
+  .pro-reply .ss-row { padding-inline: 4px; }
+}

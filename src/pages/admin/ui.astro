@@ -3,8 +3,10 @@
 import Gate from '../../components/admin/Gate.astro';
 import HrApp from '../../stageshow/HrApp';
 import SalesApp from '../../stageshow/SalesApp';
+import ProcurementApp from '../../stageshow/ProcurementApp';
 const hr = [['home', 'หน้าแรก'], ['results', 'ผลค้นหา'], ['answer', 'คำตอบ']] as const;
 const sales = [['today', 'เปิดแอปตอนเช้า'], ['search', 'ค้นหาลูกค้า'], ['customer', 'ลูกค้าหนึ่งคน'], ['plan', 'ติดต่อแล้ว เลือกวันนัด'], ['done', 'กลับมา เหลืออีก 2 คน']] as const;
+const procurement = [['home', 'เปิดแอป'], ['found', 'ค้นแล้วติ๊กว่าจะส่งให้ใคร'], ['mail', 'อีเมลฉบับเดียว'], ['sent', 'ส่งครบทุกเจ้า']] as const;
 ---
 <Gate title="UI">
   <h1>UI</h1>
@@ -23,6 +25,14 @@ const sales = [['today', 'เปิดแอปตอนเช้า'], ['search
     <div class="screens">
       <figure><figcaption>เล่นเรื่อง</figcaption><SalesApp screen="done" play client:only="react" /></figure>
       {sales.map(([screen, name]) => <figure><figcaption>{name}</figcaption><SalesApp screen={screen} client:only="react" /></figure>)}
+    </div>
+  </section>
+  <section id="procurement">
+    <h2>จัดซื้อ: ขอราคา</h2>
+    <p>ใช้ที่ <a href="/for/procurement/">/for/procurement/</a></p>
+    <div class="screens">
+      <figure><figcaption>เล่นเรื่อง</figcaption><ProcurementApp screen="sent" play client:only="react" /></figure>
+      {procurement.map(([screen, name]) => <figure><figcaption>{name}</figcaption><ProcurementApp screen={screen} client:only="react" /></figure>)}
     </div>
   </section>
 </Gate>

@@ -5,6 +5,7 @@ import Say from '../../components/landing/Say.astro';
 import Scraps from '../../components/landing/Scraps.astro';
 import HrApp from '../../stageshow/HrApp';
 import SalesApp from '../../stageshow/SalesApp';
+import ProcurementApp from '../../stageshow/ProcurementApp';
 // art คือโครงภาพของ Ad: A หัวเรื่องกับคำสัญญา, B ฟองคำถาม, C ก่อนกับหลัง
 interface Ad { v: string; name: string; note: string; text: string; head: string; art: 'A' | 'B' | 'C'; strong: string; tags?: string[]; screen?: 'home' | 'answer' }
 interface Group { job: string; page: string; asks: string[]; scraps: string[]; ads: Ad[] }
@@ -19,7 +20,11 @@ const groups: Group[] = [
     { v: 'B', name: 'CRM ที่ไม่มีใครกรอก', note: 'ไม่ได้เลือก เก็บไว้อ้างอิง หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'มี CRM แต่ทีมยังกลับไปใช้ Excel กับแชต เพราะมันไม่ตรงกับวิธีขายของคุณ มาเรียนสร้างแอปเล็กๆ ที่ทำหน้าที่เดียวและตรงกับทีม ในเวิร์กช็อป Anyone Can Build', head: 'สร้างแอปตามลูกค้าของทีมเอง ไม่ต้องเขียนโค้ด', art: 'C', strong: 'CRM ไม่ตรงกับทีม? สร้างแอปของคุณเอง' },
     { v: 'C', name: 'คู่กับ HRD', note: 'ไม่ได้เลือก เก็บไว้อ้างอิง หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'ชื่อลูกค้าอยู่ในแชต ใน Excel ในกองนามบัตร และในหัวของเซลส์แต่ละคน เวิร์กช็อป Anyone Can Build พาคุณสร้างแอปของทีมเอง โดยไม่ต้องเขียนโค้ด', head: 'ด้วยแอปที่คุณสร้างเอง ไม่ต้องเขียนโค้ด', art: 'B', strong: 'เลิกตามลูกค้าจากความจำ' },
   ] },
-  { job: 'จัดซื้อ', page: '/for/procurement/', asks: [], scraps: [], ads: [] },
+  { job: 'จัดซื้อ', page: '/for/procurement/', asks: ['ใครขายโน้ตบุ๊กบ้าง?', 'ดูใน Excel หรือยัง', 'ใครจำได้บ้างนะ'], scraps: ['Excel', 'อีเมล', 'นามบัตร', 'แชต'], ads: [
+    { v: 'A', name: 'หาซัพพลายเออร์', note: 'แบบที่เลือกใช้ ส่วนเปิดของหน้าทำตามแบบนี้', text: 'อยากหาซัพพลายเออร์โน้ตบุ๊ก!! แต่ต้องไล่ดู Excel ทีละราย หรือจำเอา เวิร์กช็อป Anyone Can Build พาคุณสร้างแอปของทีมเอง โดยไม่ต้องเขียนโค้ด', head: 'สร้างแอปของทีมขึ้นมาหาเอง ไม่ต้องเขียนโค้ด', art: 'A', strong: 'อยากหาซัพพลายเออร์\nโน้ตบุ๊ก!!', tags: ['ตรงกับงานของทีม', 'เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร'] },
+    { v: 'B', name: 'ส่งอีเมลทีละเจ้า', note: 'ไม่ได้เลือก เก็บไว้อ้างอิง หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'ขอราคา 5 เจ้า ต้องส่งอีเมล 5 รอบ เวิร์กช็อป Anyone Can Build พาคุณสร้างแอปของทีมเอง โดยไม่ต้องเขียนโค้ด', head: 'สร้างแอปขอราคาของทีมเอง ไม่ต้องเขียนโค้ด', art: 'C', strong: 'ขอราคา 5 เจ้า ส่งอีเมล 5 รอบ?' },
+    { v: 'C', name: 'ความรู้อยู่ในหัวคนเดียว', note: 'ไม่ได้เลือก เก็บไว้อ้างอิง หน้ายังไม่มีส่วนเปิดที่รับ Ad นี้', text: 'คนที่จำได้ว่าใครขายอะไร วันนี้ลา เวิร์กช็อป Anyone Can Build พาคุณสร้างแอปของทีมเอง โดยไม่ต้องเขียนโค้ด', head: 'สร้างแอปที่ทีมค้นเองได้ ไม่ต้องเขียนโค้ด', art: 'B', strong: 'คนที่จำได้ วันนี้ลา' },
+  ] },
 ];
 ---
 <Gate title="Ads">
@@ -29,11 +34,12 @@ const groups: Group[] = [
     <section>
       <h2>{g.job}</h2>
       <p>พาไปที่ <a href={g.page}>{g.page}</a></p>
-      {g.ads.length === 0 && <p class="none">ยังไม่มี Ad ของอาชีพนี้</p>}
       <div class="ads">
         {g.ads.map(ad => {
           const app = g.job === 'HRD'
             ? <HrApp screen={ad.screen ?? 'home'} client:only="react" />
+            : g.job === 'จัดซื้อ'
+            ? <ProcurementApp screen="found" client:only="react" />
             : <SalesApp screen="today" client:only="react" />;
           return (
           <figure>
@@ -58,7 +64,6 @@ const groups: Group[] = [
 
 <style is:global>
   .admin section{margin-top:40px}
-  .none{color:#5b6772}
   .ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),400px));gap:32px 24px;margin-top:16px}
   .ads figure{margin:0}
   .ads figcaption{margin-bottom:10px;min-height:3.2em}
@@ -73,7 +78,7 @@ const groups: Group[] = [
   .po-post small{color:#65676b;font-size:12px}
   .po-text{padding:0 12px 12px}
   .po-art{position:relative;aspect-ratio:1;overflow:hidden;font-family:var(--body);color:var(--navy);text-align:center}
-  .po-art>strong{display:block;font-size:clamp(22px,6.6vw,30px);line-height:1.25;text-wrap:balance}
+  .po-art>strong{display:block;font-size:clamp(22px,6.6vw,30px);line-height:1.25;text-wrap:balance;white-space:pre-line}
   .po-art[data-art=A]{background:var(--navy);color:#fff;padding:28px 20px 0}
   .po-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
   .po-tags i{font-style:normal;font-weight:600;font-size:14px;background:var(--honey);color:var(--navy);border-radius:40px;padding:2px 12px}

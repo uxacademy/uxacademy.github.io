@@ -2,50 +2,58 @@
 // การ์ตูนหน้าเดียวจบ ช่องสุดท้ายเป็นของคนอ่าน
 import { ArrowRight } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
+import Opening from '../../components/landing/Opening.astro';
 import Say from '../../components/landing/Say.astro';
 import AppWindow from '../../components/landing/AppWindow.astro';
-import Scraps from '../../components/landing/Scraps.astro';
 import Ending from '../../components/landing/Ending.astro';
+import ProcurementApp from '../../stageshow/ProcurementApp';
 import { canBuild } from '../../data/workshops';
+// คำสัญญาชุดเดียวกับใน Ad ที่พามาลงหน้านี้
+const promises = ['ตรงกับงานของทีม', 'เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร'];
 const middle = [
-  ['coral-inspect', 'honey', 'นั่งก๊อปลงตารางจนค่ำ', 'เจ้านี้รวมค่าส่งหรือยัง'],
-  ['coral-idea', 'mint', 'ถ้ามีแอปของเราเองล่ะ', 'สร้างเองเลยดีไหม'],
-  ['sky-point', 'sky', 'Coral ถาม Sky ที่เป็นผู้ขายก่อน', 'กรอกที่เดียวจบก็ดีนะ'],
-  ['coral-build', 'coral', 'แล้วชวน AI สร้างด้วยกัน', 'ลองแบบนี้ไหม'],
+  ['mint-think', 'mint', 'Mint ก็ติดเรื่องเดียวกัน', 'ไม่ก็ต้องจำเอา'],
+  ['coral-inspect', 'honey', 'Coral เลยเปิดไฟล์ดู', 'อ๋อ ไฟล์เรียงตามร้าน'],
+  ['coral-idea', 'sky', 'แล้วเลือกแก้เรื่องเดียว', 'ค้นจากของสิ!'],
+  ['coral-build', 'coral', 'ชวน AI สร้างด้วยกัน', 'ลองแบบนี้ไหม'],
 ];
 ---
-<Base title="สำหรับ Procurement | สร้างแอปเทียบราคาด้วยตัวเอง | UX Academy" description="การ์ตูนสั้นหนึ่งหน้า เล่าว่า Coral ทีมจัดซื้อ เจอใบเสนอราคา 5 เจ้า 5 แบบ แล้วใช้ความเข้าใจคนกับ AI สร้างแอปขึ้นมาแก้ปัญหาเองอย่างไร">
-  <div class="wrap">
+<Base title="สำหรับ Procurement | สร้างแอปขอราคาของทีมเอง | UX Academy" description="อยากหาซัพพลายเออร์โน้ตบุ๊ก!! ดูว่า Coral ทีมจัดซื้อ ใช้ความเข้าใจคนกับ AI สร้างแอปค้นผู้ขายและขอราคาขึ้นมาใช้ในทีมเองได้อย่างไร">
+  <Opening tint="honey" lead="ไม่ต้องเขียนโค้ด คุณรู้งานจัดซื้อของทีมดีที่สุด AI ช่วยทำออกมาเป็นแอป" promises={promises}>
+    <Fragment slot="head"><span class="ph">อยากหาซัพพลายเออร์</span><span class="ph">โน้ตบุ๊ก!!</span> <br><span class="ph">สร้างแอปของทีม</span><span class="ph">ขึ้นมาหาเอง</span></Fragment>
+    <ProcurementApp screen="sent" play client:only="react" />
+  </Opening>
+
+  <section class="wrap" id="story">
     <header>
-      <span class="eyebrow">สำหรับ Procurement</span>
-      <h1>ใบเสนอราคามาคนละแบบ จัดซื้อสร้างแอปเทียบเองได้</h1>
-      <p class="note">ตอน: Coral กับใบเสนอราคา 5 เจ้า</p>
+      <h2>Excel บอกว่าร้านไหนขายอะไร แต่ไม่บอกว่าใครขายโน้ตบุ๊ก</h2>
+      <p class="note">ตอน: Coral กับ Excel ของทีม</p>
     </header>
     <ol class="page">
-      <li class="panel w5" style="--bg:var(--sky-t)"><p class="cap">Coral ทีมจัดซื้อ ขอราคาโน้ตบุ๊ก 5 เจ้า</p><Say>รบกวนขอราคาหน่อย</Say><img src="/brand/cast/coral-type.svg" width="340" height="350" alt=""></li>
-      <li class="panel w7" style="--bg:var(--coral-t)"><p class="cap">ได้กลับมา 5 แบบ</p><div class="row"><Scraps items={['PDF', 'Excel', 'อีเมล', 'รูปถ่าย', 'แชต']} /><div><Say>แล้วจะเทียบกันยังไง?</Say><img src="/brand/cast/coral-think.svg" width="340" height="350" alt=""></div></div></li>
+      <li class="panel w5" style="--bg:var(--sky-t)"><p class="cap">Coral ทีมจัดซื้อ ต้องขอราคาโน้ตบุ๊ก 20 เครื่อง</p><Say>ใครขายบ้างนะ?</Say><img src="/brand/cast/coral-think.svg" width="340" height="350" alt=""></li>
+      <li class="panel w7" style="--bg:var(--coral-t)"><p class="cap">เลยชวนทีมมานั่งคุยกันว่าติดตรงไหน</p><div class="row talk"><div><Say>ปกติหาคนขายยังไง?</Say><img src="/brand/cast/coral-listen.svg" width="340" height="350" alt=""></div><div><Say>ไล่ดู Excel ทีละราย</Say><img src="/brand/cast/honey-read.svg" width="340" height="350" alt=""></div></div></li>
       {middle.map(([img, color, cap, say]) => (
         <li class="panel w3" style={`--bg:var(--${color}-t)`}><p class="cap">{cap}</p><Say>{say}</Say><img src={`/brand/cast/${img}.svg`} width="340" height="350" alt=""></li>
       ))}
-      <li class="panel w7" style="--bg:var(--mint-t)"><p class="cap">ได้แอปที่ทุกเจ้ากรอกแบบเดียวกัน</p><div class="row"><AppWindow name="เทียบราคา" title="โน้ตบุ๊ก 20 เครื่อง" items={['ยื่นครบ 5 เจ้า', 'รวมค่าส่งแล้ว', 'เทียบประกันได้']} /><div><Say>เห็นครบในหน้าเดียว!</Say><img src="/brand/cast/coral-love.svg" width="340" height="350" alt=""></div></div></li>
-      <li class="panel w5" style="--bg:var(--honey-t)"><p class="cap">ให้ Honey หัวหน้าทีม ลองใช้ด้วย</p><Say>รู้เลยว่าเลือกเพราะอะไร</Say><img src="/brand/cast/honey-type.svg" width="340" height="350" alt=""></li>
-      <li class="panel w8" style="--bg:var(--sky-t)"><p class="cap">วันนี้ได้กลับบ้านตรงเวลา!</p><div class="cheer">{['sky', 'coral', 'honey'].map(c => <img src={`/brand/cast/${c}-yay.svg`} width="340" height="350" alt="">)}</div></li>
+      <li class="panel w7" style="--bg:var(--mint-t)"><p class="cap">ได้แอปที่ค้นจากของที่อยากได้</p><div class="row"><AppWindow name="ขอราคา" search="โน้ตบุ๊ก" items={['ร้าน Sky', 'ร้านข้างออฟฟิศ', 'ร้านออนไลน์']} action="ขอราคาทุกเจ้า" result="ส่งอีเมลครบแล้ว" /><div><Say>เจอครบเลย!</Say><img src="/brand/cast/coral-love.svg" width="340" height="350" alt=""></div></div></li>
+      <li class="panel w5" style="--bg:var(--honey-t)"><p class="cap">ให้ Honey หัวหน้าทีม ลองใช้ด้วย</p><Say>ไม่ต้องจำแล้ว!</Say><img src="/brand/cast/honey-type.svg" width="340" height="350" alt=""></li>
+      <li class="panel w8" style="--bg:var(--sky-t)"><p class="cap">ขอราคาครบทุกเจ้า ไม่ต้องไล่ส่งอีเมลเอง</p><div class="cheer">{['mint', 'coral', 'honey'].map(c => <img src={`/brand/cast/${c}-yay.svg`} width="340" height="350" alt="">)}</div></li>
       <li class="panel w4 blank" style="--bg:#fff"><p class="note">ช่องนี้เว้นไว้<br>ให้แอปของคุณ</p><a class="button" href={canBuild}>มาลองสร้างด้วยกัน <ArrowRight /></a></li>
     </ol>
-  </div>
+  </section>
   <Ending
-    learned={['ตอนที่ Coral ถาม Sky ที่เป็นผู้ขายก่อนลงมือ', 'ตอนที่ชวน AI สร้างแอปเทียบราคา', 'ตอนที่ให้ Honey หัวหน้าทีมลองใช้']}
+    learned={['ตอนที่ Coral ชวนทีมมานั่งคุยว่าติดตรงไหน', 'ตอนที่ชวน AI สร้างแอปขอราคา', 'ตอนที่ให้ Honey หัวหน้าทีมลองใช้']}
     head="งานไหนที่ทีมของคุณยังต้องทำด้วยมือ?"
     ideas={[
-      ['ใบเสนอราคามาคนละแบบ', 'แอปให้ผู้ขายยื่นราคาในแบบเดียวกัน'],
+      ['ใบเสนอราคามาคนละแบบ', 'แอปให้ทีมเทียบราคาในแบบเดียวกัน'],
       ['ใครๆ ก็โทรมาถามว่าถึงไหนแล้ว', 'แอปติดตามคำขอซื้อ เห็นว่าเรื่องอยู่ที่ใคร'],
       ['สัญญาหมดอายุแล้วเพิ่งรู้', 'แอปเตือนก่อนถึงวันต่อสัญญา'],
     ]}
   />
 </Base>
 <style>
-  header{padding:clamp(28px,3.4vw,48px) 0 22px}
-  header h1{font-size:clamp(30px,3.7vw,52px);text-wrap:balance}
+  .ph{display:inline-block}
+  header{padding:clamp(48px,6vw,88px) 0 28px}
+  header h2{font-size:clamp(30px,3.7vw,52px);text-wrap:balance}
   header .note{font-size:clamp(21px,2.2vw,30px);margin-top:8px}
   .page{list-style:none;padding:0;margin:0 0 clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
   .panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;overflow:hidden;background:var(--bg);border:5px solid var(--ink);border-radius:6px;padding:0 14px 14px;min-height:360px;font-size:21px}
@@ -54,12 +62,15 @@ const middle = [
   .panel :global(.say){margin-top:14px}
   .panel img{width:min(100%,235px);margin:6px auto -26px}
   .row{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;padding-top:14px;text-align:center}
+  .talk{align-items:end}
+  .talk>div{flex:1;min-width:0}
   .cheer{display:flex;justify-content:center;width:100%}
   .cheer img{width:33%;min-width:0;margin-inline:0}
   .blank{justify-content:center;gap:20px;text-align:center;border-style:dashed}
   .blank .note{font-size:30px;line-height:1.4}
   .blank .button{font-size:17px}
   @media(max-width:960px){.w3{grid-column:span 6}.w4,.w5,.w7,.w8{grid-column:1/-1}}
+  @media(max-width:760px){header{text-align:center}}
   @media(max-width:540px){
     .page{gap:10px}
     .panel{min-height:300px;padding-inline:8px;font-size:17px}

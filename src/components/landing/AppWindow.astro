@@ -1,14 +1,15 @@
 ---
-// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง ใส่ search เมื่อเป็นแอปค้นหา (ช่องค้นหาแทนหัวเรื่อง) ใส่ todo เมื่อเป็นรายการที่ยังไม่ได้ทำ (วงกลมว่างแทนเครื่องหมายถูก)
+// แอปที่ตัวละครสร้างขึ้นในเรื่อง ใส่ action กับ result เมื่ออยากให้กดได้จริง ใส่ search เมื่อเป็นแอปค้นหา (ช่องค้นหาแทนหัวเรื่อง ถ้ามี action ด้วย รายการคือสิ่งที่เลือกไว้ จึงใช้เครื่องหมายถูก) ใส่ todo เมื่อเป็นรายการที่ยังไม่ได้ทำ (วงกลมว่างแทนเครื่องหมายถูก)
 import { Check, ChevronRight, Circle, Search } from '@lucide/astro';
 interface Props { name: string; title?: string; search?: string; todo?: boolean; items: string[]; action?: string; result?: string }
 const { name, title, search, todo, items, action, result } = Astro.props;
+const link = search && !action;
 ---
 <div class="app">
   <span class="bar">{name}{todo && <Search aria-hidden="true" />}</span>
   <div class="body">
-    {search ? <span class="find"><Search aria-hidden="true" />{search}</span> : <strong>{title}</strong>}
-    <ul>{items.map(t => <li class:list={{ go: search || todo }}>{search ? <>{t}<ChevronRight aria-hidden="true" /></> : todo ? <>{t}<Circle aria-hidden="true" /></> : <><Check aria-hidden="true" />{t}</>}</li>)}</ul>
+    {search ? <span class:list={["find", { typed: action }]}><Search aria-hidden="true" />{search}</span> : <strong>{title}</strong>}
+    <ul>{items.map(t => <li class:list={{ go: link || todo }}>{link ? <>{t}<ChevronRight aria-hidden="true" /></> : todo ? <>{t}<Circle aria-hidden="true" /></> : <><Check aria-hidden="true" />{t}</>}</li>)}</ul>
     {action && <details><summary>{action}</summary><p>{result}</p></details>}
   </div>
 </div>
@@ -21,6 +22,7 @@ const { name, title, search, todo, items, action, result } = Astro.props;
   li{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
   li :global(svg){color:#1d7a69;margin-top:.15em}
   .find{display:flex;align-items:center;gap:8px;background:#e9ecee;color:#5b6772;border-radius:10px;padding:8px 10px}
+  .typed{color:inherit}
   .go{justify-content:space-between;font-weight:600}
   .go :global(svg){color:#a9b1b9}
   details{margin-top:8px}
