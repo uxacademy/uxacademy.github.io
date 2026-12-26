@@ -22,8 +22,19 @@ for (const p of pages) {
   }
 }
 assert.equal(readFileSync('dist/index.html', 'utf8').includes('id="course"'), true, 'ขาด /#course');
-const anchor = readFileSync('dist/index.html', 'utf8').match(/\/workshop\/#(course-\d+)/)?.[1];
-assert(anchor && readFileSync('dist/workshop/index.html', 'utf8').includes(`id="${anchor}"`), 'CTA Anyone Can Build ต้องชี้ไปที่เวิร์กช็อปที่มีจริง');
+// anchor ที่แชร์ไปแล้วต้องชี้เวิร์กช็อปเดิมเสมอ แม้สลับลำดับใน workshops.ts
+const cards = readFileSync('dist/workshop/index.html', 'utf8').split('<li id="').slice(1);
+for (const [id, old, name] of [
+  ['building-products-with-ai', 'course-0', 'Building Products with AI'],
+  ['thinking-with-ai', 'course-1', 'Thinking with AI'],
+  ['anyone-can-build', 'course-2', 'Anyone Can Build'],
+]) {
+  const card = cards.find(c => c.startsWith(`${id}"`));
+  assert(card?.includes(`id="${old}"`) && new RegExp(`<h2[^>]*>${name}</h2>`).test(card), `#${id} และ #${old} ต้องชี้ไปที่ ${name}`);
+}
+for (const p of pages) for (const [, id] of readFileSync(p, 'utf8').matchAll(/href="\/workshop\/#([^"]+)"/g)) {
+  assert(cards.some(c => c.startsWith(`${id}"`)), `${p}: ไม่มีเวิร์กช็อป #${id}`);
+}
 assert.equal(readFileSync('dist/workshop/index.html', 'utf8').includes('[รอข้อมูล]'), false, 'build เผยแพร่ต้องไม่มีช่องรอข้อมูล');
 for (const p of walk('dist').filter(p => /\.(css|html)$/.test(p))) assert(!/animation:[^;}]*(scroll|view)\(/.test(readFileSync(p, 'utf8')), `${p}: ตัวย่อ CSS รวม animation-timeline เข้า shorthand เบราว์เซอร์จะทิ้งทั้งบรรทัด`);
 console.log(`ตรวจ ${pages.length} หน้า ลิงก์ภายในเสีย ${bad} จุด`);

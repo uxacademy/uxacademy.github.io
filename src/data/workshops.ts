@@ -1,5 +1,7 @@
 // ข้อมูลสำหรับหน้าเปรียบเทียบเวิร์กช็อป รายละเอียดการเปิดสอนแยกไว้ในหน้าของแต่ละหลักสูตร
 export interface Workshop {
+  id: string; // ใช้เป็น anchor และรหัสใน analytics ห้ามเปลี่ยนหลังเผยแพร่
+  oldAnchor?: string; // anchor เดิมที่แชร์ไปแล้ว ผูกกับเวิร์กช็อปนี้ ไม่ใช่ลำดับ เวิร์กช็อปใหม่ไม่ต้องมี
   name: string;
   task: string;
   cover: string;
@@ -14,9 +16,11 @@ export interface Workshop {
 
 // ชื่อและกลุ่มผู้เรียน มาจาก "สมมติฐานคอร์ส" ใน Brand Book (uxacademy/references/strategy.md)
 // เป้าหมาย กิจกรรม ชิ้นงาน และการเตรียมตัวเป็นข้อเสนอเพื่อพิจารณา
-// ยังเป็นแนวคิด ไม่ใช่รายละเอียดที่ยืนยันหรือเปิดรับสมัคร
+// ทีมยืนยันว่าจะเปิดทั้งสามเวิร์กช็อป แต่ยังไม่มีรอบเรียนและยังไม่เปิดรับสมัคร
 export const workshops: Workshop[] = [
   {
+    id: 'building-products-with-ai',
+    oldAnchor: 'course-0',
     name: 'Building Products with AI',
     task: 'ทดสอบต้นแบบที่ AI ช่วยร่าง',
     tint: 'coral',
@@ -29,6 +33,8 @@ export const workshops: Workshop[] = [
     audience: 'UX Designer · PM · PO',
   },
   {
+    id: 'thinking-with-ai',
+    oldAnchor: 'course-1',
     name: 'Thinking with AI',
     task: 'ตรวจเหตุผลก่อนเชื่อคำตอบ AI',
     tint: 'mint',
@@ -41,6 +47,8 @@ export const workshops: Workshop[] = [
     audience: 'ผู้บริหารและคนทำงานความรู้',
   },
   {
+    id: 'anyone-can-build',
+    oldAnchor: 'course-2',
     name: 'Anyone Can Build',
     task: 'ทำต้นแบบจากงานที่ถนัดโดยไม่เขียนโค้ด',
     tint: 'sky',
@@ -54,4 +62,4 @@ export const workshops: Workshop[] = [
   },
 ];
 
-export const canBuild = `/workshop/#course-${workshops.findIndex(w => w.name === 'Anyone Can Build')}`;
+export const canBuild = '/workshop/#anyone-can-build';

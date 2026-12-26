@@ -14,7 +14,7 @@
 ## วิธีทำงาน
 
 - เริ่ม #2 คู่กับ #3 เพื่อกำหนดสิ่งที่จะวัดก่อนปรับหน้าอีกรอบ จากนั้นตกลง URL ใน #4 ก่อนทำ SEO สองภาษาใน #5 ทำ #6 แยกได้ เก็บข้อทดสอบใน #7 ตลอดทาง
-- อ่าน [คำศัพท์](../GLOSSARY.md) โดยเฉพาะแนวคิดเวิร์กช็อปกับรอบเรียน แล้วตรวจ [แผนรักษา URL](../README.md) และสถานะล่าสุดของ issue รวมความคิดเห็น เช่น `gh issue view 2 --comments` คู่กับ `gh issue view 2`
+- อ่าน [คำศัพท์](../GLOSSARY.md) โดยเฉพาะเวิร์กช็อปที่กำลังจะเปิดกับรอบเรียน แล้วตรวจ [แผนรักษา URL](../README.md) และสถานะล่าสุดของ issue รวมความคิดเห็น เช่น `gh issue view 2 --comments` คู่กับ `gh issue view 2`
 - ใช้ [grill-with-docs](../.agents/skills/grill-with-docs/SKILL.md) ร่วมกับ [grilling](../.agents/skills/grilling/SKILL.md) และ [domain-modeling](../.agents/skills/domain-modeling/SKILL.md) ถามสิ่งที่ตัดสินใจได้ในรอบนี้พร้อมคำแนะนำ รอคำตอบก่อนถามเรื่องที่ขึ้นต่อกัน
 - เมื่อคำศัพท์ชัดให้ใช้ [รูปแบบ glossary](../.agents/skills/domain-modeling/GLOSSARY-FORMAT.md) เก็บเฉพาะภาษาโดเมน ส่วนการตัดสินใจที่ย้อนกลับยาก มีทางเลือกและต้องอาศัยบริบทจึงเข้าใจ ให้เสนอ [ADR](../.agents/skills/domain-modeling/ADR-FORMAT.md) ใน docs/adr/ สรุปขอบเขต สิ่งที่ไม่ทำ และเกณฑ์ผ่านให้ผู้ใช้ยืนยันก่อน implement
 - หลังตกลง อัปเดตข้อมูลหัวข้อนั้นเมื่อโค้ดหรือแหล่งอ้างอิงเปลี่ยน ตรวจเวอร์ชันจาก [package-lock](../package-lock.json) คู่กับเอกสารต้นทางเสมอ

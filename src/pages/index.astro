@@ -112,7 +112,7 @@ const cases = [
         <p class="note">เอาผลที่ได้มาปรับแก้ให้ดีขึ้นอีก</p>
       </div>
       <div class="practice">
-        <p class="lead">อยากลองสร้างต้นแบบด้วย AI แล้วทดสอบกับผู้ใช้ดูบ้างไหม?</p>
+        <p class="lead">อยากลองสร้างโปรแกรมด้วย AI แล้วทดสอบกับผู้ใช้ดูบ้างไหม?</p>
         <a class="button" href="/workshop/">เลือกเวิร์กช็อปที่อยากฝึก <ArrowRight /></a>
       </div>
     </div>
@@ -149,6 +149,15 @@ const cases = [
       <p class="key"><span class="on">คำที่ไฮไลต์</span> ใช้ในตัวอย่างการจองบัตร</p>
       <p class="legend">เราจัดกลุ่มเพื่อช่วยให้เห็นภาพได้ง่ายขึ้น โดยได้แรงบันดาลใจจาก The Elements of User Experience ของ Jesse James Garrett</p>
     </div>
+    <div class="invite">
+      <div class="wrap">
+        <div>
+          <p>อยากรู้แต่ละคำให้ลึกซึ้ง?</p>
+          <a class="button" href="/workshop/">ลองมาดู workshop กัน <ArrowRight /></a>
+        </div>
+        <div class="bust"><img src="/brand/cast/mint-think.svg" width="340" height="350" alt="" loading="lazy"></div>
+      </div>
+    </div>
     <Toolbox />
   </section>
 
@@ -178,10 +187,10 @@ const cases = [
       <span class="eyebrow">06 / เวิร์กช็อป</span>
       <h2>อยากลองทำอะไรด้วย AI?</h2>
       <ul class="ways">
-        {workshops.map((workshop, i) => (
+        {workshops.map(workshop => (
           <li style={`border-color:var(--${workshop.tint})`}>
-            <h3 lang="en"><a href={`/workshop/#course-${i}`}>{workshop.name} <ArrowRight /></a></h3>
-            <p>{workshop.task}</p>
+            <h3><a href={`/workshop/#${workshop.id}`}>{workshop.task} <ArrowRight /></a></h3>
+            <p lang="en">{workshop.name}</p>
           </li>
         ))}
       </ul>
@@ -290,6 +299,21 @@ const cases = [
     .orbits b{font-size:clamp(17px,5vw,26px)}
   }
   @media(max-width:540px){.map{grid-template-columns:1fr}.map li{margin-top:10px}}
+  /* Mint ครึ่งตัวยืนหลังเส้น: .bust ตัดภาพเหลือครึ่งบน */
+  .invite{border-bottom:4px solid var(--ink);margin-top:clamp(40px,4vw,56px)}
+  .invite .wrap{display:grid;grid-template-columns:auto 260px;justify-content:center;align-items:center;gap:44px}
+  .invite p{font:400 29px/1.3 var(--note);color:var(--ink)}
+  .invite .button{margin-top:16px;font-size:17px;min-height:52px}
+  .bust{position:relative;isolation:isolate;overflow:hidden;height:200px}
+  .bust::before{content:'';position:absolute;z-index:-1;inset:8% 2% -34%;background:var(--coral-t);border-radius:58% 42% 0 0/62% 54% 0 0;transform:rotate(-4deg)}
+  .bust img{position:absolute;left:50%;top:0;width:335px;max-width:none;transform:translate(-50%,-13%)}
+  @media(max-width:760px){
+    .invite .wrap{grid-template-columns:234px;gap:20px;text-align:center}
+    .invite .wrap>:first-child{justify-self:center;white-space:nowrap}
+    .invite p{font-size:26px}
+    .bust{height:180px}
+    .bust img{width:300px}
+  }
   /* 05 anyone can build */
   .matters{background:var(--mint-t);padding-block:clamp(48px,5vw,72px)}
   .ringed{position:relative;isolation:isolate;display:inline-block}
@@ -321,7 +345,7 @@ const cases = [
 
   .ways{list-style:none;padding:0;margin:clamp(28px,4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
   .ways li{border-top:3px solid;padding-top:18px}
-  .ways h3 a{text-decoration:none;display:inline-block;padding:6px 0}
+  .ways h3 a{text-wrap:balance;text-decoration:none;display:inline-block;padding:6px 0}
   .ways h3 a:hover{box-shadow:inset 0 -4px var(--coral)}
   .ways p{margin-top:6px}
   @media(max-width:760px){.ways{grid-template-columns:1fr}}
