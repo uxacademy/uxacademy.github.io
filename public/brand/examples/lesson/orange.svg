@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 385">
+<defs>
+<radialGradient id="wash" cx=".34" cy=".32" r=".71"><stop stop-color="#fffaf1"/><stop offset=".41" stop-color="#fff5e2"/><stop offset=".73" stop-color="#ffda87"/><stop offset="1" stop-color="#ff9561"/></radialGradient>
+<filter id="paper" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence baseFrequency=".045" numOctaves="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="17"/></filter>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path fill="url(#wash)" filter="url(#paper)" d="M201 89C104 66 18 161 32 251S164 390 264 347S406 200 319 129Q266 81 201 89Z"/>
+<path fill="#fff" opacity=".63" filter="url(#paper)" d="M77 209Q99 78 202 122Q269 142 235 230Q146 272 77 209"/>
+<path fill="none" stroke="#ec835a" stroke-width="4" d="M229 90C133 55 33 143 32 232C30 325 151 394 268 345C399 291 402 114 224 86M195 98Q206 108 226 104"/>
+<path fill="#78cbbb88" stroke="#69bba8" stroke-width="4" d="M211 88C152 86 185 24 111 15C170 25 237 4 211 88ZM210 83Q206 50 181 41"/>
+<path fill="#202b37" d="M207 98Q206 69 235 43L257 48Q228 65 213 99Z"/>
+<path stroke="#eb815a" stroke-width="7" stroke-dasharray="1 1" d="M92 238h1m29-75h1m35 140h2m36-87h1m85-64h1m28 86h1m-55 13h1"/>
+</g></svg>

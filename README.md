@@ -28,7 +28,12 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 | แผนภาพศัพท์และตัวอย่างเครื่องมือ | `src/pages/index.astro` และ `src/components/Toolbox.astro` |
 | บทความเดิมปี 2557–2558 | `src/content/posts/*.md` |
 | สี ฟอนต์ สไตล์กลาง | `src/styles/global.css` |
-| โลโก้ ตัวละคร ฟอนต์ (คัดลอกจาก Brand Book) | `public/brand/`, `public/fonts/` |
+| โลโก้ ตัวละคร ภาพเล่าเรื่อง แม่แบบ ภาพต้นทาง ฟอนต์ | `public/brand/`, `public/fonts/` |
+| กฎแบรนด์ น้ำเสียง การสอน ที่แสดงใน `/admin/brand/` | `.agents/skills/uxacademy/references/*.md` |
+| หน้าโลโก้สำหรับสื่อและผู้สนับสนุน `/brand/` | `src/pages/brand.astro` |
+| Skill สำหรับ AI (Claude Code อ่านผ่านลิงก์ `.claude/skills`) | `.agents/skills/` |
+
+repo นี้เป็น public และรหัสหน้า admin แค่ซ่อนเนื้อหาจากคนที่ผ่านมา อย่าใส่ข้อมูลลับหรือข้อมูลส่วนตัวของคนอื่น
 
 ## แผนรักษา URL เดิม
 

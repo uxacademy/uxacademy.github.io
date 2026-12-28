@@ -15,6 +15,10 @@ for (const u of must) assert(existsSync(file(u)), `ขาด ${u}`);
 
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p; });
 const pages = walk('dist').filter(p => p.endsWith('.html'));
+// หน้าภายในและแม่แบบแบรนด์เปิดดูได้ แต่ต้องไม่ขึ้นผลค้นหา
+for (const p of pages.filter(p => /^dist\/(admin|brand\/(templates|examples))\//.test(p))) {
+  assert(readFileSync(p, 'utf8').includes('<meta name="robots" content="noindex">'), `${p}: ขาด noindex`);
+}
 let bad = 0;
 for (const p of pages) {
   for (const [, u] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {

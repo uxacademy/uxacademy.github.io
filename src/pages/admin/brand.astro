@@ -1,0 +1,115 @@
+---
+// Brand Book: เนื้อหาอ่านจาก .agents/skills/uxacademy/references โดยตรง คนและ AI จึงใช้กฎชุดเดียวกัน
+import Gate from '../../components/admin/Gate.astro';
+import * as strategy from '../../../.agents/skills/uxacademy/references/strategy.md';
+import * as visual from '../../../.agents/skills/uxacademy/references/visual.md';
+import * as voice from '../../../.agents/skills/uxacademy/references/voice.md';
+import * as research from '../../../.agents/skills/uxacademy/references/research.md';
+import * as teaching from '../../../.agents/skills/uxacademy/references/teaching.md';
+import * as review from '../../../.agents/skills/uxacademy/references/review.md';
+import * as workflow from '../../../.agents/skills/uxacademy/references/workflow.md';
+
+const docs = [
+  ['strategy', 'แบรนด์', strategy], ['visual', 'งานภาพ', visual], ['voice', 'เสียงของเรา', voice], ['research', 'ค้นคว้า', research],
+  ['teaching', 'การสอน', teaching], ['review', 'ตรวจงาน', review], ['workflow', 'ก่อนผลิต', workflow],
+] as const;
+// ไฟล์ .md เป็นเอกสารแยก พอมารวมหน้าเดียวจึงลดระดับหัวข้อลงหนึ่งขั้น และเปลี่ยนลิงก์ระหว่างไฟล์เป็น anchor
+const guides = await Promise.all(docs.map(async ([id, name, doc]) => ({
+  id, name,
+  html: (await doc.compiledContent())
+    .replace(/<(\/?)h([1-5])\b[^>]*>/g, (_: string, end: string, n: string) => `<${end}h${+n + 1}>`)
+    .replace(/href="(\w+)\.md"/g, 'href="#$1"'),
+})));
+
+const people = ['coral', 'mint', 'sky', 'honey'];
+const poses = [
+  ['think', 'คิด'], ['build', 'ลงมือทำ'], ['listen', 'ฟัง'], ['point', 'ชี้'], ['hello', 'ทักทาย'], ['idea', 'มีไอเดีย'],
+  ['read', 'อ่าน'], ['inspect', 'ตรวจดู'], ['type', 'พิมพ์'], ['walk', 'เดิน'], ['love', 'ชอบ'], ['yay', 'ดีใจ'],
+];
+const story = ['ง่วงจัง', 'หาตัวช่วย', 'เพื่อนแนะนำแอป', 'ลองเปิดแอป', 'ตั้งเวลาเข้านอน', 'วางแผนพรุ่งนี้', 'หลับสบาย', 'ตื่นมาสดใส'];
+const sources = [
+  ['four-people', 'ตัวละครทั้งสี่ที่โต๊ะ'], ['persona', 'สี่คน สี่มุมมอง'], ['orange', 'ส้มกับคำถาม'],
+  ['ux-ui-start', 'UX กับ UI ภาพเริ่ม'], ['ux-ui-person', 'UX กับ UI มีคนอยู่ตรงกลาง'], ['ux-ui-relation', 'UX กับ UI เชื่อมถึงกัน'],
+];
+const files = [
+  ['/brand/templates/social.html', 'โพสต์สี่เหลี่ยม'], ['/brand/templates/slides.html', 'สไลด์บทเรียน'], ['/brand/templates/executive.html', 'ข้อเสนอ A4'],
+  ['/brand/examples/lesson/', 'ตัวอย่างบทเรียนส้ม'], ['/brand/examples/website/', 'เว็บต้นแบบโต๊ะสนทนา'], ['/brand/examples/website/objects.webp', 'ตัวอย่างของใช้'],
+  ['/brand/tokens.css', 'สีและฟอนต์ CSS'], ['/brand/pattern.svg', 'Pattern'],
+];
+const marks = [['arrow', 'ลูกศร'], ['underline', 'ขีดเส้นใต้'], ['ring', 'วงจุดสำคัญ'], ['water', 'เส้นผิวน้ำ']];
+---
+<Gate title="Branding">
+  <h1>Branding</h1>
+  <p class="lead">คู่มือและไฟล์แบรนด์สำหรับทีม ส่วนโลโก้ สี และฟอนต์ที่ส่งให้สื่อหรือผู้สนับสนุนอยู่ที่ <a href="/brand/">หน้าแบรนด์สาธารณะ</a></p>
+  <ul class="jump" aria-label="หัวข้อในหน้านี้">
+    <li><a href="#source">ภาพต้นทาง</a></li>
+    <li><a href="#cast">ตัวละคร</a></li>
+    <li><a href="#journey">ภาพเล่าเรื่อง</a></li>
+    <li><a href="#tools">แม่แบบและไฟล์</a></li>
+    {guides.map(g => <li><a href={`#${g.id}`}>{g.name}</a></li>)}
+  </ul>
+
+  <section id="source">
+    <h2>ภาพต้นทางกับตัวละครตอนนี้</h2>
+    <p>ภาพวาดมือชุดนี้เป็นจุดเริ่มของลายเส้นและตัวละคร ใช้เทียบเมื่อปรับภาพบนเว็บ</p>
+    <div class="now"><img src="/brand/people.svg" alt="Coral, Mint, Sky และ Honey ฉบับที่ใช้บนเว็บตอนนี้"><p><b>ฉบับที่ใช้บนเว็บตอนนี้</b><a href="/brand/people.svg" download>ดาวน์โหลด SVG</a></p></div>
+    <ul class="grid sources">
+      {sources.map(([f, name]) => <li><a href={`/brand/source/${f}.webp`}><img src={`/brand/source/${f}.webp`} alt="" loading="lazy">{name}</a></li>)}
+    </ul>
+  </section>
+
+  <section id="cast">
+    <h2>ตัวละคร 4 คน 12 ท่า</h2>
+    <p>เลือกภาพเพื่อดาวน์โหลด SVG</p>
+    {people.map(p => (
+      <><h3>{p[0].toUpperCase() + p.slice(1)}</h3>
+      <ul class="grid cast">{poses.map(([pose, name]) => <li><a href={`/brand/cast/${p}-${pose}.svg`} download><img src={`/brand/cast/${p}-${pose}.svg`} width="340" height="350" alt="" loading="lazy">{name}</a></li>)}</ul></>
+    ))}
+  </section>
+
+  <section id="journey">
+    <h2>ภาพเล่าเรื่อง 8 ฉาก</h2>
+    <p>เรื่องสมมติของคนที่ลองใช้แอปช่วยจัดเวลานอน เลือกภาพเพื่อดาวน์โหลด SVG</p>
+    {people.map(p => (
+      <><h3>{p[0].toUpperCase() + p.slice(1)}</h3>
+      <ul class="grid story">{story.map((name, i) => <li><a href={`/brand/journey/${p}-${i + 1}.svg`} download><img src={`/brand/journey/${p}-${i + 1}.svg`} alt="" loading="lazy">{name}</a></li>)}</ul></>
+    ))}
+  </section>
+
+  <section id="tools">
+    <h2>แม่แบบและไฟล์</h2>
+    <ul class="files">{files.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
+    <h3>เส้นวาด</h3>
+    <ul class="grid marks">{marks.map(([f, name]) => <li><a href={`/brand/${f}.svg`} download><img src={`/brand/${f}.svg`} alt="" loading="lazy">{name}</a></li>)}</ul>
+    <h3>ให้ AI ช่วยทำงานแบรนด์</h3>
+    <p>เปิด repo นี้ใน Claude Code แล้วพิมพ์ <code>/uxacademy</code> เพื่อเลือกวิธีทำงาน หรือดู <a href="https://github.com/uxacademy/uxacademy.github.io/tree/master/.agents/skills">skill ทั้งหมดใน repo</a></p>
+  </section>
+
+  {guides.map(g => <section id={g.id} class="guide" set:html={g.html} />)}
+</Gate>
+
+<style is:global>
+  .admin section{margin-top:clamp(48px,6vw,80px)}
+  .admin section h2{font-size:clamp(26px,3vw,40px);margin-bottom:12px}
+  .admin section h3{margin:32px 0 10px}
+  .jump,.files,.grid{list-style:none;padding:0;margin:20px 0 0}
+  .jump,.files{display:flex;flex-wrap:wrap;gap:4px 22px}
+  .jump a,.files a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .grid a{display:block;text-align:center;font-size:16px;text-decoration:none}
+  .grid a:hover{text-decoration:underline}
+  .grid img{width:100%}
+  .sources{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+  .sources img{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;aspect-ratio:1/1;object-fit:cover;object-position:top}
+  .marks img{height:62px;object-fit:contain}
+  .now{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:24px;align-items:center;margin-top:20px}
+  .now b{display:block}
+  .guide{max-width:850px}
+  .guide h4{font-size:19px;margin:24px 0 6px}
+  .guide p,.guide ul,.guide ol,.guide blockquote,.guide table{margin:14px 0}
+  .guide li{margin:8px 0}
+  .guide blockquote{background:#fff;border-radius:12px;padding:8px 22px}
+  .guide table{border-collapse:collapse;width:100%;font-size:16px}
+  .guide td,.guide th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px 10px}
+  @media(max-width:640px){.now{grid-template-columns:1fr}.guide table{font-size:15px}.guide td,.guide th{padding:10px 6px}}
+</style>

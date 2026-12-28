@@ -1,0 +1,42 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ส้มลูกนี้หวานไหม · UX Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(89%,1240px);background:#faf7f6;color:#002a4a;font:clamp(17px,1.45vw,21px)/1.65 Thonburi,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:5px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:22px 0;font-size:16px}header{border-bottom:1px solid #193b552d}header img{width:180px}footer{border-top:1px solid #193b552d}
+section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;min-height:max(550px,calc(100svh - 200px));padding:44px 0}section[hidden]{display:none}
+h1{font-size:clamp(39px,4.6vw,72px);letter-spacing:-.035em;line-height:1.24;margin:20px 0}p{margin:14px 0}small{font:700 14px Arial;letter-spacing:.09em}figure{margin:0;text-align:center;position:relative}figure>img{width:100%}figure>img.fruit{width:76%}figcaption{font-size:16px;margin-top:15px}
+button{font:inherit;font-size:16px;background:none;color:inherit;border:1px solid;border-radius:40px;padding:10px 19px;cursor:pointer}button:hover{background:#bde4d9}button[aria-pressed=true],#next{background:#002a4a;color:white}button:disabled{opacity:.4;cursor:default}nav{flex-wrap:wrap;justify-content:start;gap:8px;margin:20px 0}
+output{display:block;border-left:5px solid #f6bd50;padding-left:16px;font-size:.94em}
+.shop{margin:20px auto;padding:6%;width:95%;background:white;border-radius:16px;box-shadow:0 18px 45px #002a4a14;text-align:left;font-size:17px;transform:rotate(2deg)}.shop img{width:46%;display:block;margin:auto}.shop strong{font-size:1.45em}.shop b{background:#002a4a;color:white;padding:8px 14px;border-radius:12px}.shop .row{margin-top:12px}.wire .shop{border:2px solid;border-radius:0;box-shadow:none;filter:grayscale(1);transform:rotate(-2deg)}.wire .shop img{visibility:hidden}.wire .picture{background:linear-gradient(to top right,transparent 49.7%,#aaa 50%,transparent 50.3%),linear-gradient(to top left,transparent 49.7%,#aaa 50%,transparent 50.3%);border:1px solid;margin:12px 0}.wire b{border-radius:0}.wire .shop strong{font-size:1.1em}
+@media(max-width:760px){header img{width:130px}header,footer{font-size:14px}section{display:flex;flex-direction:column;align-items:stretch;gap:21px;padding:24px 0;min-height:0}figure{width:min(100%,408px);margin:auto}figure>img.fruit{max-width:225px}button{font-size:15px;padding:9px 13px}.shop{font-size:15px}h1{margin:12px 0}footer{gap:6px}}
+@media print{body{width:95%}section,section[hidden]{display:grid;min-height:85vh;break-after:page}footer,nav,header a{display:none}}
+</style>
+<header><img src="/brand/logos/wordmark.svg" alt="UX Academy"><a href="/admin/brand/#voice">กลับไปดูงานแบรนด์</a></header>
+<main>
+<section><div><small>01　/　UX &amp; UI</small><h1>ปุ่มสั่งซื้อกดง่าย<br>แล้วซื้อได้ถูกใจไหม</h1>
+<p>คุณกำลังซื้อส้มให้คุณยายที่ชอบส้มหวานและปอกเองได้ง่าย ลองนึกถึงหน้าร้านบนมือถือ</p>
+<p><b>UI</b> คือส่วนที่เราใช้โต้ตอบกับร้าน เช่น รูปส้ม ข้อมูลสินค้า และปุ่มสั่งซื้อ</p>
+<p><b>UX</b> คือประสบการณ์ทั้งหมด ตั้งแต่มั่นใจแค่ไหนตอนเลือก จนถึงตอนที่คุณยายลองปอกและชิมส้ม</p></div>
+<figure><img src="compare.svg" alt="คนสองคนชี้คำว่า UX กับ UI และผู้ซื้อยืนคิดตรงกลาง"></figure></section>
+<section hidden><div><small>02　/　OBSERVATION</small><h1>ส้มลูกนี้หวานไหม</h1>
+<p>ร้านส่งรูปนี้มาให้ดู คุณจะบอกคุณยายว่าอย่างไร</p>
+<nav><button>ดูแล้วน่าจะหวาน</button><button>เห็นสี แต่ยังไม่รู้รส</button></nav>
+<output aria-live="polite">ลองเลือกคำตอบ แล้วดูว่าต้องถามร้านเพิ่มเรื่องอะไร</output></div>
+<figure><img class="fruit" src="orange.svg" alt="ภาพวาดส้มลูกกลมสีส้ม มีใบเขียวหนึ่งใบ"><figcaption>ภาพเดียวบอกอะไรเราได้บ้าง</figcaption></figure></section>
+<section hidden><div><small>03　/　PROTOTYPING</small><h1>จะวาดละเอียด<br>แค่ไหนดี</h1>
+<p>ลองสลับดูหน้าสินค้าเดียวกันสองแบบ แล้วชวนคนซื้อส้มให้คุณยายลองใช้</p>
+<nav><button aria-pressed="true">Mid fidelity</button><button aria-pressed="false">High fidelity</button></nav>
+<output aria-live="polite">ลองถามว่า “ส้มถุงนี้เหมาะกับคุณยายไหม เพราะอะไร” สังเกตว่าเขาหาข้อมูลรสชาติและความหนาของเปลือกเจอหรือเปล่า</output></div>
+<figure class="wire"><div class="shop"><small>สวนของเรา　/　ผลไม้</small><div class="picture"><img src="orange.svg" alt=""></div><strong>ส้มสายน้ำผึ้ง</strong><div>หวานอมเปรี้ยว · เปลือกบาง ปอกง่าย</div><div class="row">85 บาท / กก.<b>ใส่ตะกร้า</b></div></div><figcaption>หน้าร้านจำลอง · ข้อมูลสมมติสำหรับฝึกคิด</figcaption></figure></section>
+</main>
+<footer><button id="back">← ย้อนกลับ</button><span aria-live="polite"></span><button id="next"></button></footer>
+<script>
+const all=s=>[...document.querySelectorAll(s)], pages=all('section'), back=document.querySelector('#back'), next=document.querySelector('#next')
+let i=0
+function show(n){i=n;pages.forEach((p,j)=>p.hidden=j!==i);back.disabled=!i;next.textContent=['ลองดูส้ม →','ดูหน้าร้าน →','เริ่มใหม่ ↺'][i];document.querySelector('footer span').textContent=(i+1)+' / 3';window.scrollTo(0,0)}
+back.onclick=()=>show(i-1);next.onclick=()=>show((i+1)%3)
+onkeydown=e=>{if(e.key==='ArrowRight'&&i<2)show(i+1);if(e.key==='ArrowLeft'&&i)show(i-1)}
+const replies=[['คำว่า “น่าจะ” คือสิ่งที่เราเดา ลองถามคนขายว่า “ได้ชิมส้มล็อตนี้หรือยัง รสออกไปทางไหน” แล้วค่อยตัดสินใจ','คุณแยกสิ่งที่เห็นออกจากสิ่งที่ยังไม่รู้ได้แล้ว ลองถามเพิ่มว่า “ส้มล็อตนี้รสเป็นอย่างไร เปลือกปอกด้วยมือง่ายไหม”'],[all('output')[1].textContent,'ลองให้คนซื้อชี้จุดที่จะกดสั่ง แล้วถามว่า “ก่อนกด คุณสังเกตเห็นอะไรบ้าง” ถ้ารูปเด่นจนเขาอ่านข้ามคำว่าอมเปรี้ยว ลองขยับข้อมูลรสชาติให้สะดุดตาขึ้น']]
+all('nav').forEach((nav,k)=>Array.from(nav.children).forEach((b,j)=>b.onclick=()=>{for(const a of nav.children)a.setAttribute('aria-pressed',a===b);all('output')[k].textContent=replies[k][j];if(k)document.querySelector('.shop').parentElement.classList.toggle('wire',!j)}))
+show(0)
+</script></html>

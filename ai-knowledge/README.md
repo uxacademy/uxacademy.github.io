@@ -26,4 +26,6 @@
 ## สกิลเฉพาะโปรเจกต์
 
 - [Marketing Skills รุ่นที่ติดตั้ง](https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills) ใช้ cro และ copywriting กับ #2, analytics และ conversion-tracking กับ #3, seo-audit และ schema กับ #5 เก็บใน [.agents/skills](../.agents/skills/) พร้อม [MIT](../.agents/skills/LICENSE-marketingskills.txt) ตัวอย่าง tracking เป็นเอกสารและไฟล์ประกอบสกิล ไม่ได้ติดตั้ง tracker บนเว็บ
-- [Matt Pocock Skills](https://github.com/mattpocock/skills) ใช้สำเนา grill-with-docs, grilling และ domain-modeling จากการติดตั้งในเครื่องวันที่ 9 พฤศจิกายน 2026 พร้อม [MIT](../.agents/skills/LICENSE-mattpocock.txt) หากไม่มี Skill tool ให้อ่านไฟล์ทั้งสามโดยตรง
+- UX Academy 8 ตัว เริ่มที่ [uxacademy](../.agents/skills/uxacademy/SKILL.md) ดูผลเป็นหน้าเว็บได้ที่ /admin/brand/
+- [Claude Skills ของ borghei](https://github.com/borghei/Claude-Skills/tree/8af464db1719d78007b18bb60079f805ab857739/marketing) ชุดการตลาด 11 ตัว เปลี่ยนชื่อ copywriting เป็น [copywriting-audit](../.agents/skills/copywriting-audit/SKILL.md) เพราะชื่อซ้ำกับชุด Marketing Skills ใช้และแจกจ่ายได้พร้อม [ใบอนุญาต](../.agents/skills/LICENSE-borghei.txt) แต่ห้ามนำไปขายหรือทำเป็นบริการที่คุณค่าหลักมาจาก skill เหล่านี้
+- [Matt Pocock Skills](https://github.com/mattpocock/skills/tree/a4351dd7ce7ab86cc94a183efb05abaccbae2470/skills) สำเนาครบทุกหมวดจากวันที่ 28 ธันวาคม 2026 รวมหมวด in-progress ที่ผู้เขียนระบุว่ายังทดลองอยู่ พร้อม [MIT](../.agents/skills/LICENSE-mattpocock.txt) หากไม่มี Skill tool ให้อ่าน SKILL.md โดยตรง

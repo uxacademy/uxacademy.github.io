@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /brand/source/
+
+Sitemap: https://uxacademy.in.th/sitemap-index.xml
