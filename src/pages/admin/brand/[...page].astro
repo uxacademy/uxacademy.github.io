@@ -59,8 +59,9 @@ const strategyParts = page === 'strategy'
   ? (await strategy.compiledContent()).split(/(?=<h2)/).slice(1) : [];
 
 const voice = voiceDoc.rawContent();
-const mix = table(voice, 'ส่วนผสมของน้ำเสียง').slice(1);
-const tint = ['--coral-t', '--mint-t', '--sky-t', '--honey-t', '--paper'];
+// คำหลักกับที่มาแสดงทั้งหัวข้อ ตัวอย่างที่อยู่ตรงกลางวาดเองจากตาราง
+const [, voiceCore, , voiceWhy] = page === 'voice'
+  ? (await voiceDoc.compiledContent()).split(/(?=<h2)/) : [];
 const social = socialDoc.rawContent();
 const [fields, ...channels] = table(social, 'แต่ละช่องทาง');
 const review = reviewDoc.rawContent();
@@ -142,11 +143,14 @@ const review = reviewDoc.rawContent();
   </>}
 
   {page === 'voice' && <>
-    <p class="lead">เราเป็นนักค้นคว้าที่เรียนรู้กลับจากผู้ฟัง ใช้หน้านี้เป็นหลักทั้งตอนเขียน Social และตอนตรวจงาน</p>
+    <p class="lead">เราพูดแบบรุ่นพี่ช่างสงสัย ใช้หน้านี้เป็นหลักทั้งตอนเขียน Social และตอนตรวจงาน</p>
+    <section class="doc" set:html={voiceCore} />
     <section>
-      <h2>ส่วนผสมของน้ำเสียง</h2>
-      <ul class="mix">{mix.map(([n, pct, how], i) => <li style={`flex:${parseInt(pct)};background:var(${tint[i % tint.length]})`}><b>{pct}</b><span>{n}</span>{how}</li>)}</ul>
+      <h2>ตัวอย่างตามสถานการณ์</h2>
+      {prose(voice, 'ตัวอย่างตามสถานการณ์').map(l => <p>{l}</p>)}
+      {table(voice, 'ตัวอย่างตามสถานการณ์').slice(1).map(([n, no, yes]) => <div class="fix"><h3>{n}</h3><p><small>ยังไม่ใช่เรา</small>{no}</p><p><small>รุ่นพี่ช่างสงสัย</small>{yes}</p></div>)}
     </section>
+    <section class="doc" set:html={voiceWhy} />
     <section class="doc">
       <h2>ใครกำลังพูด</h2>
       <ul>{list(voice, 'ใครกำลังพูด').map(l => <li set:html={bold(l)} />)}</ul>
@@ -221,6 +225,9 @@ const review = reviewDoc.rawContent();
   .doc>ul:not([class]){list-style:disc;padding-left:1.2em}
   .doc ol{padding-left:1.4em}
   .doc li{margin:10px 0}
+  .doc table{width:100%;border-collapse:collapse;margin-top:18px}
+  .doc :is(th,td){text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+  .doc :is(th,td):first-child{min-width:7em}
   .doc p+p,.doc ul+p,.doc ol+p{margin-top:12px}
   .doc article{margin-top:40px}
   .doc article p+p{margin-top:0}
@@ -263,10 +270,6 @@ const review = reviewDoc.rawContent();
   .two{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:16px}
   .two img{height:200px;width:100%;object-fit:contain;background:#fff;border-radius:12px;padding:16px}
 
-  .mix{display:flex;flex-wrap:wrap;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .mix li{padding:16px 12px;min-width:128px;line-height:1.4;font-size:14px}
-  .mix b{display:block;font-size:24px}
-  .mix span{display:block;font-weight:600;font-size:15px}
 
   .doc dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
   .doc dt{font-weight:600}
