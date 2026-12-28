@@ -5,8 +5,8 @@ import { BRANDING } from '../../data/admin';
 <Gate title="Admin">
   <h1>Admin</h1>
   <ul>
+    {BRANDING.map(b => <li><a href={b.href}>{b.name}</a> {b.about}</li>)}
     <li><a href="/admin/ads/">Ads</a> รวม Ad จำลองของแต่ละอาชีพ ใช้อ้างอิงก่อนทำของจริง</li>
     <li><a href="/admin/ui/">UI</a> จอแอปของ HRD, Sales &amp; Marketing และจัดซื้อ</li>
-    {BRANDING.map(b => <li><a href={b.href}>{b.name}</a> {b.about}</li>)}
   </ul>
 </Gate>

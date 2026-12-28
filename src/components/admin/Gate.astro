@@ -25,10 +25,10 @@ const current = (href: string) => path === href || (path === '/admin/brand/' && 
       <a class="mark" href="/admin/"><img src="/brand/logos/symbol.svg" width="34" height="34" alt="">Admin</a>
       <button class="burger" aria-expanded="false" aria-controls="menu">เมนู: {title}</button>
       <nav id="menu" aria-label="เมนู admin">
-        <a href="/admin/ads/" aria-current={current('/admin/ads/')}>Ads</a>
-        <a href="/admin/ui/" aria-current={current('/admin/ui/')}>UI</a>
         <b id="branding">Branding</b>
         <ul aria-labelledby="branding">{BRANDING.map(b => <li><a href={b.href} aria-current={current(b.href)}>{b.name}</a></li>)}</ul>
+        <a href="/admin/ads/" aria-current={current('/admin/ads/')}>Ads</a>
+        <a href="/admin/ui/" aria-current={current('/admin/ui/')}>UI</a>
       </nav>
     </aside>
     <main id="main" class="admin"><slot /></main>
@@ -74,8 +74,8 @@ const current = (href: string) => path === href || (path === '/admin/brand/' && 
   nav a{display:block;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px;font-size:17px;line-height:1.5}
   nav a:hover{background:#002a4a12}
   nav a[aria-current]{background:var(--navy);color:#fff}
-  nav b{display:block;margin:20px 12px 6px;font-size:17px}
-  nav ul{list-style:none;margin:0;padding:0}
+  nav b{display:block;margin:0 12px 6px;font-size:17px}
+  nav ul{list-style:none;margin:0 0 20px;padding:0}
   nav li a{padding-left:24px;font-weight:400}
   nav li a[aria-current]{font-weight:600}
   .burger{display:none}
