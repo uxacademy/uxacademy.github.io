@@ -19,6 +19,10 @@ const pages = walk('dist').filter(p => p.endsWith('.html'));
 for (const p of pages.filter(p => /^dist\/(admin|brand\/(templates|examples))\//.test(p))) {
   assert(readFileSync(p, 'utf8').includes('<meta name="robots" content="noindex">'), `${p}: ขาด noindex`);
 }
+// ทุกหน้าใน admin ต้องซ่อนเนื้อหาไว้หลังด่านรหัส
+const admin = pages.filter(p => p.startsWith('dist/admin/'));
+for (const id of ['ads', 'ui', 'brand', ...['character', 'templates', 'strategy', 'visual', 'voice', 'social', 'review'].map(b => `brand/${b}`)]) assert(admin.includes(`dist/admin/${id}/index.html`), `ขาด /admin/${id}/`);
+for (const p of admin) assert(/<form id="gate"/.test(readFileSync(p, 'utf8')) && /<div id="admin"[^>]* hidden/.test(readFileSync(p, 'utf8')), `${p}: ไม่มีด่านรหัส`);
 let bad = 0;
 for (const p of pages) {
   for (const [, u] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {

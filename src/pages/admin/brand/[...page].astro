@@ -1,0 +1,292 @@
+---
+// Branding แยกหน้าตามเมนู กลยุทธ์ เสียงของเรา Social และตรวจงาน อ่านจาก .agents/skills/uxacademy/references โดยตรง คนและ AI จึงใช้กฎชุดเดียวกัน
+import Gate from '../../../components/admin/Gate.astro';
+import { BRANDING, part, table, list } from '../../../data/admin';
+import * as strategy from '../../../../.agents/skills/uxacademy/references/strategy.md';
+import * as voiceDoc from '../../../../.agents/skills/uxacademy/references/voice.md';
+import * as socialDoc from '../../../../.agents/skills/uxacademy/references/social.md';
+import * as reviewDoc from '../../../../.agents/skills/uxacademy/references/review.md';
+
+export function getStaticPaths() {
+  // /admin/brand/ ที่ไม่มีชื่อหน้า เปิดหน้าแรกของเมนู ลิงก์เดิมจึงยังใช้ได้
+  return [undefined, ...BRANDING.map(b => b.id)].map(page => ({ params: { page } }));
+}
+const page = Astro.params.page ?? BRANDING[0].id;
+const title = BRANDING.find(b => b.id === page)!.name;
+const bold = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const prose = (md: string, heading: string) => part(md, heading).filter(l => l && !/^(\||-|#|\d+\.)/.test(l) && !/\]\(\w+\.md\)/.test(l));
+
+const people = [
+  ['coral', 'Coral', 'ช่างคิด ชอบถามหลายมุม บางครั้งคิดนาน'], ['mint', 'Mint', 'ลงมือร่างทันที ลองแล้วปรับ'],
+  ['sky', 'Sky', 'พูดน้อย แสดงผ่านพฤติกรรม ถามและให้เวลา'], ['honey', 'Honey', 'ชอบอธิบาย วาดรูปเปรียบเทียบและให้เพื่อนเลือกเอง'],
+];
+const sets = [
+  { dir: 'cast', title: 'ตัวละคร 4 คน 12 ท่า', lead: 'แต่ละคนเปลี่ยนอาชีพตามเรื่องได้ แต่นิสัยคงเดิม เลือกคนที่นิสัยตรงกับเรื่องที่จะเล่า',
+    items: [['think', 'คิด'], ['build', 'ลงมือทำ'], ['listen', 'ฟัง'], ['point', 'ชี้'], ['hello', 'ทักทาย'], ['idea', 'มีไอเดีย'], ['read', 'อ่าน'], ['inspect', 'ตรวจดู'], ['type', 'พิมพ์'], ['walk', 'เดิน'], ['love', 'ชอบ'], ['yay', 'ดีใจ']] },
+  { dir: 'journey', title: 'ภาพเล่าเรื่อง 8 ฉาก', lead: 'เรื่องสมมติของคนที่ลองใช้แอปช่วยจัดเวลานอน ใช้ทั้งเรื่องหรือหยิบบางฉากก็ได้',
+    items: ['ง่วงจัง', 'หาตัวช่วย', 'เพื่อนแนะนำแอป', 'ลองเปิดแอป', 'ตั้งเวลาเข้านอน', 'วางแผนพรุ่งนี้', 'หลับสบาย', 'ตื่นมาสดใส'].map((n, i) => [`${i + 1}`, n]) },
+];
+const sources = [
+  ['four-people', 'ตัวละครทั้งสี่ที่โต๊ะ'], ['persona', 'สี่คน สี่มุมมอง'], ['orange', 'ส้มกับคำถาม'],
+  ['ux-ui-start', 'UX กับ UI ภาพเริ่ม'], ['ux-ui-person', 'UX กับ UI มีคนอยู่ตรงกลาง'], ['ux-ui-relation', 'UX กับ UI เชื่อมถึงกัน'],
+];
+
+// w,h คือขนาดจอที่ใช้เปิดแม่แบบ ก่อนย่อให้พอดีกรอบ
+const templates = [
+  { name: 'โพสต์สี่เหลี่ยม', src: '/brand/templates/social.html', w: 900, h: 970 },
+  { name: 'สไลด์บทเรียน', src: '/brand/templates/slides.html', w: 1200, h: 760 },
+  { name: 'ข้อเสนอ A4', src: '/brand/templates/executive.html', w: 900, h: 1200 },
+  { name: 'ตัวอย่างบทเรียนส้ม', src: '/brand/examples/lesson/index.html', w: 1200, h: 860 },
+  { name: 'เว็บต้นแบบโต๊ะสนทนา', src: '/brand/examples/website/index.html', w: 1200, h: 860 },
+];
+const logos = [['wordmark', 'โลโก้หลัก', '#FAF7F6'], ['stacked', 'แนวตั้ง', '#fff'], ['light', 'พื้นเข้ม', '#002A4A'], ['outline', 'เส้นสีเดียว', '#FAF7F6'], ['symbol', 'สัญลักษณ์', '#fff']];
+const colors = [
+  ['Navy', '#002A4A', '#fff'], ['Paper', '#FAF7F6', '#002A4A'], ['Ink', '#292526', '#fff'],
+  ['Coral', '#FF7154', '#002A4A'], ['Mint', '#78CBBB', '#002A4A'], ['Sky', '#69B6D1', '#002A4A'], ['Honey', '#F6BD50', '#002A4A'],
+];
+const marks = [['arrow', 'ลูกศร'], ['underline', 'ขีดเส้นใต้'], ['ring', 'วงจุดสำคัญ'], ['water', 'เส้นผิวน้ำ'], ['pattern', 'Pattern']];
+
+// ตัวอย่างสำหรับทีม กฎฉบับเต็มสำหรับคนวาดและ AI อยู่ใน visual.md
+const visuals = [
+  { name: 'ของใกล้ตัว', when: 'เมื่ออธิบายแนวคิดที่จับต้องยาก', how: 'เห็นสีส้มแล้วรู้รสหรือยัง? ภาพเดียวก็คุยเรื่อง “สิ่งที่เห็น” กับ “สิ่งที่ยังไม่รู้” ได้', img: [['/brand/examples/lesson/orange.svg', 'ส้มหนึ่งผล']] },
+  { name: 'ตัวละครทำให้ดู', when: 'เมื่อเล่าพฤติกรรมของคน', how: 'ใช้หนึ่งหรือสองคนในเรื่องสั้น ให้ท่าทางเล่าแทนคำบรรยาย', img: [['/brand/lesson/interview.svg', 'Coral ถามว่าจองเสร็จแล้วทำอะไรต่อ Sky ตอบว่าแคปจอไว้แล้วทักถามเพจ']] },
+  { name: 'ลำดับและความสัมพันธ์', when: 'เมื่อมีหลายอย่างเชื่อมกัน', how: 'ใช้เส้น กลุ่ม หรือลูกศร แล้วลงสีเฉพาะเส้นทางที่อยากให้มอง', img: [['/brand/lesson/ia.svg', 'แผนผังหน้าเว็บที่เน้นทางไปบัตรของฉัน'], ['/brand/lesson/journey.svg', 'เส้นอารมณ์ตั้งแต่เลือกวันจนเข้างาน ต่ำสุดตอนรอผล']] },
+  { name: 'หน้าจอ', when: 'เมื่อพูดถึงแอปหรือเว็บ', how: 'ใช้จอจริงที่มีสิทธิ์ใช้และปิดข้อมูลส่วนตัว ถ้าเป็นจอจำลองอย่างในภาพนี้ให้เขียนบอก', img: [['/brand/lesson/prototype.svg', 'จอจำลองสามจอ จองบัตร จองสำเร็จ และบัตร']] },
+  { name: 'เล่าทีละภาพ', when: 'เมื่อทำคารูเซลหรือสไลด์', how: 'หนึ่งภาพต่อหนึ่งจังหวะ เว้นให้คนตอบในใจก่อนเปิดภาพถัดไป', img: [1, 2, 3, 4].map(n => [`/brand/journey/sky-${n}.svg`, `Sky ฉากที่ ${n} ${sets[1].items[n - 1][1]}`]) },
+];
+
+const strategyParts = page === 'strategy'
+  ? (await strategy.compiledContent()).split(/(?=<h2)/).slice(1) : [];
+
+const voice = voiceDoc.rawContent();
+const mix = table(voice, 'ส่วนผสมของน้ำเสียง').slice(1);
+const tint = ['--coral-t', '--mint-t', '--sky-t', '--honey-t', '--paper'];
+const social = socialDoc.rawContent();
+const [fields, ...channels] = table(social, 'แต่ละช่องทาง');
+const review = reviewDoc.rawContent();
+---
+<Gate title={title}>
+  <h1>{title}</h1>
+
+  {page === 'character' && <>
+    <p class="lead">ตัวละครสี่คนที่ใช้เล่าเรื่องของเรา กดภาพเพื่อดาวน์โหลด</p>
+    <section>
+      <h2>ภาพต้นทาง</h2>
+      <p>ภาพวาดมือชุดนี้เป็นจุดเริ่มของลายเส้น ใช้เทียบเมื่อปรับหรือวาดภาพใหม่</p>
+      <figure class="now"><a href="/brand/people.svg" download><img src="/brand/people.svg" width="1000" height="516" alt="Coral, Mint, Sky และ Honey ฉบับที่ใช้บนเว็บตอนนี้"></a><figcaption>ฉบับที่ใช้ตอนนี้</figcaption></figure>
+      <ul class="sources">{sources.map(([f, n]) => <li><a href={`/brand/source/${f}.webp`} download><img src={`/brand/source/${f}.webp`} alt="" loading="lazy">{n}</a></li>)}</ul>
+    </section>
+    {sets.map(k => (
+      <section>
+        <h2>{k.title}</h2>
+        <p>{k.lead}</p>
+        {people.map(([p, name, trait]) => <>
+          <h3>{name}</h3>
+          <p>{trait}</p>
+          <ul class={`grid ${k.dir}`}>{k.items.map(([key, label]) => <li><a href={`/brand/${k.dir}/${p}-${key}.svg`} download><img src={`/brand/${k.dir}/${p}-${key}.svg`} width="340" height="350" alt="" loading="lazy">{label}</a></li>)}</ul>
+        </>)}
+      </section>
+    ))}
+  </>}
+
+  {page === 'templates' && <>
+    <p class="lead">ดูและลองเลื่อนแม่แบบได้ในหน้านี้เลย คัดลอกไฟล์ก่อนแก้ทุกครั้ง</p>
+    <section>
+      <h2>แม่แบบ</h2>
+      {templates.map(t => <article class="template"><h3>{t.name}</h3><div class="frame" data-w={t.w} style={`aspect-ratio:${t.w}/${t.h}`}><iframe src={t.src} title={t.name} width={t.w} height={t.h} loading="lazy"></iframe></div><a href={t.src} download={`uxacademy-${t.src.split('/').slice(-2).join('-').replace('-index', '')}`}>ดาวน์โหลด HTML<span class="sr"> {t.name}</span></a></article>)}
+      <article class="template"><h3>ตัวอย่างของใช้</h3><img src="/brand/examples/website/objects.webp" alt="กระเป๋าผ้า แก้ว และสติกเกอร์ที่มีโลโก้และตัวละคร" loading="lazy"><a href="/brand/examples/website/objects.webp" download>ดาวน์โหลดภาพ</a></article>
+    </section>
+    <section>
+      <h2>โลโก้</h2>
+      <ul class="tiles">{logos.map(([f, n, bg]) => <li><a href={`/brand/logos/${f}.svg`} download={`uxacademy-${f}.svg`}><span style={`background:${bg}`}><img src={`/brand/logos/${f}.svg`} alt=""></span>{n}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>สี</h2>
+      <ul class="colors">{colors.map(([n, hex, fg]) => <li style={`background:${hex};color:${fg}`}><b>{n}</b><code>{hex}</code></li>)}</ul>
+    </section>
+    <section>
+      <h2>ตัวอักษร</h2>
+      <div class="fonts"><p><b>เข้าใจคน ออกแบบให้ดีขึ้น</b>IBM Plex Sans Thai · หัวข้อและเนื้อหา</p><p><b class="note">เมื่อกี้เปิดดูอะไรเหรอ?</b>Itim · คำถามชวนคิด</p><p><b class="pen">ดูตรงนี้ก่อน</b>Sriracha · คำกำกับสั้นๆ</p></div>
+      <p><a href="/brand/tokens.css" download>ดาวน์โหลดสีและฟอนต์เป็น CSS</a></p>
+    </section>
+    <section>
+      <h2>เส้นวาดและลาย</h2>
+      <ul class="tiles">{marks.map(([f, n]) => <li><a href={`/brand/${f}.svg`} download><span><img src={`/brand/${f}.svg`} alt=""></span>{n}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>ให้ AI ช่วยทำงานแบรนด์</h2>
+      <p>เปิด repo นี้ใน Claude Code แล้วพิมพ์ <code>/uxacademy</code> เพื่อเลือกวิธีทำงาน หรือดู <a href="https://github.com/uxacademy/uxacademy.github.io/tree/master/.agents/skills">skill ทั้งหมดใน repo</a></p>
+    </section>
+  </>}
+
+  {page === 'strategy' && <>
+    <p class="lead">ใช้ตั้งต้นเมื่อเขียนข้อความหลัก วางแคมเปญ หรือเมื่อทีมเห็นไม่ตรงกัน</p>
+    <div class="motto"><p lang="en">Understand people.<br>Design better experiences.</p><img src="/brand/people.svg" width="1000" height="516" alt=""></div>
+    {strategyParts.map((html: string) => <section class="doc" set:html={html} />)}
+  </>}
+
+  {page === 'visual' && <>
+    <p class="lead">เริ่มจากถามว่าอยากให้คนดูเข้าใจอะไร แล้วเลือกแบบภาพจากห้าแบบนี้</p>
+    {visuals.map(v => <section class="visual"><div class:list={['pics', v.img.length > 1 && 'many']}>{v.img.map(([src, alt]) => <img src={src} alt={alt} loading="lazy">)}</div><div><h2>{v.name}</h2><p><b>{v.when}</b></p><p>{v.how}</p></div></section>)}
+    <section>
+      <h2>ใช้ภาพมากน้อยแค่ไหน</h2>
+      <div class="two">
+        <figure><img src="/brand/journey/mint-3.svg" alt="Mint เดินดูมือถือ"><figcaption><b>Social และสไลด์</b>ให้ท่าทางนำเรื่องได้เต็มที่</figcaption></figure>
+        <figure><img src="/brand/lesson/heuristics.svg" alt="แผนภาพสถานะการจองสามแบบ"><figcaption><b>เว็บไซต์และเอกสารผู้บริหาร</b>ใช้ภาพน้อยลง แต่คงลายเส้นเดิม</figcaption></figure>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>ก่อนใช้ภาพ</h2>
+      <ul><li>ลงสีเฉพาะจุดที่อยากให้มอง และมีคำหรือสัญลักษณ์กำกับสี</li><li>ปิดชื่อและสีแล้วยังพอเดาตัวละครได้</li><li>อ่านออกบนมือถือ และมีคำอธิบายภาพ</li></ul>
+    </section>
+  </>}
+
+  {page === 'voice' && <>
+    <p class="lead">เราเป็นนักค้นคว้าที่เรียนรู้กลับจากผู้ฟัง ใช้หน้านี้เป็นหลักทั้งตอนเขียน Social และตอนตรวจงาน</p>
+    <section>
+      <h2>ส่วนผสมของน้ำเสียง</h2>
+      <ul class="mix">{mix.map(([n, pct, how], i) => <li style={`flex:${parseInt(pct)};background:var(${tint[i % tint.length]})`}><b>{pct}</b><span>{n}</span>{how}</li>)}</ul>
+    </section>
+    <section class="doc">
+      <h2>ใครกำลังพูด</h2>
+      <ul>{list(voice, 'ใครกำลังพูด').map(l => <li set:html={bold(l)} />)}</ul>
+      {prose(voice, 'ใครกำลังพูด').map(l => <p>{l}</p>)}
+    </section>
+    <section class="doc">
+      <h2>สอนให้ครบ ชวนเมื่อเกี่ยว</h2>
+      {prose(voice, 'สอนให้ครบ ชวนเมื่อเกี่ยว').map(l => <p>{l}</p>)}
+      {table(voice, 'สอนให้ครบ ชวนเมื่อเกี่ยว').slice(1).map(([n, when, rule, ex]) => <article><h3>{n}</h3><p><b>{when}</b></p><p>{rule}</p><blockquote>{ex}</blockquote></article>)}
+    </section>
+    <section><p>เอาไปใช้ต่อที่ <a href="/admin/brand/social/">Social</a> และ <a href="/admin/brand/review/">ตรวจงาน</a></p></section>
+  </>}
+
+  {page === 'social' && <>
+    <p class="lead">เรื่องเดียวกัน เล่าไม่เหมือนกันในแต่ละช่องทาง น้ำเสียงใช้ชุดเดียวกันจาก <a href="/admin/brand/voice/">เสียงของเรา</a></p>
+    <section class="doc">
+      <h2>แต่ละช่องทาง</h2>
+      {prose(social, 'แต่ละช่องทาง').map(l => <p class="draft">{l}</p>)}
+      {channels.map(c => <article><h3>{c[0]}</h3><blockquote>{c.at(-1)}</blockquote><dl>{c.slice(1, -1).map((v, i) => <div><dt>{fields[i + 1]}</dt><dd>{v}</dd></div>)}</dl></article>)}
+    </section>
+    <section class="doc">
+      <h2>ก่อนเขียน ค้นให้พอ</h2>
+      <ol>{list(social, 'ก่อนเขียน ค้นให้พอ').map(l => <li>{l}</li>)}</ol>
+      {prose(social, 'ก่อนเขียน ค้นให้พอ').map(l => <p>{l}</p>)}
+    </section>
+    <section class="doc">
+      <h2>สัดส่วนหัวข้อ</h2>
+      {prose(social, 'สัดส่วนหัวข้อ').map(l => <p>{l}</p>)}
+      <ul class="bars">{table(social, 'สัดส่วนหัวข้อ').slice(1).map(([n, pct]) => <li><span>{n}</span><i style={`width:calc(${pct} * 3)`}></i><b>{pct}</b></li>)}</ul>
+    </section>
+  </>}
+
+  {page === 'review' && <>
+    <p class="lead">ใช้ก่อนปล่อยงานทุกชิ้น ทั้งบนเว็บไซต์และ Social</p>
+    <section class="doc">
+      <h2>รายการตรวจ</h2>
+      <p class="draft">ข้อเฉพาะของเว็บไซต์และ Social เป็นฉบับร่าง รอทีมยืนยัน</p>
+      {['ทุกชิ้นงาน', 'เว็บไซต์', 'Social'].map(h => <article class="checks"><h3>{h}</h3>{list(review, h).map(l => <label><input type="checkbox" autocomplete="off">{l}</label>)}</article>)}
+    </section>
+    <section>
+      <h2>ถ้าเจอแบบนี้ ให้แก้ก่อน</h2>
+      {table(review, 'จุดที่ต้องแก้ก่อนเผยแพร่').slice(1).map(([n, bad, good]) => <div class="fix"><h3>{n}</h3><p><small>เจอ</small>{bad}</p><p><small>ลองแก้เป็น</small>{good}</p></div>)}
+    </section>
+    <section class="doc">
+      <h2>ตัดสินผลตรวจ</h2>
+      <ul>{list(review, 'ตัดสินผลตรวจ').map(l => <li set:html={bold(l)} />)}</ul>
+    </section>
+  </>}
+</Gate>
+
+<script>
+  // แม่แบบเปิดที่ขนาดจริงแล้วย่อให้พอดีกรอบ ResizeObserver ทำงานตอนด่านรหัสเปิดด้วย
+  const ro = new ResizeObserver(es => es.forEach(({ target }) => {
+    const f = target as HTMLElement;
+    f.querySelector('iframe')!.style.transform = `scale(${f.clientWidth / +f.dataset.w!})`;
+  }));
+  document.querySelectorAll('.frame').forEach(f => ro.observe(f));
+</script>
+
+<style is:global>
+  .admin section{margin-top:52px}
+  .admin h3{font-size:20px;margin:32px 0 4px}
+  .admin ul,.admin ol,.admin dl{margin:16px 0 0;padding:0}
+  .admin ul{list-style:none}
+  .admin figure,.admin dd{margin:0}
+  .admin figcaption{font-size:15px;margin-top:6px}
+  .admin figcaption b{display:block}
+  .admin blockquote{margin:12px 0 0;background:#fff;border-radius:12px;padding:14px 18px;font-family:var(--note);font-size:18px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  .doc{max-width:44em}
+  .doc>ul:not([class]){list-style:disc;padding-left:1.2em}
+  .doc ol{padding-left:1.4em}
+  .doc li{margin:10px 0}
+  .doc p+p,.doc ul+p,.doc ol+p{margin-top:12px}
+  .doc article{margin-top:40px}
+  .doc article p+p{margin-top:0}
+  .admin .draft{display:inline-block;background:var(--honey-t);border-radius:8px;padding:4px 12px;margin-top:4px;font-size:15px}
+
+  .now{max-width:640px;margin-top:18px!important}
+  .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .sources img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);margin-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+  .grid.journey{grid-template-columns:repeat(4,1fr)}
+  .grid a{display:block;text-align:center;padding:8px;border-radius:12px}
+  .grid a:hover{background:#fff}
+  .grid img{width:100%}
+  .grid a,.sources a,.tiles a{font-size:15px;text-decoration:none}
+  .grid a:hover,.sources a:hover,.tiles a:hover{text-decoration:underline}
+
+  .template{max-width:820px;margin-top:44px}
+  .template>a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  .template>img{width:100%;border-radius:12px}
+  .frame{overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line);background:#fff}
+  .frame iframe{border:0;transform-origin:0 0;display:block}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .tiles a{display:block;text-align:center}
+  .tiles span{display:grid;place-items:center;height:110px;padding:18px;border-radius:12px;border:1px solid var(--line);margin-bottom:6px}
+  .tiles img{max-height:72px;width:100%;object-fit:contain}
+  .colors{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .colors li{padding:36px 10px 10px;font-size:15px}
+  .colors b,.colors code{display:block}
+  .fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:16px 0;font-size:15px}
+  .fonts b{display:block;font-size:25px;line-height:1.4}
+  .fonts .note,.fonts .pen{font-weight:400}
+
+  .motto{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;background:#fff;border-radius:16px;padding:28px 32px;margin-top:28px}
+  .motto p{font:700 clamp(24px,2.6vw,36px)/1.2 Arial,sans-serif;letter-spacing:-.03em}
+
+  .visual{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+  .pics{display:grid;gap:12px;background:#fff;border-radius:14px;padding:22px;align-items:center}
+  .pics.many{grid-template-columns:1fr 1fr}
+  .pics img{width:100%;height:100%;max-height:260px;object-fit:contain}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:16px}
+  .two img{height:200px;width:100%;object-fit:contain;background:#fff;border-radius:12px;padding:16px}
+
+  .mix{display:flex;flex-wrap:wrap;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .mix li{padding:16px 12px;min-width:128px;line-height:1.4;font-size:14px}
+  .mix b{display:block;font-size:24px}
+  .mix span{display:block;font-weight:600;font-size:15px}
+
+  .doc dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .doc dt{font-weight:600}
+  .bars li{display:grid;grid-template-columns:200px 1fr 44px;align-items:center;gap:12px;margin:6px 0}
+  .bars i{height:14px;border-radius:7px;background:var(--sky)}
+
+  .checks label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .checks input{width:22px;height:22px;margin:4px 0 0;flex:none;accent-color:var(--navy)}
+  .checks label:has(:checked){color:#5b6b78;text-decoration:line-through}
+  .fix{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;margin-top:10px}
+  .admin .fix h3{margin:0}
+  .fix p{padding:12px 16px;border-radius:12px;background:var(--coral-t)}
+  .fix p:last-child{background:var(--mint-t)}
+  .fix small{display:block;font-weight:600;font-size:14px}
+
+  @media(max-width:860px){
+    .fonts,.motto,.visual,.two,.fix{grid-template-columns:minmax(0,1fr)}
+    .visual,.fix{gap:12px}
+    .fix{margin-top:24px}
+    .sources,.grid.journey,.colors{grid-template-columns:1fr 1fr}
+    .bars li{grid-template-columns:130px 1fr 44px;font-size:15px}
+  }
+</style>

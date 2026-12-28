@@ -2,8 +2,8 @@
 import { ArrowUpRight } from '@lucide/astro';
 import '../styles/global.css';
 import { NAV, FOR, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; bare?: boolean }
+const { title, description, noindex, bare } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const canonical = new URL(path, Astro.site);
@@ -29,6 +29,7 @@ const canonical = new URL(path, Astro.site);
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+  {bare ? <slot /> : <>
   <header class="site-head">
     <div class="wrap">
       <a class="logo" href="/" aria-label="UX Academy กลับหน้าแรก"><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
@@ -64,5 +65,6 @@ const canonical = new URL(path, Astro.site);
       <p class="fine">© UX Academy</p>
     </div>
   </footer>
+  </>}
 </body>
 </html>

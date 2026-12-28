@@ -1,14 +1,15 @@
 ---
-// ด่านรหัสของ /admin: กันคนผ่านมาเห็นเฉยๆ ไม่ใช่ความปลอดภัยจริง
-// shortcut: เนื้อหายังอยู่ใน HTML ที่ใครก็เปิดดู source ได้ ถ้าจะใส่ของที่เป็นความลับ ต้องย้ายไปหลัง login ฝั่ง server
+// โครงหน้า /admin: ด่านรหัส + เมนูซ้าย + เนื้อหาขวา ทุกหน้าใน admin ต้องครอบด้วยไฟล์นี้
+// shortcut: รหัสกันคนผ่านมาเห็นเฉยๆ เนื้อหายังอยู่ใน HTML และ repo ที่เปิดสาธารณะ ถ้าจะใส่ของที่เป็นความลับ ต้องย้ายไปหลัง login ฝั่ง server
 import Base from '../../layouts/Base.astro';
+import { BRANDING } from '../../data/admin';
 interface Props { title: string }
 const { title } = Astro.props;
-const menu = [['/admin/ads/', 'Ads'], ['/admin/ui/', 'UI'], ['/admin/brand/', 'Brand']];
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => path === href || (path === '/admin/brand/' && href === BRANDING[0].href) ? 'page' : undefined;
 ---
-<Base title={`${title} | Admin | UX Academy`} description="หน้าภายในของ UX Academy" noindex>
-  <div class="wrap admin">
+<Base title={`${title} | Admin | UX Academy`} description="หน้าภายในของ UX Academy" noindex bare>
+  <main id="gate-page">
     <form id="gate">
       <h1>Admin</h1>
       <label for="code">รหัสเข้าหน้า admin</label>
@@ -18,13 +19,19 @@ const path = Astro.url.pathname;
       </div>
       <p id="gate-msg" role="alert"></p>
     </form>
-    <div id="admin" hidden>
-      <nav aria-label="เมนู admin">
-        <a href="/admin/" aria-current={path === '/admin/' ? 'page' : undefined}>Admin</a>
-        {menu.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+  </main>
+  <div id="admin" class="shell" hidden>
+    <aside>
+      <a class="mark" href="/admin/"><img src="/brand/logos/symbol.svg" width="34" height="34" alt="">Admin</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu">เมนู: {title}</button>
+      <nav id="menu" aria-label="เมนู admin">
+        <a href="/admin/ads/" aria-current={current('/admin/ads/')}>Ads</a>
+        <a href="/admin/ui/" aria-current={current('/admin/ui/')}>UI</a>
+        <b id="branding">Branding</b>
+        <ul aria-labelledby="branding">{BRANDING.map(b => <li><a href={b.href} aria-current={current(b.href)}>{b.name}</a></li>)}</ul>
       </nav>
-      <slot />
-    </div>
+    </aside>
+    <main id="main" class="admin"><slot /></main>
   </div>
 </Base>
 
@@ -32,26 +39,60 @@ const path = Astro.url.pathname;
   // เก็บเป็น SHA-256 ของรหัส ไม่เก็บรหัสตรงๆ ในโค้ด
   const HASH = 'd4ad7345d6bb6e3e8cf792587e4b3c52eb80debe6942ef591db9ac4a2d312c33';
   const gate = document.querySelector<HTMLFormElement>('#gate')!;
-  const open = () => { gate.hidden = true; document.querySelector<HTMLElement>('#admin')!.hidden = false; };
-  if (sessionStorage.getItem('admin') === HASH) open();
-  gate.onsubmit = async e => {
-    e.preventDefault();
-    const code = gate.querySelector('input')!;
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code.value));
+  const code = gate.querySelector('input')!;
+  const open = () => { document.querySelector<HTMLElement>('#gate-page')!.hidden = true; document.querySelector<HTMLElement>('#admin')!.hidden = false; };
+  const enter = async (value: string) => {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
     const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
     if (hex === HASH) { sessionStorage.setItem('admin', HASH); open(); }
     else { gate.querySelector('p')!.textContent = 'รหัสไม่ถูก ลองใหม่อีกครั้ง'; code.select(); }
   };
+  if (sessionStorage.getItem('admin') === HASH) open();
+  gate.onsubmit = e => { e.preventDefault(); enter(code.value); };
+
+  // เปิดด้วย ?code=รหัส ได้ แล้วเอารหัสออกจากแถบที่อยู่ จะได้ไม่ติดไปตอนคัดลอกลิงก์หรือแชร์จอ
+  const url = new URL(location.href), given = url.searchParams.get('code');
+  if (given !== null) {
+    url.searchParams.delete('code');
+    history.replaceState(null, '', url);
+    enter(given);
+  }
+
+  const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+  burger.onclick = () => burger.setAttribute('aria-expanded', String(burger.ariaExpanded !== 'true'));
 </script>
 
 <style>
-  .admin{padding-block:clamp(24px,4vw,48px);min-height:60svh}
-  #gate{max-width:360px;margin:8vh auto}
+  #gate{width:min(90%,360px);margin:0 auto;padding-top:16vh}
   #gate label{display:block;margin:16px 0 6px;font-weight:600}
   #gate div{display:flex;gap:8px}
   #gate input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff}
   #gate p{color:#a3271a;font-weight:600;min-height:1.6em;margin-top:8px}
-  nav{display:flex;gap:8px;margin-bottom:28px;border-bottom:3px solid var(--ink);padding-bottom:12px}
-  nav a{font-weight:600;padding:6px 14px;border-radius:40px;min-height:44px;display:inline-flex;align-items:center}
+  .shell:not([hidden]){display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 16px;border-right:1px solid var(--line)}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px;padding:0 12px;margin-bottom:24px}
+  nav a{display:block;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px;font-size:17px;line-height:1.5}
+  nav a:hover{background:#002a4a12}
   nav a[aria-current]{background:var(--navy);color:#fff}
+  nav b{display:block;margin:20px 12px 6px;font-size:17px}
+  nav ul{list-style:none;margin:0;padding:0}
+  nav li a{padding-left:24px;font-weight:400}
+  nav li a[aria-current]{font-weight:600}
+  .burger{display:none}
+  .admin{padding:40px clamp(20px,4vw,56px) 96px;max-width:1240px;font-size:17px;line-height:1.7}
+  @media(max-width:860px){
+    .shell:not([hidden]){display:block}
+    aside{position:static;height:auto;padding:12px 20px;border:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+    .mark{margin:0;padding:0}
+    .burger{display:block;font:600 16px var(--body);background:none;color:inherit;border:1px solid currentColor;border-radius:40px;padding:8px 18px;min-height:44px;cursor:pointer}
+    nav{display:none;width:100%;padding-top:12px}
+    .burger[aria-expanded=true]+nav{display:block}
+    .admin{padding-top:28px}
+  }
+</style>
+<style is:global>
+  html:has(.shell){scroll-padding-top:0}
+  .admin h1{font-size:clamp(30px,3vw,42px)}
+  .admin h2{font-size:clamp(23px,2vw,28px);letter-spacing:-.01em;margin-bottom:8px}
+  .admin .lead{font-size:19px;margin-top:8px}
 </style>

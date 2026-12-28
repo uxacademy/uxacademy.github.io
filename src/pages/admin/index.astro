@@ -1,13 +1,12 @@
 ---
 import Gate from '../../components/admin/Gate.astro';
+import { BRANDING } from '../../data/admin';
 ---
 <Gate title="Admin">
   <h1>Admin</h1>
   <ul>
     <li><a href="/admin/ads/">Ads</a> รวม Ad จำลองของแต่ละอาชีพ ใช้อ้างอิงก่อนทำของจริง</li>
-    <li><a href="/admin/brand/">Brand</a> คู่มือแบรนด์ ตัวละคร แม่แบบ และภาพต้นทาง</li>
-    <li><a href="/admin/ui/#hrd">UI ของ HRD</a> แอปคู่มือพนักงาน</li>
-    <li><a href="/admin/ui/#sales-marketing">UI ของ Sales &amp; Marketing</a> แอปวันนี้คุยกับใคร</li>
-    <li><a href="/admin/ui/#procurement">UI ของจัดซื้อ</a> แอปขอราคา</li>
+    <li><a href="/admin/ui/">UI</a> จอแอปของ HRD, Sales &amp; Marketing และจัดซื้อ</li>
+    {BRANDING.map(b => <li><a href={b.href}>{b.name}</a> {b.about}</li>)}
   </ul>
 </Gate>

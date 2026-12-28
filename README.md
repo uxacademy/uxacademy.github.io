@@ -29,7 +29,7 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 | บทความเดิมปี 2557–2558 | `src/content/posts/*.md` |
 | สี ฟอนต์ สไตล์กลาง | `src/styles/global.css` |
 | โลโก้ ตัวละคร ภาพเล่าเรื่อง แม่แบบ ภาพต้นทาง ฟอนต์ | `public/brand/`, `public/fonts/` |
-| กฎแบรนด์ น้ำเสียง การสอน ที่แสดงใน `/admin/brand/` | `.agents/skills/uxacademy/references/*.md` |
+| กฎแบรนด์ น้ำเสียง Social และการตรวจงาน ที่แสดงใน `/admin/brand/` | `.agents/skills/uxacademy/references/*.md` |
 | หน้าโลโก้สำหรับสื่อและผู้สนับสนุน `/brand/` | `src/pages/brand.astro` |
 | Skill สำหรับ AI (Claude Code อ่านผ่านลิงก์ `.claude/skills`) | `.agents/skills/` |
 
