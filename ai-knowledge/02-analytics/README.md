@@ -4,18 +4,15 @@
 
 รู้ว่าคนที่เปิดหน้าแรกไปถึงหน้ารวมเวิร์กช็อปกี่คน และกดจากจุดใด
 
-## สถานะ
+## ก่อนเผยแพร่
 
-โค้ดพร้อมแล้ว แต่ปิดอยู่ เพราะ `GA_ID` ใน [src/data/site.ts](../../src/data/site.ts) ยังว่าง เว็บจึงไม่แสดงแถบขอความยินยอมและไม่โหลดอะไรจาก Google
+โค้ดเปิดใช้แล้ว ห้าม push ขึ้น `master` จนกว่าจะครบสองข้อแรก
 
-## เปิดใช้
+1. ผู้รับผิดชอบ PDPA ตรวจข้อความใน [src/pages/privacy.astro](../../src/pages/privacy.astro) และแถบใน [src/components/Analytics.astro](../../src/components/Analytics.astro)
+2. ตั้งค่า GA4 ตามหัวข้อ "ตั้งค่าใน GA4" ใน issue เพราะข้อความใน `/privacy/` อ้างถึงค่าเหล่านั้น และลบกฎสร้าง event เก่า `go_to_eventpop` กับ `go_to_event_brite` ที่ยังส่งตามการเปิดหน้า
+3. หลังเผยแพร่ กดยอมรับบนเว็บจริง แล้วตรวจ event ใน DebugView
 
-1. ให้ผู้รับผิดชอบ PDPA ตรวจข้อความใน [src/pages/_privacy.astro](../../src/pages/_privacy.astro) และแถบใน [src/components/Analytics.astro](../../src/components/Analytics.astro)
-2. ตั้งค่า GA4 ตามหัวข้อ "ตั้งค่าใน GA4" ใน issue ให้เสร็จก่อน เพราะข้อความใน `/privacy/` อ้างถึงค่าเหล่านั้น และลบกฎสร้าง event เก่า `go_to_eventpop` กับ `go_to_event_brite` ที่ยังส่งตามการเปิดหน้า
-3. ใส่ `GA_ID` เป็น `G-0X33YLFL27` และ `CONTROLLER` ใน `src/data/site.ts`
-4. เปลี่ยนชื่อ `_privacy.astro` เป็น `privacy.astro` เพิ่ม `/privacy/` ใน `must` ของ `scripts/check-dist.mjs` แล้วแก้ข้อความที่บอกว่ายังปิดอยู่ในไฟล์นี้, `README.md`, `src/data/site.ts` และหัวไฟล์ `privacy.astro`
-5. รัน `npm run build && npm test` ถ้าลืมใส่รหัส ชื่อผู้ควบคุมข้อมูล หรือลืมเปลี่ยนชื่อไฟล์ คำสั่งนี้จะล้ม
-6. หลังเผยแพร่ กดยอมรับบนเว็บจริง แล้วตรวจ event ใน DebugView
+ถ้าต้องปิด GA4 ให้ลบค่า `GA_ID` ใน [src/data/site.ts](../../src/data/site.ts) เปลี่ยนชื่อ `privacy.astro` เป็น `_privacy.astro` และเอา `/privacy/` ออกจาก `must`
 
 ทดสอบกับรหัสจริงแล้ว 31 ธันวาคม 2026 โดยดักข้อมูลไว้ไม่ให้เข้าบัญชี `gtag/js` คู่กับ `gtag('config')` ในโค้ดนี้ส่งข้อมูลเหมือน snippet `gtm.js` ที่หน้า GA ให้มา จึงไม่ต้องวาง snippet นั้นเพิ่ม ถ้าวางจะนับก่อนได้รับความยินยอม
 

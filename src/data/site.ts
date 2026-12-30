@@ -3,9 +3,12 @@ export const LINE_ID = '@uxacademy';
 export const LINE_URL = `https://line.me/R/ti/p/${encodeURIComponent(LINE_ID)}`;
 export const MEDIUM = 'https://medium.com/ux-academy-th';
 
-// GA4 ปิดอยู่จนกว่าจะใส่รหัส G- ขั้นตอนเปิดอยู่ใน ai-knowledge/02-analytics/README.md
-export const GA_ID: string = '';
-export const CONTROLLER: string = ''; // ชื่อผู้ควบคุมข้อมูลใน /privacy/ ต้องให้เจ้าของเว็บยืนยัน ห้ามเดา
+export const GA_ID: string = 'G-0X33YLFL27'; // ปล่อยว่างเพื่อปิด GA4 วิธีปิดอยู่ใน ai-knowledge/02-analytics/README.md
+// ผู้ควบคุมข้อมูลใน /privacy/ ยืนยันโดย Apirak 31 ธ.ค. 2569
+export const CONTROLLER = {
+  name: 'บริษัท ยูเอ็กซ์เอ จำกัด',
+  address: '8/66 หมู่ 6 ถนนศาลาธรรมสพน์ แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170',
+};
 
 export const NAV = [
   { href: '/', label: 'Home' },
