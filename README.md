@@ -27,6 +27,7 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 | หน้าจอจองบัตรและเฉลย | `src/components/booking/Booking.astro` |
 | แผนภาพศัพท์และตัวอย่างเครื่องมือ | `src/pages/index.astro` และ `src/components/Toolbox.astro` |
 | บทความเดิมปี 2557–2558 | `src/content/posts/*.md` |
+| ภาพตอนแชร์ลิงก์ | `docs/share/index.html` และ `public/images/share/` วิธีสร้างอยู่ใน `ai-knowledge/04-seo/README.md` |
 | สี ฟอนต์ ส่วนประกอบกลาง | `src/styles/global.css` วิธีใช้อยู่ใน `DESIGN.md` ดูของจริงที่ `/admin/design/` |
 | โลโก้ ตัวละคร ภาพเล่าเรื่อง แม่แบบ ภาพต้นทาง ฟอนต์ | `public/brand/`, `public/fonts/` |
 | กฎแบรนด์ น้ำเสียง Social และการตรวจงาน ที่แสดงใน `/admin/brand/` | `.agents/skills/uxacademy/references/*.md` |

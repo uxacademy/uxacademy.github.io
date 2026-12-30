@@ -2,8 +2,8 @@
 import { ArrowUpRight } from '@lucide/astro';
 import '../styles/global.css';
 import { NAV, FOR, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
-interface Props { title: string; description: string; noindex?: boolean; bare?: boolean }
-const { title, description, noindex, bare } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; bare?: boolean; image?: string }
+const { title, description, noindex, bare, image = '/images/share/default.png' } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const canonical = new URL(path, Astro.site);
@@ -27,6 +27,11 @@ const canonical = new URL(path, Astro.site);
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
   <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="UX Academy">
+  <meta property="og:image" content={new URL(image, Astro.site)}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>

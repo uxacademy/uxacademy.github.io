@@ -17,9 +17,9 @@ const middle = [
   ['coral-build', 'coral', 'ชวน AI สร้างด้วยกัน', 'ลองแบบนี้ไหม'],
 ];
 ---
-<Base title="สำหรับ Procurement | สร้างแอปขอราคาของทีมเอง | UX Academy" description="อยากหาซัพพลายเออร์โน้ตบุ๊ก!! ดูว่า Coral ทีมจัดซื้อ ใช้ความเข้าใจคนกับ AI สร้างแอปค้นผู้ขายและขอราคาขึ้นมาใช้ในทีมเองได้อย่างไร">
+<Base title="สร้างแอปขอราคาด้วย AI สำหรับ Procurement | UX Academy" description="อยากหาซัพพลายเออร์โน้ตบุ๊ก!! ดูว่า Coral ทีมจัดซื้อ ใช้ความเข้าใจคนกับ AI สร้างแอปค้นผู้ขายและขอราคาขึ้นมาใช้ในทีมเองได้อย่างไร" image="/images/share/procurement.png">
   <Opening tint="honey" lead="ไม่ต้องเขียนโค้ด คุณรู้งานจัดซื้อของทีมดีที่สุด AI ช่วยทำออกมาเป็นแอป" promises={promises}>
-    <Fragment slot="head"><span class="ph">อยากหาซัพพลายเออร์</span><span class="ph">โน้ตบุ๊ก!!</span> <br><span class="ph">สร้างแอปของทีม</span><span class="ph">ขึ้นมาหาเอง</span></Fragment>
+    <Fragment slot="head"><span class="keep">ลดงานซ้ำซ้อน</span><span class="keep">ของจัดซื้อ</span> <span class="keep">ด้วยแอป</span><span class="keep">ที่คุณสร้างเอง</span></Fragment>
     <ProcurementApp screen="sent" play client:only="react" />
   </Opening>
 
@@ -51,7 +51,6 @@ const middle = [
   />
 </Base>
 <style>
-  .ph{display:inline-block}
   header{padding:clamp(48px,6vw,88px) 0 28px}
   header h2{font-size:clamp(30px,3.7vw,52px);text-wrap:balance}
   header .note{font-size:clamp(21px,2.2vw,30px);margin-top:8px}

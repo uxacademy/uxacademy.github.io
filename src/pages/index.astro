@@ -6,6 +6,7 @@ import SectionHead from '../components/SectionHead.astro';
 import Toolbox from '../components/Toolbox.astro';
 import { ArrowDown, ArrowRight } from '@lucide/astro';
 import { canBuild, workshops } from '../data/workshops';
+import { EMAIL, MEDIUM } from '../data/site';
 
 const process = [
   { n: '01', en: 'Understand', th: 'เข้าใจ', scene: 'understand', text: 'ชวนให้ผู้ใช้เล่าประสบการณ์ในการจองบัตรครั้งล่าสุด' },
@@ -55,8 +56,13 @@ const cases = [
   ['Finance', 'ที่อยากสร้างระบบเบิกจ่าย', 'ให้พนักงานเบิกเงินได้เร็วขึ้น'],
   ['PM', 'ที่อยากลองทำระบบจัดการงานเอง', 'เพื่อให้เข้ากับโลกยุค AI'],
 ];
+
+const site = Astro.site!.href;
+const org = { '@type': 'Organization', '@id': `${site}#organization`, name: 'UX Academy', url: site, logo: `${site}brand/logos/symbol.svg`, email: EMAIL, sameAs: [MEDIUM] };
+const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academy', url: site, inLanguage: 'th', publisher: { '@id': org['@id'] } };
 ---
-<Base title="UX Academy | เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น" description="UX ใช้แก้ปัญหาอะไร ดูจากหน้าจองบัตรตั้งแต่หน้าแรก แล้วรู้จัก Design Process และแผนที่คำศัพท์ของคนทำ UX UI กับ UX Academy">
+<Base title="UX Academy | เข้าใจคน ออกแบบประสบการณ์ให้ดีขึ้น" description="UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น ลองดูว่า UX คืออะไรจากหน้าจองบัตร แล้วเลือกเวิร์กช็อปที่ตรงกับงานของคุณ">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, website] })} />
   <section class="hero wrap">
     <h1 class="big" lang="en"><span class="opener">Anyone can build.</span> Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="var(--coral)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="var(--coral)" stroke="var(--outline)" stroke-width="4" stroke-linejoin="round"/></svg></h1>
     <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น</p>

@@ -10,7 +10,7 @@ Astro static ใช้ trailingSlash ignore ลิงก์และไฟล์
 
 [astro.config.mjs](../../astro.config.mjs) · [src/layouts/Base.astro](../../src/layouts/Base.astro) · [src/pages/contact.astro](../../src/pages/contact.astro) · [src/components/Inquiry.astro](../../src/components/Inquiry.astro) · [src/data/site.ts](../../src/data/site.ts) · [src/pages/[...path].astro](../../src/pages/%5B...path%5D.astro) · [src/data/legacy.ts](../../src/data/legacy.ts) · [src/pages/feed.xml.ts](../../src/pages/feed.xml.ts) · [README.md](../../README.md)
 
-**งานที่เกี่ยวข้อง** — ใช้ข้อความจาก #2 และส่งตาราง URL ให้ #5 ก่อนสร้าง alternate
+**งานที่เกี่ยวข้อง** — ใช้ข้อความจาก #2 และทำ hreflang, canonical กับ OG ภาษาอังกฤษที่ย้ายมาจาก #5 ดูตัวอย่างใน [คู่มือ SEO](../04-seo/README.md)
 
 ## คำถามสำหรับ grill พร้อมข้อเสนอเบื้องต้น
 

@@ -7,13 +7,13 @@
 | [#2](https://github.com/uxacademy/uxacademy.github.io/issues/2) | [Homepage · พาคนจากหน้าแรกไปเลือกเวิร์กช็อป](01-homepage/README.md) | `$grill-with-docs issue 2` |
 | [#3](https://github.com/uxacademy/uxacademy.github.io/issues/3) | [Analytics · วัดการเดินทางจาก Home ไป Workshop](02-analytics/README.md) | `$grill-with-docs issue 3` |
 | [#4](https://github.com/uxacademy/uxacademy.github.io/issues/4) | [i18n · เพิ่มภาษาอังกฤษพร้อมรักษา URL ภาษาไทย](03-i18n/README.md) | `$grill-with-docs issue 4` |
-| [#5](https://github.com/uxacademy/uxacademy.github.io/issues/5) | [SEO · จัดการ metadata และการค้นหาสำหรับเว็บสองภาษา](04-seo/README.md) | `$grill-with-docs issue 5` |
+| [#5](https://github.com/uxacademy/uxacademy.github.io/issues/5) | [SEO · จัดการ metadata และการค้นหาของหน้าภาษาไทย](04-seo/README.md) | `$grill-with-docs issue 5` |
 | [#6](https://github.com/uxacademy/uxacademy.github.io/issues/6) | [Theme · รองรับ Light, Dark และ System โดยคงสีแบรนด์](05-theme/README.md) | `$grill-with-docs issue 6` |
 | [#7](https://github.com/uxacademy/uxacademy.github.io/issues/7) | [AI Guidelines & Tests · ให้ AI เพิ่มหน้าและตรวจงานได้จาก repo](06-guidelines/README.md) | `$grill-with-docs issue 7` |
 
 ## วิธีทำงาน
 
-- #2 ปิดแล้ว แก้หน้าตาเว็บให้เริ่มจาก [DESIGN.md](../DESIGN.md) งานถัดไปคือ #3 จากนั้นตกลง URL ใน #4 ก่อนทำ SEO สองภาษาใน #5 ทำ #6 แยกได้ เก็บข้อทดสอบใน #7 ตลอดทาง
+- #2 ปิดแล้ว แก้หน้าตาเว็บให้เริ่มจาก [DESIGN.md](../DESIGN.md) งานถัดไปคือ #3 จากนั้นทำ #4 พร้อม SEO ภาษาอังกฤษ ส่วน #5 ตกลงเฉพาะภาษาไทยแล้ว ทำ #6 แยกได้ เก็บข้อทดสอบใน #7 ตลอดทาง
 - อ่าน [คำศัพท์](../GLOSSARY.md) โดยเฉพาะเวิร์กช็อปที่กำลังจะเปิดกับรอบเรียน แล้วตรวจ [แผนรักษา URL](../README.md) และสถานะล่าสุดของ issue รวมความคิดเห็น เช่น `gh issue view 2 --comments` คู่กับ `gh issue view 2`
 - ใช้ [grill-with-docs](../.agents/skills/grill-with-docs/SKILL.md) ร่วมกับ [grilling](../.agents/skills/grilling/SKILL.md) และ [domain-modeling](../.agents/skills/domain-modeling/SKILL.md) ถามสิ่งที่ตัดสินใจได้ในรอบนี้พร้อมคำแนะนำ รอคำตอบก่อนถามเรื่องที่ขึ้นต่อกัน
 - เมื่อคำศัพท์ชัดให้ใช้ [รูปแบบ glossary](../.agents/skills/domain-modeling/GLOSSARY-FORMAT.md) เก็บเฉพาะภาษาโดเมน ส่วนการตัดสินใจที่ย้อนกลับยาก มีทางเลือกและต้องอาศัยบริบทจึงเข้าใจ ให้เสนอ [ADR](../.agents/skills/domain-modeling/ADR-FORMAT.md) ใน docs/adr/ สรุปขอบเขต สิ่งที่ไม่ทำ และเกณฑ์ผ่านให้ผู้ใช้ยืนยันก่อน implement

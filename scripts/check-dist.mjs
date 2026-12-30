@@ -28,6 +28,19 @@ for (const p of pages.filter(p => /<meta name="robots" content="noindex"/.test(r
 const admin = pages.filter(p => p.startsWith('dist/admin/'));
 for (const id of ['ads', 'ui', 'design', 'brand', ...['character', 'templates', 'strategy', 'visual', 'voice', 'social', 'review'].map(b => `brand/${b}`)]) assert(admin.includes(`dist/admin/${id}/index.html`), `ขาด /admin/${id}/`);
 for (const p of admin) assert(/<form id="gate"/.test(readFileSync(p, 'utf8')) && /<div id="admin"[^>]* hidden/.test(readFileSync(p, 'utf8')), `${p}: ไม่มีด่านรหัส`);
+// ทุกหน้าที่ให้ค้นเจอต้องมีข้อมูลสำหรับผลค้นหาและการแชร์ครบ
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const head = readFileSync(file(new URL(url).pathname), 'utf8').split('</head>')[0];
+  const one = re => { const all = [...head.matchAll(re)]; assert(all.length === 1 && all[0][1].trim(), `${url}: ต้องมี ${re.source} หนึ่งค่า พบ ${all.length}`); return all[0][1]; };
+  one(/<title>([^<]*)<\/title>/g);
+  one(/<meta name="description" content="([^"]*)"/g);
+  assert.equal(one(/<link rel="canonical" href="([^"]*)"/g), url, `${url}: canonical ไม่ตรงกับ URL ของหน้า`);
+  const image = one(/<meta property="og:image" content="([^"]*)"/g);
+  assert(image.startsWith('https://uxacademy.in.th/') && existsSync(file(new URL(image).pathname)), `${url}: ไม่มีไฟล์ภาพแชร์ ${image}`);
+}
+// structured data ใส่เฉพาะข้อมูลที่ยืนยันแล้ว เพิ่ม Event เมื่อมีรอบเรียน และ Course เมื่อมีหน้าของแต่ละเวิร์กช็อป
+const ld = JSON.parse(readFileSync('dist/index.html', 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+assert.deepEqual(ld?.['@graph'].map(x => x['@type']), ['Organization', 'WebSite'], 'Home: structured data ต้องมีเฉพาะ Organization และ WebSite');
 let bad = 0;
 for (const p of pages) {
   for (const [, u] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
