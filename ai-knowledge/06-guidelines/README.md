@@ -6,6 +6,8 @@
 
 ## จุดเริ่มต้น
 
+[AGENTS.md](../../AGENTS.md) เป็นทางเข้าแล้ว และ [DESIGN.md](../../DESIGN.md) คุมหน้าตา npm test จับค่าสีกับขนาดตัวอักษรนอกระบบ ส่วนการตรวจ fragment, browser และภาพอัตโนมัติยังไม่ได้ทำ
+
 CI ที่ master ใช้ Node 24, npm ci, npm run build และ npm test ก่อนส่ง dist ไป Pages ปัจจุบัน check-dist ตรวจบาง URL และลิงก์รูทแต่ตัด fragment ออก ส่วนการตรวจ Workshop เลือกเพียง match แรก ภาพเดิมเป็นหลักฐานการ review ในอดีต
 
 [README.md](../../README.md) · [GLOSSARY.md](../../GLOSSARY.md) · [package.json](../../package.json) · [scripts/check-dist.mjs](../../scripts/check-dist.mjs) · [.github/workflows/deploy.yml](../../.github/workflows/deploy.yml) · [docs/review/README.md](../../docs/review/README.md) · [src/components/booking/REHEARSAL.md](../../src/components/booking/REHEARSAL.md) · [src/stageshow/REHEARSAL.md](../../src/stageshow/REHEARSAL.md)

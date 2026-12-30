@@ -27,6 +27,7 @@ const current = (href: string) => path === href || (path === '/admin/brand/' && 
       <nav id="menu" aria-label="เมนู admin">
         <b id="branding">Branding</b>
         <ul aria-labelledby="branding">{BRANDING.map(b => <li><a href={b.href} aria-current={current(b.href)}>{b.name}</a></li>)}</ul>
+        <a href="/admin/design/" aria-current={current('/admin/design/')}>Design system</a>
         <a href="/admin/ads/" aria-current={current('/admin/ads/')}>Ads</a>
         <a href="/admin/ui/" aria-current={current('/admin/ui/')}>UI</a>
       </nav>

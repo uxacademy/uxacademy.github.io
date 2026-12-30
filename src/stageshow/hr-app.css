@@ -13,12 +13,12 @@
   .hrk-screen {
     position: absolute; inset: 0; padding: 62px 16px 0; overflow: hidden;
     background: var(--hrk-ground); color: var(--hrk-ink);
-    font: 17px/1.5 Plex, Thonburi, system-ui, sans-serif;
+    font: 17px/1.5 Sarabun, Thonburi, system-ui, sans-serif;
   }
   .hrk-screen--page { background: #fff; padding-inline: 20px; }
 
   .hrk-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 14px; }
-  .hrk-title { font-size: 30px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .hrk-title { font-family: Plex, Thonburi, system-ui, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
   .hrk-title--page { font-size: 26px; margin-top: 10px; text-wrap: balance; }
 
   /* ช่องค้นหาแบบ iOS: เทาเต็ม ไม่มีเส้นขอบ */

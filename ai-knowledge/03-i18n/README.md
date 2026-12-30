@@ -6,7 +6,7 @@
 
 ## จุดเริ่มต้น
 
-Astro static ใช้ trailingSlash always และมี [...path].astro สำหรับบทความเก่า 17 เรื่อง Base กำหนด lang=th และ og:locale=th_TH ตายตัว เมนูเช็ก path ตรง ๆ หน้า Contact มีทั้งข้อความ ตัวอย่างอีเมลและหัวข้อใน topics
+Astro static ใช้ trailingSlash ignore ลิงก์และไฟล์ที่ build ลงท้ายด้วย / และมี [...path].astro สำหรับบทความเก่า 17 เรื่อง Base กำหนด lang=th และ og:locale=th_TH ตายตัว เมนูเช็ก path ตรง ๆ หน้า Contact มีทั้งข้อความ ตัวอย่างอีเมลและหัวข้อใน topics
 
 [astro.config.mjs](../../astro.config.mjs) · [src/layouts/Base.astro](../../src/layouts/Base.astro) · [src/pages/contact.astro](../../src/pages/contact.astro) · [src/components/Inquiry.astro](../../src/components/Inquiry.astro) · [src/data/site.ts](../../src/data/site.ts) · [src/pages/[...path].astro](../../src/pages/%5B...path%5D.astro) · [src/data/legacy.ts](../../src/data/legacy.ts) · [src/pages/feed.xml.ts](../../src/pages/feed.xml.ts) · [README.md](../../README.md)
 

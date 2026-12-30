@@ -6,7 +6,7 @@
 
 ## จุดเริ่มต้น
 
-global.css มีสีแบรนด์และ .dark สำหรับบาง section เช่น footer ส่วน StageShow มี data-theme ของตัวเอง หลายจุดใช้สีตรงใน scoped CSS และ SVG การสลับค่าสีแบรนด์ทั้งชุดอาจทำให้โลโก้หรือเดโมกลืนพื้น
+[DESIGN.md](../../DESIGN.md) กำหนดสีตามหน้าที่พร้อมค่ามืดชุดร่างใน global.css แล้ว ดูทั้งสองชุดได้ที่ /admin/design/ เว็บยังตั้ง color-scheme:light ส่วน .dark ใช้ค่ามืดเฉพาะพื้นกรมท่า เช่น footer Home กับ Workshop ใช้สีตามหน้าที่แล้ว หน้าที่เหลืออยู่ในรายการ notYet ของ check-dist ภาพ SVG เส้นหมึกยังไม่ได้ทดสอบบนพื้นมืด ส่วน StageShow มี data-theme ของตัวเอง หลายจุดใช้สีตรงใน scoped CSS และ SVG การสลับค่าสีแบรนด์ทั้งชุดอาจทำให้โลโก้หรือเดโมกลืนพื้น
 
 [src/styles/global.css](../../src/styles/global.css) · [src/layouts/Base.astro](../../src/layouts/Base.astro) · [src/pages/index.astro](../../src/pages/index.astro) · [src/pages/workshop.astro](../../src/pages/workshop.astro) · [src/components/booking/Booking.astro](../../src/components/booking/Booking.astro) · [src/stageshow/kit/stage.css](../../src/stageshow/kit/stage.css) · [src/stageshow/REHEARSAL.md](../../src/stageshow/REHEARSAL.md) · [docs/review/README.md](../../docs/review/README.md)
 

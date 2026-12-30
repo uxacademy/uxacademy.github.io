@@ -107,8 +107,7 @@ const review = reviewDoc.rawContent();
     </section>
     <section>
       <h2>ตัวอักษร</h2>
-      <div class="fonts"><p><b>เข้าใจคน ออกแบบให้ดีขึ้น</b>IBM Plex Sans Thai · หัวข้อและเนื้อหา</p><p><b class="note">เมื่อกี้เปิดดูอะไรเหรอ?</b>Itim · คำถามชวนคิด</p><p><b class="pen">ดูตรงนี้ก่อน</b>Sriracha · คำกำกับสั้นๆ</p></div>
-      <p><a href="/brand/tokens.css" download>ดาวน์โหลดสีและฟอนต์เป็น CSS</a></p>
+      <div class="fonts"><p><b>เข้าใจคน ออกแบบให้ดีขึ้น</b>IBM Plex Sans Thai · หัวข้อ</p><p><b style="font-family:var(--body)">เข้าใจคน ออกแบบให้ดีขึ้น</b>Sarabun · เนื้อหา ปุ่ม และข้อความเล็ก</p><p><b class="note">เมื่อกี้เปิดดูอะไรเหรอ?</b>Itim · คำถามชวนคิดและคำกำกับสั้นๆ</p></div>
     </section>
     <section>
       <h2>เส้นวาดและลาย</h2>
@@ -256,12 +255,12 @@ const review = reviewDoc.rawContent();
   .colors{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .colors li{padding:36px 10px 10px;font-size:15px}
   .colors b,.colors code{display:block}
-  .fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:16px 0;font-size:15px}
+  .fonts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:16px 0;font-size:15px}
   .fonts b{display:block;font-size:25px;line-height:1.4}
   .fonts .note,.fonts .pen{font-weight:400}
 
   .motto{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;background:#fff;border-radius:16px;padding:28px 32px;margin-top:28px}
-  .motto p{font:700 clamp(24px,2.6vw,36px)/1.2 Arial,sans-serif;letter-spacing:-.03em}
+  .motto p{font:700 clamp(24px,2.6vw,36px)/1.2 var(--title);letter-spacing:-.03em}
 
   .visual{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
   .pics{display:grid;gap:12px;background:#fff;border-radius:14px;padding:22px;align-items:center}

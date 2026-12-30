@@ -1,0 +1,91 @@
+---
+// ของจริงของ design system วิธีเลือกใช้อยู่ใน DESIGN.md ชื่อค่ากลางอ่านจาก global.css โดยตรง เพิ่มค่าใหม่แล้วขึ้นที่นี่เอง
+import Gate from '../../components/admin/Gate.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { ArrowRight, MessageCircle } from '@lucide/astro';
+import css from '../../styles/global.css?raw';
+const names = (re: RegExp) => [...css.matchAll(re)].map(m => m[1]);
+const roles = names(/^\s*--([a-z-]+):light-dark\(/gm);
+const brand = names(/--([a-z]+):#[0-9A-F]{6};/g);
+const type = [...new Set(names(/--text-([a-z-]+):/g))];
+const radii = names(/--radius-([a-z]+):/g);
+const spaces = names(/--space-([a-z]+):/g);
+const tones = ['quiet', 'coral', 'mint', 'sky', 'honey'];
+---
+<Gate title="Design system">
+  <h1>Design system</h1>
+  <p class="lead">ส่วนประกอบของหน้าเว็บสาธารณะ ดึงจากโค้ดจริง วิธีเลือกใช้อยู่ใน <a href="https://github.com/uxacademy/uxacademy.github.io/blob/master/DESIGN.md">DESIGN.md</a></p>
+
+  <section>
+    <h2>สีแบรนด์</h2>
+    <p>ไม่เปลี่ยนตามธีม</p>
+    <ul class="swatches">{brand.map(n => <li><i style={`background:var(--${n})`}></i><code>--{n}</code></li>)}</ul>
+  </section>
+
+  <section>
+    <h2>สีตามหน้าที่</h2>
+    <p>ชุดมืดเป็นค่าร่าง เว็บจริงยังใช้ชุดสว่างอย่างเดียว</p>
+    <div class="modes">
+      {(['light', 'dark'] as const).map(mode => <div class="sheet" style={`color-scheme:${mode}`}>
+        <b>{mode === 'light' ? 'สว่าง' : 'มืด'}</b>
+        <ul class="swatches">{roles.map(n => <li><i style={`background:var(--${n})`}></i><code>--{n}</code></li>)}</ul>
+      </div>)}
+    </div>
+  </section>
+
+  <section>
+    <h2>ตัวอักษร</h2>
+    <ul class="type">{type.map(n => <li><code>--text-{n}</code><span style={`font-size:var(--text-${n})`} class:list={{ strong: /title|section|page|display/.test(n) }}>{n === 'display' ? 'Anyone can build.' : 'เข้าใจคน ออกแบบให้ดีขึ้น'}</span></li>)}</ul>
+    <p class="note">Itim ผ่าน class note: “บัตรอยู่ไหน เปิดดูได้ยังไง”</p>
+  </section>
+
+  <section>
+    <h2>ระยะและมุม</h2>
+    <ul class="spaces">{spaces.map(n => <li><code>--space-{n}</code><i style={`width:var(--space-${n})`}></i></li>)}</ul>
+    <ul class="radii">{radii.map(n => <li><i style={`border-radius:var(--radius-${n})`}></i><code>--radius-{n}</code></li>)}</ul>
+  </section>
+
+  <section>
+    <h2>ส่วนประกอบ</h2>
+    <div class="modes">
+      {(['light', 'dark'] as const).map(mode => <div class="sheet parts" style={`color-scheme:${mode}`}>
+        <h3>ปุ่มและลิงก์เดี่ยว</h3>
+        <p class="row"><a class="button" href="#parts">ดูเวิร์กช็อป <ArrowRight /></a><a class="button secondary" href="#parts"><MessageCircle />เพิ่มเพื่อน LINE</a><a class="text-link" href="#parts">อ่านบทความ UX <ArrowRight /></a></p>
+        <h3>หัว section และการ์ด</h3>
+        <SectionHead eyebrow="02 / หัวเล็ก" title="หัวข้อของ section">เนื้อหานำหนึ่งถึงสองประโยค</SectionHead>
+        <ul class="card-grid two">
+          <li class="card"><h3>หัวข้อการ์ด</h3><p>เนื้อหาสั้น ๆ ในการ์ด</p></li>
+          <li class="card" style="border-color:var(--coral)"><h3>เปลี่ยนสีเส้นได้</h3><p>ใช้แยกหมวด</p></li>
+        </ul>
+        <h3>สองคอลัมน์และข้อความตัวอย่าง</h3>
+        <div class="split"><p>ฝั่งแรก</p><p>ฝั่งที่สอง</p></div>
+        <blockquote class="quote">“สนใจเรียน อยากทราบรายละเอียด”</blockquote>
+        <h3>พื้น section</h3>
+        {tones.map(t => <p class={`tone tone-${t}`}><code>tone-{t}</code> ตัวหนังสือบนพื้นนี้</p>)}
+        <p class="tone dark"><code>dark</code> ตัวหนังสือบนพื้นนี้ <a class="button" href="#parts">ปุ่ม</a></p>
+      </div>)}
+    </div>
+  </section>
+</Gate>
+<style>
+  section{margin-top:var(--space-xl)}
+  ul{list-style:none;padding:0;margin:var(--space-s) 0 0}
+  code{font-size:var(--text-label)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--space-s)}
+  .swatches i{display:block;height:56px;border-radius:var(--radius-m);border:1px solid var(--line)}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-m);margin-top:var(--space-s)}
+  .sheet{min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-l);padding:var(--space-m)}
+  .type li{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;gap:var(--space-s);border-top:1px solid var(--line);padding-block:var(--space-xs)}
+  .type span{line-height:1.5}
+  .strong{font-weight:700}
+  .note{font-size:var(--text-title-s);margin-top:var(--space-s)}
+  .spaces li{display:grid;grid-template-columns:140px auto;align-items:center;justify-content:start;margin-top:var(--space-xs)}
+  .spaces i{height:20px;background:var(--mint)}
+  .radii{display:flex;flex-wrap:wrap;gap:var(--space-m)}
+  .radii i{display:block;width:120px;height:80px;border:3px solid var(--outline)}
+  .parts>h3{font-size:var(--text-small);margin:var(--space-m) 0 var(--space-xs)}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-s)}
+  .card-grid.two{grid-template-columns:1fr 1fr}
+  .tone{padding:var(--space-s);margin-top:var(--space-xs);border-radius:var(--radius-m)}
+  @media(max-width:1100px){.modes{grid-template-columns:1fr}}
+</style>

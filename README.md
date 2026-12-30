@@ -3,7 +3,7 @@
 เว็บ UX Academy ภาษาไทย สร้างแบบ static ด้วย Astro + TypeScript
 เว็บ Jekyll เดิมเก็บไว้ที่ branch `jekyll`
 
-[คู่มือ AI และ 6 GitHub issues](ai-knowledge/README.md) · [คำศัพท์ UX Academy](GLOSSARY.md)
+[คู่มือสำหรับ AI](AGENTS.md) · [Design system](DESIGN.md) · [GitHub issues](ai-knowledge/README.md) · [คำศัพท์ UX Academy](GLOSSARY.md)
 
 ## เปิดดูในเครื่อง
 
@@ -27,7 +27,7 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 | หน้าจอจองบัตรและเฉลย | `src/components/booking/Booking.astro` |
 | แผนภาพศัพท์และตัวอย่างเครื่องมือ | `src/pages/index.astro` และ `src/components/Toolbox.astro` |
 | บทความเดิมปี 2557–2558 | `src/content/posts/*.md` |
-| สี ฟอนต์ สไตล์กลาง | `src/styles/global.css` |
+| สี ฟอนต์ ส่วนประกอบกลาง | `src/styles/global.css` วิธีใช้อยู่ใน `DESIGN.md` ดูของจริงที่ `/admin/design/` |
 | โลโก้ ตัวละคร ภาพเล่าเรื่อง แม่แบบ ภาพต้นทาง ฟอนต์ | `public/brand/`, `public/fonts/` |
 | กฎแบรนด์ น้ำเสียง Social และการตรวจงาน ที่แสดงใน `/admin/brand/` | `.agents/skills/uxacademy/references/*.md` |
 | หน้าโลโก้สำหรับสื่อและผู้สนับสนุน `/brand/` | `src/pages/brand.astro` |
@@ -54,7 +54,6 @@ repo นี้เป็น public และรหัสหน้า admin แค
 
 ## ยังไม่ได้ทำ
 
-- ยังไม่ deploy และยังไม่มี GitHub Actions สำหรับ build Astro ขึ้น GitHub Pages (Pages เดิม build ด้วย Jekyll)
 - LINE ใช้ @uxacademy ปุ่มเปิดลิงก์ตรง ส่วน QR ใช้ https://lin.ee/ObX8Per ของบัญชีเดียวกัน หากเปลี่ยนบัญชี ให้ปรับ LINE_ID ใน `src/data/site.ts` พร้อมภาพ `public/images/line-uxacademy.png`
 - ข้อมูลรอบ สถานที่ และราคาจะอยู่ที่หน้าของแต่ละหลักสูตรในอนาคต
 

@@ -1,0 +1,15 @@
+---
+// หัว section: หัวเล็ก + หัวข้อ + เนื้อหานำ (ใส่เนื้อหานำใน slot) ใส่ id เมื่อมีปุ่มที่ต้องพาโฟกัสกลับมาที่หัวข้อ
+interface Props { title: string; eyebrow?: string; id?: string; center?: boolean }
+const { title, eyebrow, id, center } = Astro.props;
+---
+<div class:list={['section-head', { center }]}>
+  {eyebrow && <span class="eyebrow" lang={/[ก-๙]/.test(eyebrow) ? undefined : 'en'}>{eyebrow}</span>}
+  <h2 id={id} tabindex={id ? -1 : undefined}>{title}</h2>
+  {Astro.slots.has('default') && <p class="lead"><slot /></p>}
+</div>
+<style>
+  h2{text-wrap:balance}
+  .center{text-align:center}
+  .center .lead{margin-inline:auto;text-wrap:balance}
+</style>

@@ -22,17 +22,17 @@ const tools = [
 </section>
 <style>
   .tools{padding-top:clamp(64px,7vw,96px)}
-  h3{font-size:clamp(28px,3vw,42px);margin-bottom:10px}
+  h3{font-size:var(--text-title-m);margin-bottom:10px}
   .explore{position:relative;margin-top:32px;min-height:clamp(560px,42vw,610px)}
   details{width:43%;border-top:1px solid var(--line)}
   details:last-child{border-bottom:1px solid var(--line)}
-  summary{position:relative;text-decoration:none;list-style:none;font-size:clamp(18px,1.6vw,22px);padding:14px 38px 14px 0;line-height:1.45}
+  summary{position:relative;text-decoration:none;list-style:none;font-size:var(--text-lead);padding:14px 38px 14px 0;line-height:1.45}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';position:absolute;right:8px;top:15px;font-size:24px}
+  summary::after{content:'+';position:absolute;right:8px;top:15px;font-size:var(--text-title-s)}
   [open] summary::after{content:'−'}
-  [open] summary{box-shadow:inset 5px 0 var(--coral);padding-left:18px;background:#fff}
-  summary:hover{background:white}
-  small{display:block;font-size:16px;font-weight:400}
+  [open] summary{box-shadow:inset 5px 0 var(--coral);padding-left:18px;background:var(--surface-raised)}
+  summary:hover{background:var(--surface-raised)}
+  small{display:block;font-size:var(--text-small);font-weight:400}
   .answer{position:absolute;top:0;right:0;width:50%}
   .answer p{max-width:28em;margin:14px auto 0}
   @media(max-width:820px){

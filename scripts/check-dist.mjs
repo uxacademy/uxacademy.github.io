@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { lint } from '@google/design.md/linter';
 
 const must = [
   '/', '/workshop/', '/blog/', '/contact/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
@@ -19,9 +20,13 @@ const pages = walk('dist').filter(p => p.endsWith('.html'));
 for (const p of pages.filter(p => /^dist\/(admin|brand\/(templates|examples))\//.test(p))) {
   assert(readFileSync(p, 'utf8').includes('<meta name="robots" content="noindex">'), `${p}: ขาด noindex`);
 }
+const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+for (const p of pages.filter(p => /<meta name="robots" content="noindex"/.test(readFileSync(p, 'utf8')))) {
+  assert(!sitemap.includes(`<loc>https://uxacademy.in.th${p.slice(4).replace(/index\.html$/, '')}</loc>`), `${p}: ตั้ง noindex แต่ยังอยู่ใน sitemap`);
+}
 // ทุกหน้าใน admin ต้องซ่อนเนื้อหาไว้หลังด่านรหัส
 const admin = pages.filter(p => p.startsWith('dist/admin/'));
-for (const id of ['ads', 'ui', 'brand', ...['character', 'templates', 'strategy', 'visual', 'voice', 'social', 'review'].map(b => `brand/${b}`)]) assert(admin.includes(`dist/admin/${id}/index.html`), `ขาด /admin/${id}/`);
+for (const id of ['ads', 'ui', 'design', 'brand', ...['character', 'templates', 'strategy', 'visual', 'voice', 'social', 'review'].map(b => `brand/${b}`)]) assert(admin.includes(`dist/admin/${id}/index.html`), `ขาด /admin/${id}/`);
 for (const p of admin) assert(/<form id="gate"/.test(readFileSync(p, 'utf8')) && /<div id="admin"[^>]* hidden/.test(readFileSync(p, 'utf8')), `${p}: ไม่มีด่านรหัส`);
 let bad = 0;
 for (const p of pages) {
@@ -45,5 +50,73 @@ for (const p of pages) for (const [, id] of readFileSync(p, 'utf8').matchAll(/hr
 }
 assert.equal(readFileSync('dist/workshop/index.html', 'utf8').includes('[รอข้อมูล]'), false, 'build เผยแพร่ต้องไม่มีช่องรอข้อมูล');
 for (const p of walk('dist').filter(p => /\.(css|html)$/.test(p))) assert(!/animation:[^;}]*(scroll|view)\(/.test(readFileSync(p, 'utf8')), `${p}: ตัวย่อ CSS รวม animation-timeline เข้า shorthand เบราว์เซอร์จะทิ้งทั้งบรรทัด`);
-console.log(`ตรวจ ${pages.length} หน้า ลิงก์ภายในเสีย ${bad} จุด`);
+
+// design system: ค่าใน DESIGN.md และแม่แบบต้องตรงกับ global.css ซึ่งเป็นต้นฉบับ
+const design = readFileSync('DESIGN.md', 'utf8');
+const problems = lint(design).findings.filter(f => f.severity === 'error' || /below|fails/i.test(f.message));
+assert.deepEqual(problems, [], 'DESIGN.md ไม่ผ่านตัวตรวจ');
+const css = readFileSync('src/styles/global.css', 'utf8');
+const root = css.slice(css.indexOf(':root{'), css.indexOf('*{box-sizing'));
+const yaml = design.split('---')[1];
+const group = (text, name, indent) => {
+  const rows = text.split('\n'), start = rows.indexOf(`${' '.repeat(indent)}${name}:`);
+  assert(start >= 0, `DESIGN.md: ไม่พบ ${name}`);
+  const end = rows.findIndex((l, i) => i > start && l.trim() && l.search(/\S/) <= indent);
+  return rows.slice(start + 1, end < 0 ? undefined : end).join('\n');
+};
+const pairs = (text, indent) => Object.fromEntries([...text.matchAll(new RegExp(`^ {${indent}}([a-z-]+): "?([^"\\n]+)"?$`, 'gm'))].map(m => [m[1], m[2]]));
+const max = v => v.match(/^clamp\(.*,([^,]+)\)$/)?.[1] ?? v; // DESIGN.md เก็บขนาดสูงสุดของค่าที่ยืดตามจอ
+const first = {}; // ค่าแรกคือจอใหญ่ ค่าใน @media ที่ตามมาเป็นของมือถือ
+for (const [, k, v] of root.matchAll(/--([a-z-]+):([^;}]+)/g)) first[k] ??= v;
+const inCss = { brand: {}, light: {}, dark: {}, text: {}, rounded: {}, spacing: {} };
+for (const [k, v] of Object.entries(first)) {
+  const both = v.match(/^light-dark\((#\w+),(#\w+)\)$/);
+  if (both) { inCss.light[k] = both[1]; inCss.dark[k] = both[2]; }
+  else if (v.startsWith('#')) inCss.brand[k] = v;
+  else if (k.startsWith('text-')) inCss.text[k.slice(5)] = max(v);
+  else if (k.startsWith('radius-')) inCss.rounded[k.slice(7)] = v;
+  else if (k.startsWith('space-')) inCss.spacing[k.slice(6)] = max(v);
+}
+const colors = group(yaml, 'colors', 0);
+const { primary, ...brand } = pairs(colors, 2);
+assert.equal(primary, brand.navy, 'DESIGN.md: primary ต้องเท่ากับ navy');
+const text = Object.fromEntries([...group(yaml, 'typography', 0).matchAll(/^ {2}([a-z-]+):\n(?: {4}.*\n)*? {4}fontSize: (\S+)/gm)].map(m => [m[1], m[2]]));
+assert.deepEqual({ brand, light: pairs(group(colors, 'light', 2), 4), dark: pairs(group(colors, 'dark', 2), 4), text, rounded: pairs(group(yaml, 'rounded', 0), 2), spacing: pairs(group(yaml, 'spacing', 0), 2) }, inCss, 'DESIGN.md ไม่ตรงกับ src/styles/global.css');
+for (const p of walk('public/brand').filter(p => p.endsWith('.html'))) {
+  for (const [, k, v] of readFileSync(p, 'utf8').matchAll(/--([a-z]+):(#\w+)/g)) assert.equal(v, inCss.brand[k], `${p}: --${k} ไม่ตรงกับ global.css`);
+}
+
+// ห้ามเขียนรหัสสีหรือขนาดตัวอักษรเองในหน้าเว็บ อนุญาต em, % และ cqi ที่อิงข้อความหรือภาพรอบตัว
+const own = ['src/components/booking/', 'src/stageshow/', 'src/pages/admin/ads.astro', 'src/pages/404.astro']; // จอสาธิต โฆษณาจำลอง และฉากภาพวาด ไม่อยู่ใน design system
+// หน้าที่ยังไม่ย้าย ลบชื่อออกเมื่อย้ายแล้ว ห้ามเพิ่ม
+const notYet = [
+  'src/components/Archive.astro',
+  'src/components/admin/Gate.astro',
+  'src/components/landing/AppWindow.astro',
+  'src/components/landing/Ending.astro',
+  'src/components/landing/Opening.astro',
+  'src/components/landing/Say.astro',
+  'src/components/landing/Scraps.astro',
+  'src/pages/[...path].astro',
+  'src/pages/admin/brand/[...page].astro',
+  'src/pages/blog/index.astro',
+  'src/pages/brand.astro',
+  'src/pages/contact.astro',
+  'src/pages/for/hrd.astro',
+  'src/pages/for/procurement.astro',
+  'src/pages/for/sales-marketing.astro',
+];
+const raw = s => {
+  const code = s.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const color = (code.match(/(?<!&|href=["'`])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?!-)|\b(?:rgba?|hsla?|oklch)\([^)]*\)|(?:color|background|fill|stroke)(?::|=")\s*(?:white|black)\b/gi) ?? []);
+  const size = [...code.matchAll(/font(?:-size)?:([^;}"`]*)/g)].filter(m => /\d(?:px|rem|vw|vh|pt)\b/.test(m[1])).map(m => m[0]);
+  return [...color, ...size];
+};
+assert(raw('a{color:#fff}').length && raw('a{font:700 17px/1.2 x}').length && raw('a{font-size:clamp(1rem,2vw,2rem)}').length && raw('a{background:white}').length, 'ตัวตรวจค่านอกระบบไม่ทำงาน');
+assert.deepEqual(raw('a{color:var(--text);font-size:var(--text-lead)} <a href="#course">x</a> b{font-size:.66em}'), []);
+const outside = walk('src').filter(p => /\.(astro|css)$/.test(p) && p !== 'src/styles/global.css' && !own.some(o => p.startsWith(o))).map(p => [p, raw(readFileSync(p, 'utf8'))]).filter(([, r]) => r.length);
+for (const [p, r] of outside) if (!notYet.includes(p)) { console.error(`${p}: ใช้ค่านอก design system ${r.join(' | ')}`); bad++; }
+for (const p of notYet) if (!outside.some(([q]) => q === p)) { console.error(`${p}: ย้ายแล้ว ลบออกจาก notYet ได้`); bad++; }
+
+console.log(`ตรวจ ${pages.length} หน้า พบปัญหา ${bad} จุด`);
 process.exit(bad ? 1 : 0);
