@@ -1,0 +1,160 @@
+---
+import { ArrowDown, ArrowRight } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import Inquiry from '../../components/Inquiry.astro';
+import LineQr from '../../components/LineQr.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { workshops } from '../../data/workshops';
+
+const course = workshops.find(w => w.id === 'anyone-can-build')!;
+const others = workshops.filter(w => w !== course);
+const message = `สนใจ ${course.name} งานที่นึกถึงคือ… อยากรู้ว่าตรงไหม`;
+// หัวข้อมาจากร่างหลักสูตรของทีม ยังปรับได้ ถ้าแก้ต้องดู exercise และ artifact ใน workshops.ts ด้วย
+const day = [
+  { when: 'ช่วงเช้า', ask: 'ทำอะไร', topics: [
+    ['Application กับ Model', 'แอปที่เราใช้ส่วนไหนคือ Application ส่วนไหนคือ Model'],
+    ['Gen AI, ML และ Rule-based', 'แยกสามแบบนี้ให้ออก จะได้เลือกใช้ให้ถูกงาน'],
+    ['Harness', 'สิ่งที่อยู่รอบ Model และทำให้ AI ลงมือทำงานได้'],
+    ['Design Thinking', 'เห็นภาพรวม ตั้งแต่เข้าใจปัญหาจนถึงลองทางแก้'],
+    ['User Interview', 'ฟังคนที่จะใช้ ก่อนลงมือทำ'],
+    ['Persona', 'คนที่จะใช้แอปของคุณคือใคร'],
+    ['Sprint Map', 'วาดเส้นทางการทำงาน แล้วหาจุดที่น่าสร้างแอปมาช่วย'],
+    ['Setup Claude', 'เตรียมเครื่องให้พร้อมลงมือช่วงบ่าย'],
+  ] },
+  { when: 'ช่วงบ่าย', ask: 'ทำยังไง', topics: [
+    ['Tools vs Toy', 'สิ่งที่จะสร้างเป็นเครื่องมือทำงาน หรือของลองเล่น'],
+    ['Draft Idea', 'ร่างไอเดียกับ AI ด้วย Elephant and Goldfish Model'],
+    ['Markdown', 'เขียนให้ทั้งคนและ AI อ่านรู้เรื่อง'],
+    ['Prototype Brief', 'สรุปสิ่งที่อยากได้ แล้วให้ AI ลงมือสร้าง'],
+    ['Usability Testing', 'ดูเพื่อนลองใช้ แล้วจดจุดที่ต้องกลับไปแก้'],
+    ['Skill', 'รู้จัก Skill แล้วใช้ปรับแอปของคุณให้ดีขึ้น'],
+    ['Database และ Login', 'ให้ทีมใช้ข้อมูลชุดเดียวกัน และกำหนดว่าใครเข้าได้'],
+    ['Vercel', 'เอาแอปตัวจริงขึ้นเว็บ ให้คนอื่นเปิดใช้ได้'],
+    ['Share', 'เล่าให้เพื่อนในห้องฟังว่าสร้างอะไร'],
+  ] },
+];
+---
+<Base noindex title="Anyone Can Build | เวิร์กช็อป UX Academy" description="อบรมหนึ่งวันสำหรับคนที่รู้งานดีแต่เขียนโค้ดไม่เป็น มาสร้าง Web App ใช้ในองค์กรด้วย AI ดูหัวข้อช่วงเช้าและบ่าย และสิ่งที่ต้องเตรียม">
+  <div class="wrap split hero">
+    <header class="page-head">
+      <span class="eyebrow" lang="en">WORKSHOP / ANYONE CAN BUILD</span>
+      <h1>คุณรู้งานดีอยู่แล้ว <span class="keep">มาสร้าง Web App</span> <span class="keep">ใช้ในองค์กรกัน</span></h1>
+      <p class="lead">อบรมหนึ่งวัน เริ่มจากหาว่างานตรงไหนน่าสร้างแอปมาช่วย ทำต้นแบบให้คนลองใช้ แล้วทำต่อจน<span class="keep">ได้แอปที่ใช้งานจริง</span></p>
+      <div class="actions">
+        <a class="button" href="#ask">สอบถามเวิร์กช็อปนี้ <ArrowDown /></a>
+        <a class="text-link" href="#practice">ดูหัวข้อทั้งวัน <ArrowDown /></a>
+      </div>
+      <p class="status">เจอกันในห้องอบรม รอบละประมาณ 30 คน<br>กำลังจะเปิด ยังไม่มีกำหนดวันเรียน</p>
+    </header>
+    <img src="/brand/cast/sky-build.svg" width="340" height="350" alt="Sky นั่งต่อกล่องทีละชั้น">
+  </div>
+
+  <section class="band tone-sky">
+    <div class="wrap">
+      <SectionHead eyebrow="01 / เหมาะกับคุณไหม" title="มีงานไหนที่คุณอยากให้ทีมทำได้ง่ายขึ้นไหม?">ถ้านึกออกทันที คุณมีเรื่องให้เริ่มแล้ว ความรู้ในงานของคุณคือสิ่งที่เวิร์กช็อปนี้ใช้ตั้งต้น</SectionHead>
+      <div class="split fit">
+        <div>
+          <h3>น่าจะตรงกับคุณ ถ้า</h3>
+          <ul>
+            <li>คุณเชี่ยวชาญงานในสายของคุณ และเขียนโค้ดไม่เป็น</li>
+            <li>มีงานในองค์กรที่คิดว่าน่าจะมีแอปมาช่วย</li>
+            <li>อยากลงมือสร้างเอง โดยมีคนสอนอยู่ในห้อง</li>
+          </ul>
+        </div>
+        <div>
+          <h3>อาจยังไม่ตรง ถ้า</h3>
+          <ul>
+            <li>คุณอยากเรียนเขียนโค้ด</li>
+            <li>คุณมองหาบทเรียนที่เรียนเองบนเว็บ</li>
+            {others.map(w => <li>คุณอยากฝึก{w.task} <span class="keep">ลองดู <a href={`/workshop/#${w.id}`} lang="en">{w.name}</a></span></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="practice">
+    <div class="wrap">
+      <SectionHead eyebrow="02 / หนึ่งวันทำอะไรบ้าง" title="เช้าหาว่าควรทำอะไร บ่ายลงมือสร้าง">หัวข้อยังเป็นฉบับร่าง อาจปรับก่อนเปิดรอบเรียน</SectionHead>
+      <div class="split day">
+        {day.map(({ when, ask, topics }) => (
+          <div>
+            <h3>{when} <span class="note">{ask}</span></h3>
+            <ol>{topics.map(([name, text]) => <li><b lang="en">{name}</b><p>{text}</p></li>)}</ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band tone-honey">
+    <div class="wrap split pair">
+      <div>
+        <SectionHead eyebrow="03 / ได้อะไรกลับไป" title="ได้แอปที่ใช้งานจริง" />
+        <p class="intro">จบวันแล้วคุณจะมี<span class="keep">สองชิ้นนี้</span>ไปทำต่อ</p>
+        <ul class="things">
+          <li class="card"><h3>Web App ของคุณ</h3><p>ไม่ใช่แค่ต้นแบบ แต่เป็นแอปจริงบน Vercel ที่ทีมล็อกอินเข้ามาใช้ข้อมูลร่วมกันได้</p></li>
+          <li class="card"><h3>Prototype Brief</h3><p>สรุปว่าทำให้ใครและแก้เรื่องอะไร ใช้สั่ง AI ทำต่อได้</p></li>
+        </ul>
+      </div>
+      <div>
+        <SectionHead eyebrow="04 / ต้องเตรียมอะไร" title="เตรียมงานมาเรื่องเดียว" />
+        <p class="intro">เรื่องเครื่องคอมพิวเตอร์และบัญชี AI เราจะแจ้งอีกทีก่อนวันเรียน</p>
+        <ul class="things">
+          <li class="card"><h3>งานในองค์กรที่อยากให้ดีขึ้น</h3><p>เลือกเรื่องที่คุณเล่าได้ว่าใครทำอะไร และติดตรงไหน</p></li>
+          <li class="card"><h3>ตัวอย่างที่ใช้ข้อมูลสมมติ</h3><p>เปลี่ยนชื่อลูกค้า เบอร์โทร และข้อมูลภายในออกก่อนนำมา</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ask" id="ask">
+    <div class="wrap split contact">
+      <div>
+        <SectionHead eyebrow="05 / สอบถาม" title="ยังไม่แน่ใจ ถามเราก่อนได้">ตอนนี้ยังไม่มีวันเรียนและยังไม่เปิดรับสมัคร เล่างานที่คุณนึกถึงมาด้วยก็ได้ จะได้<span class="keep">ช่วยกันดูว่าตรงไหม</span></SectionHead>
+        <p class="hint">ส่งข้อความประมาณนี้หาเราได้เลย ปุ่มอีเมลเติมข้อความให้แล้ว</p>
+        <blockquote class="quote">“{message}”</blockquote>
+        <Inquiry title={course.name} subject={`สนใจเรียน ${course.name}`} message={message} />
+        <a class="text-link" href="/workshop/">เทียบกับเวิร์กช็อปอื่น <ArrowRight /></a>
+      </div>
+      <LineQr />
+    </div>
+  </section>
+</Base>
+<style>
+  h1{text-wrap:balance}
+  .hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--space-l);align-items:end}
+  .hero img{width:100%}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-s) var(--space-m);margin-top:var(--space-m)}
+  .status{font-size:var(--text-small);margin-top:var(--space-s)}
+
+  .fit{margin-top:var(--space-l)}
+  .fit ul{margin:var(--space-s) 0 0;padding:0;list-style:none}
+  .fit li{padding-block:14px;border-top:1px solid var(--line)}
+
+  .day{margin-top:var(--space-l);align-items:start}
+  .day .note{margin-left:var(--space-s)}
+  .day ol{list-style:none;margin:var(--space-s) 0 0;padding:0}
+  .day li{padding-block:14px;border-top:1px solid var(--line)}
+
+  .intro{margin-top:var(--space-s)}
+  .things{list-style:none;margin:var(--space-m) 0 0;padding:0;display:grid;gap:var(--space-m)}
+  .things p{margin-top:4px}
+
+  .ask{padding-bottom:0}
+  .contact{grid-template-columns:1.4fr 1fr;align-items:center}
+  .hint{font-weight:600;margin-top:var(--space-m)}
+  .contact :global(.inquiry),.quote{max-width:520px}
+  .contact .text-link{margin-top:var(--space-s)}
+
+  @media(max-width:960px){
+    .contact{grid-template-columns:minmax(0,1fr)}
+    .pair{gap:var(--space-xl)}
+    .contact :global(aside){justify-content:flex-start;margin-top:0}
+  }
+  @media(max-width:760px){
+    .hero{grid-template-columns:minmax(0,1fr)}
+    .hero{gap:0}
+    .hero img{width:240px;margin:-48px auto 0}
+  }
+</style>
