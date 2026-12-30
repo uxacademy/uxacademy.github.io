@@ -4,13 +4,9 @@
 
 รู้ว่าคนที่เปิดหน้าแรกไปถึงหน้ารวมเวิร์กช็อปกี่คน และกดจากจุดใด
 
-## ก่อนเผยแพร่
+## สถานะ
 
-โค้ดเปิดใช้แล้ว ห้าม push ขึ้น `master` จนกว่าจะครบสองข้อแรก
-
-1. ผู้รับผิดชอบ PDPA ตรวจข้อความใน [src/pages/privacy.astro](../../src/pages/privacy.astro) และแถบใน [src/components/Analytics.astro](../../src/components/Analytics.astro)
-2. ตั้งค่า GA4 ตามหัวข้อ "ตั้งค่าใน GA4" ใน issue เพราะข้อความใน `/privacy/` อ้างถึงค่าเหล่านั้น และลบกฎสร้าง event เก่า `go_to_eventpop` กับ `go_to_event_brite` ที่ยังส่งตามการเปิดหน้า
-3. หลังเผยแพร่ กดยอมรับบนเว็บจริง แล้วตรวจ event ใน DebugView
+ขึ้นเว็บจริงแล้ว 31 ธันวาคม 2026 งานที่เหลืออยู่ใน issue ถ้าแก้ข้อความใน [src/pages/privacy.astro](../../src/pages/privacy.astro) หรือแถบใน [src/components/Analytics.astro](../../src/components/Analytics.astro) ให้ผู้รับผิดชอบ PDPA ตรวจก่อนเผยแพร่
 
 ถ้าต้องปิด GA4 ให้ลบค่า `GA_ID` ใน [src/data/site.ts](../../src/data/site.ts) เปลี่ยนชื่อ `privacy.astro` เป็น `_privacy.astro` และเอา `/privacy/` ออกจาก `must`
 
