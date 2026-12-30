@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { NAV } from '../data/site';
-import { ArrowRight, MousePointer2 } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 ---
 <Base title="ไปต่อทางไหนดี? | UX Academy" description="เลือกปลายทางเพื่อไปต่อบนเว็บไซต์ UX Academy">
   <section class="lost wrap">
@@ -9,8 +9,8 @@ import { ArrowRight, MousePointer2 } from '@lucide/astro';
       <span class="scene-number" aria-hidden="true">404</span>
       <button class="sticky" type="button" aria-pressed="false" aria-label="พลิกกระดาษโน้ต">
         <span class="paper">
-          <span class="note-face note-front"><small>บันทึกช่วยจำ</small><strong>อีกนิดเดียว<br />ก็ถึงแล้ว</strong><span class="hint">แตะเพื่อพลิก <MousePointer2 size={15} aria-hidden="true" /></span><span class="fold" aria-hidden="true"></span></span>
-          <span class="note-face note-back" aria-hidden="true"><small>ไปต่อกันเลย</small><strong>เลือกปลายทาง<br />ได้เลย</strong><svg class="draw-arrow" viewBox="0 0 110 55" fill="none" aria-hidden="true"><path d="M4 8 C25 8 30 43 94 31 M79 19 L96 31 L82 42" pathLength="100" /></svg></span>
+          <span class="note-face note-front"><strong>อีกนิดเดียว<br />ก็ถึงแล้ว</strong><span class="fold" aria-hidden="true"></span></span>
+          <span class="note-face note-back" aria-hidden="true"><strong>เลือกปลายทาง<br />ได้เลย</strong><svg class="draw-arrow" viewBox="0 0 110 55" fill="none" aria-hidden="true"><path d="M4 8 C25 8 30 43 94 31 M79 19 L96 31 L82 42" pathLength="100" /></svg></span>
         </span>
       </button>
     </div>
@@ -32,8 +32,8 @@ import { ArrowRight, MousePointer2 } from '@lucide/astro';
   .scene{position:relative;min-height:440px;display:grid;place-items:center}.scene-number{position:absolute;font:700 clamp(130px,19vw,260px)/1 var(--body);letter-spacing:-.08em;color:#c9e3da;user-select:none}
   .sticky{position:relative;width:min(280px,75vw);aspect-ratio:1;background:transparent;color:var(--navy);border:0;padding:0;text-align:left;transform:rotate(-4deg);cursor:pointer;perspective:900px;font-family:var(--note);-webkit-tap-highlight-color:transparent}
   .paper{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)} .sticky[aria-pressed="true"] .paper{transform:rotateY(180deg)}
-  .note-face{position:absolute;inset:0;display:block;padding:38px 30px;background:#fbe0a8;backface-visibility:hidden;-webkit-backface-visibility:hidden}.note-front{--fold-size:0px;filter:drop-shadow(5px 12px 10px #002a4a26);background:linear-gradient(#fbe0a8 0 0) top / 100% calc(100% - var(--fold-size)) no-repeat,linear-gradient(#fbe0a8 0 0) bottom left / calc(100% - var(--fold-size)) var(--fold-size) no-repeat,linear-gradient(135deg,#fbe0a8 50%,transparent 50%) bottom right / var(--fold-size) var(--fold-size) no-repeat;transition:--fold-size .4s ease}.sticky:hover .note-front,.sticky:focus-visible .note-front{--fold-size:34px}.note-back{background:#f8d99b;box-shadow:5px 12px 20px #002a4a26;transform:rotateY(180deg)}.sticky strong{display:block;font:400 38px/1.25 var(--note);margin-top:20px}.sticky small{font:400 18px var(--note);opacity:.7}.hint{position:absolute;bottom:25px;font-size:16px;opacity:.7;display:flex;align-items:center;gap:5px}
-  .fold{position:absolute;right:0;bottom:0;width:var(--fold-size);height:var(--fold-size);filter:drop-shadow(1px 1px 2px #765a304d)}.fold::before{content:"";position:absolute;inset:0;background:#e6bf78;clip-path:polygon(0 0,100% 0,0 100%)}.draw-arrow{width:105px;height:52px;margin:14px 0 0 auto;overflow:visible}.draw-arrow path{stroke:#c74f37;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}.sticky[aria-pressed="true"] .draw-arrow path{animation:draw .6s .45s ease forwards}
+  .note-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:#fbe0a8;backface-visibility:hidden;-webkit-backface-visibility:hidden}.note-front{--fold-size:0px;filter:drop-shadow(5px 12px 10px #002a4a26);background:linear-gradient(#fbe0a8 0 0) top / 100% calc(100% - var(--fold-size)) no-repeat,linear-gradient(#fbe0a8 0 0) bottom left / calc(100% - var(--fold-size)) var(--fold-size) no-repeat,linear-gradient(135deg,#fbe0a8 50%,transparent 50%) bottom right / var(--fold-size) var(--fold-size) no-repeat;transition:--fold-size .4s ease}.sticky:hover .note-front,.sticky:focus-visible .note-front{--fold-size:34px}.note-back{background:#f8d99b;box-shadow:5px 12px 20px #002a4a26;transform:rotateY(180deg)}.sticky strong{display:block;font:400 38px/1.25 var(--note)}
+  .fold{position:absolute;right:0;bottom:0;width:var(--fold-size);height:var(--fold-size);filter:drop-shadow(1px 1px 2px #765a304d)}.fold::before{content:"";position:absolute;inset:0;background:#e6bf78;clip-path:polygon(0 0,100% 0,0 100%)}.draw-arrow{width:105px;height:52px;margin:14px 0 0;overflow:visible}.draw-arrow path{stroke:#c74f37;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}.sticky[aria-pressed="true"] .draw-arrow path{animation:draw .6s .45s ease forwards}
 
   @keyframes draw{to{stroke-dashoffset:0}}
   @media(max-width:700px){.lost{grid-template-columns:1fr;gap:10px;padding:35px 24px 60px;margin-top:30px}.scene{min-height:350px}.scene-number{font-size:170px}.sticky{width:230px}.sticky strong{font-size:31px}.copy p{font-size:18px}.draw-arrow{transform:rotate(65deg);transform-origin:center}}
