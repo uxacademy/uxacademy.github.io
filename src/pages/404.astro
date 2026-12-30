@@ -1,10 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
+import { NAV } from '../data/site';
+import { ArrowRight, MousePointer2 } from '@lucide/astro';
 ---
-<Base title="ไม่พบหน้านี้ | UX Academy" description="ไม่พบหน้าที่คุณเปิด ลองกลับไปหน้าแรกหรือดูบทความ">
-  <div class="wrap narrow page-head">
-    <span class="eyebrow">404</span>
-    <h1>ไม่พบหน้านี้</h1>
-    <p class="lead">ลิงก์อาจเปลี่ยนไปตอนเราปรับเว็บใหม่ ลองเริ่มจาก <a href="/">หน้าแรก</a> หรือดู <a href="/blog/">บทความ</a> ถ้าหาไม่เจอ เขียนมาบอกเราได้ที่ <a href="/contact/">Contact</a></p>
-  </div>
+<Base title="ไปต่อทางไหนดี? | UX Academy" description="เลือกปลายทางเพื่อไปต่อบนเว็บไซต์ UX Academy">
+  <section class="lost wrap">
+    <div class="scene">
+      <span class="scene-number" aria-hidden="true">404</span>
+      <button class="sticky" type="button" aria-pressed="false" aria-label="พลิกกระดาษโน้ต">
+        <span class="paper">
+          <span class="note-face note-front"><small>บันทึกช่วยจำ</small><strong>อีกนิดเดียว<br />ก็ถึงแล้ว</strong><span class="hint">แตะเพื่อพลิก <MousePointer2 size={15} aria-hidden="true" /></span><span class="fold" aria-hidden="true"></span></span>
+          <span class="note-face note-back" aria-hidden="true"><small>ไปต่อกันเลย</small><strong>เลือกปลายทาง<br />ได้เลย</strong><svg class="draw-arrow" viewBox="0 0 110 55" fill="none" aria-hidden="true"><path d="M4 8 C25 8 30 43 94 31 M79 19 L96 31 L82 42" pathLength="100" /></svg></span>
+        </span>
+      </button>
+    </div>
+    <div class="copy">
+      <span class="eyebrow">อีกนิดเดียวก็ถึงแล้ว</span>
+      <h1>ไปต่อทางไหนดี?</h1>
+      <p>เรายังหาหน้าที่คุณต้องการไม่เจอ แต่เลือกปลายทางจากเมนูนี้เพื่อไปต่อได้เลย</p>
+      <nav class="destinations" aria-label="เลือกหน้าที่ต้องการไป">
+        {NAV.map((item) => <a href={item.href}><span>{item.label}</span><ArrowRight class="destination-arrow" size={20} aria-hidden="true" /></a>)}
+      </nav>
+    </div>
+  </section>
 </Base>
+<style>
+  @property --fold-size{syntax:"<length>";inherits:true;initial-value:0px}
+  .lost{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,64px);background:#e4f2ed;width:min(94%,1240px);padding:70px clamp(24px,6vw,90px);margin-top:60px;border-radius:8px;min-height:570px}
+  .copy{max-width:510px}.copy h1{font-size:clamp(40px,5vw,66px)}.copy p{margin-top:22px;max-width:27em;font-size:20px}.eyebrow{color:#a54b3b}
+  .destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}.destinations a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:12px 18px;border:1px solid #002a4a38;border-radius:10px;color:var(--navy);background:#fff9;text-decoration:none;font-weight:600;transition:transform .2s,background .2s,box-shadow .2s}.destinations a:hover{background:#fff;transform:translateY(-3px);box-shadow:0 5px 0 #002a4a18}.destinations a:active{transform:translateY(1px);box-shadow:none}.destination-arrow{display:inline-block;transition:transform .2s}.destinations a:hover .destination-arrow{transform:translateX(4px)}
+  .scene{position:relative;min-height:440px;display:grid;place-items:center}.scene-number{position:absolute;font:700 clamp(130px,19vw,260px)/1 var(--body);letter-spacing:-.08em;color:#c9e3da;user-select:none}
+  .sticky{position:relative;width:min(280px,75vw);aspect-ratio:1;background:transparent;color:var(--navy);border:0;padding:0;text-align:left;transform:rotate(-4deg);cursor:pointer;perspective:900px;font-family:var(--note);-webkit-tap-highlight-color:transparent}
+  .paper{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)} .sticky[aria-pressed="true"] .paper{transform:rotateY(180deg)}
+  .note-face{position:absolute;inset:0;display:block;padding:38px 30px;background:#fbe0a8;backface-visibility:hidden;-webkit-backface-visibility:hidden}.note-front{--fold-size:0px;filter:drop-shadow(5px 12px 10px #002a4a26);background:linear-gradient(#fbe0a8 0 0) top / 100% calc(100% - var(--fold-size)) no-repeat,linear-gradient(#fbe0a8 0 0) bottom left / calc(100% - var(--fold-size)) var(--fold-size) no-repeat,linear-gradient(135deg,#fbe0a8 50%,transparent 50%) bottom right / var(--fold-size) var(--fold-size) no-repeat;transition:--fold-size .4s ease}.sticky:hover .note-front,.sticky:focus-visible .note-front{--fold-size:34px}.note-back{background:#f8d99b;box-shadow:5px 12px 20px #002a4a26;transform:rotateY(180deg)}.sticky strong{display:block;font:400 38px/1.25 var(--note);margin-top:20px}.sticky small{font:400 18px var(--note);opacity:.7}.hint{position:absolute;bottom:25px;font-size:16px;opacity:.7;display:flex;align-items:center;gap:5px}
+  .fold{position:absolute;right:0;bottom:0;width:var(--fold-size);height:var(--fold-size);filter:drop-shadow(1px 1px 2px #765a304d)}.fold::before{content:"";position:absolute;inset:0;background:#e6bf78;clip-path:polygon(0 0,100% 0,0 100%)}.draw-arrow{width:105px;height:52px;margin:14px 0 0 auto;overflow:visible}.draw-arrow path{stroke:#c74f37;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}.sticky[aria-pressed="true"] .draw-arrow path{animation:draw .6s .45s ease forwards}
+
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media(max-width:700px){.lost{grid-template-columns:1fr;gap:10px;padding:35px 24px 60px;margin-top:30px}.scene{min-height:350px}.scene-number{font-size:170px}.sticky{width:230px}.sticky strong{font-size:31px}.copy p{font-size:18px}.draw-arrow{transform:rotate(65deg);transform-origin:center}}
+  @media(prefers-reduced-motion:reduce){.sticky,.paper,.destinations a,.destination-arrow{transition:none}.note-front{transition:none}.sticky[aria-pressed="true"] .draw-arrow path{animation:none}.sticky[aria-pressed="true"] .draw-arrow path{stroke-dashoffset:0}}
+</style>
+<script>
+  const sticky = document.querySelector<HTMLButtonElement>('.sticky');
+  sticky?.addEventListener('click', () => {
+    const flipped = sticky.getAttribute('aria-pressed') !== 'true';
+    sticky.setAttribute('aria-pressed', String(flipped));
+    sticky.querySelector<HTMLElement>('.note-front')!.setAttribute('aria-hidden', String(flipped));
+    sticky.querySelector<HTMLElement>('.note-back')!.setAttribute('aria-hidden', String(!flipped));
+  });
+</script>
