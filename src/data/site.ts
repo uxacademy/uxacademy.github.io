@@ -3,6 +3,10 @@ export const LINE_ID = '@uxacademy';
 export const LINE_URL = `https://line.me/R/ti/p/${encodeURIComponent(LINE_ID)}`;
 export const MEDIUM = 'https://medium.com/ux-academy-th';
 
+// GA4 ปิดอยู่จนกว่าจะใส่รหัส G- ขั้นตอนเปิดอยู่ใน ai-knowledge/02-analytics/README.md
+export const GA_ID: string = '';
+export const CONTROLLER: string = ''; // ชื่อผู้ควบคุมข้อมูลใน /privacy/ ต้องให้เจ้าของเว็บยืนยัน ห้ามเดา
+
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/workshop/', label: 'Workshop' },

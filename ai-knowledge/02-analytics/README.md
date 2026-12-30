@@ -1,57 +1,33 @@
 # Analytics · วัดการเดินทางจาก Home ไป Workshop
 
-[กลับสารบัญ](../README.md) · [GitHub #3](https://github.com/uxacademy/uxacademy.github.io/issues/3)
+[กลับสารบัญ](../README.md) · [GitHub #3](https://github.com/uxacademy/uxacademy.github.io/issues/3) เป็นต้นฉบับของข้อตกลง ตาราง event การตั้งค่า GA4 และข้อจำกัดของตัวเลข
 
-รู้ว่าคนที่เข้าหน้าแรกไปถึงหน้ารวมเวิร์กช็อปกี่รายและใช้จุดใด โดยแยกการคลิกกับการโหลดหน้าปลายทาง
+รู้ว่าคนที่เปิดหน้าแรกไปถึงหน้ารวมเวิร์กช็อปกี่คน และกดจากจุดใด
 
-## จุดเริ่มต้น
+## สถานะ
 
-Base ยังไม่มีตัวเก็บสถิติส่วนกลาง หน้าแรกมีทั้งเมนู ปุ่มและลิงก์เจาะหัวข้อ ส่วน Inquiry ใช้ LINE กับ mailto ที่อาจมีข้อความกรอกไว้ การกดลิงก์ติดต่อยืนยันไม่ได้ว่ามีคนส่งข้อความหรือสมัคร
+โค้ดพร้อมแล้ว แต่ปิดอยู่ เพราะ `GA_ID` ใน [src/data/site.ts](../../src/data/site.ts) ยังว่าง เว็บจึงไม่แสดงแถบขอความยินยอมและไม่โหลดอะไรจาก Google
 
-[src/layouts/Base.astro](../../src/layouts/Base.astro) · [src/pages/index.astro](../../src/pages/index.astro) · [src/pages/workshop.astro](../../src/pages/workshop.astro) · [src/components/Inquiry.astro](../../src/components/Inquiry.astro) · [src/data/site.ts](../../src/data/site.ts) · [ai-note/ads-thinking.md](../../ai-note/ads-thinking.md) · [.github/workflows/deploy.yml](../../.github/workflows/deploy.yml)
+## เปิดใช้
 
-**งานที่เกี่ยวข้อง** — ใช้ตำแหน่งจาก #2 เตรียม locale สำหรับ #4 และส่งกรณีทดสอบไป #7
+1. ให้ผู้รับผิดชอบ PDPA ตรวจข้อความใน [src/pages/_privacy.astro](../../src/pages/_privacy.astro) และแถบใน [src/components/Analytics.astro](../../src/components/Analytics.astro)
+2. ตั้งค่า GA4 ตามหัวข้อ "ตั้งค่าใน GA4" ใน issue ให้เสร็จก่อน เพราะข้อความใน `/privacy/` อ้างถึงค่าเหล่านั้น
+3. ใส่ `GA_ID` (ขึ้นต้นด้วย `G-`) และ `CONTROLLER` ใน `src/data/site.ts`
+4. เปลี่ยนชื่อ `_privacy.astro` เป็น `privacy.astro` เพิ่ม `/privacy/` ใน `must` ของ `scripts/check-dist.mjs` แล้วแก้ข้อความที่บอกว่ายังปิดอยู่ในไฟล์นี้, `README.md`, `src/data/site.ts` และหัวไฟล์ `privacy.astro`
+5. รัน `npm run build && npm test` ถ้าลืมใส่รหัส ชื่อผู้ควบคุมข้อมูล หรือลืมเปลี่ยนชื่อไฟล์ คำสั่งนี้จะล้ม
+6. หลังเผยแพร่ กดยอมรับบนเว็บจริง แล้วตรวจ event ใน DebugView
 
-## คำถามสำหรับ grill พร้อมข้อเสนอเบื้องต้น
+## ไฟล์ที่เกี่ยวข้อง
 
-1. ใช้ session ที่มี Home แล้วตามด้วย Workshop หารด้วย session ที่มี Home ดีไหม? แนะนำนับครั้งเดียวต่อ session ที่วัดได้ และรายงาน direct เข้า Workshop แยก
-2. ต้องการเครื่องมือใดและเก็บข้อมูลได้นานแค่ไหน? แนะนำตรวจบัญชีที่มีอยู่และตัดสินใจเรื่อง consent ก่อนโหลด tracker จริง
-3. เมื่อมีหลายคลิกจะยกเครดิตให้จุดใด? แนะนำคลิกล่าสุดก่อนถึงครั้งแรกใน session เดียวกัน แยก unknown เมื่อเชื่อมไม่ได้
+| เรื่อง | ไฟล์ |
+| --- | --- |
+| แถบขอความยินยอม การโหลด GA และ `workshop_click` | `src/components/Analytics.astro` |
+| ชื่อจุดกด `nav` และ `footer` กับปุ่มตั้งค่าคุกกี้ | `src/layouts/Base.astro` |
+| ชื่อจุดกดที่เหลือ | `src/pages/index.astro` |
+| ตรวจว่าจุดกดครบและไม่โหลด GA ก่อนยินยอม | `scripts/check-dist.mjs` |
 
-## แนวทางทดลองหลังตกลงขอบเขต
+เพิ่มจุดกดใหม่ให้ใส่ `data-placement` บนลิงก์ แล้วเพิ่มในรายการของ `scripts/check-dist.mjs` และตารางใน issue ห้ามเปลี่ยนชื่อเดิม รายงานจะขาดช่วง
 
-1. ร่าง event workshop_click พร้อม placement = nav, hero, process, anyone, list, compare และ locale กับ workshop_id ถ้ามี ใช้รหัสคงที่ เก็บ page view ของปลายทางแยก ไม่ส่งข้อความ ปลายทาง mailto หรือ query ดิบ
-2. ถ้าเลือก GA4 ให้ตรวจ page_view อัตโนมัติและพารามิเตอร์ที่ส่งจริงใน DebugView ก่อนเพิ่ม event เอง กำหนด custom dimensions เท่าที่ต้องใช้ หลีกเลี่ยง UTM บนลิงก์ภายใน
-3. ตัวอย่างข้อมูลทดสอบ A เข้า Home กดสองครั้งถึง Workshop หนึ่งครั้ง B เข้า Home อย่างเดียว C เข้า Workshop โดยตรง ผลคือ 1/2 หรือ 50% คลิก 2 ครั้ง ห้ามอ้างตัวเลขนี้เป็นผลจริง
-
-## เกณฑ์ตรวจรับที่เสนอ
-
-- [ ] มีตาราง event, ขอบเขตข้อมูล, วิธีตรวจและรายงานพร้อมตัวตั้ง ตัวหาร ช่วงเวลาและข้อจำกัด
-- [ ] ทดสอบคลิกไอคอนในปุ่ม คีย์บอร์ด เปิดแท็บใหม่ ย้อนกลับ และ refresh ไม่ยิงซ้ำจาก handler ซ้อน
-- [ ] เมื่อปิดการติดตาม ลิงก์ยังทำงาน ตรวจ network ไม่มีข้อมูลนอกขอบเขตและแยก preview/admin จาก production
-- [ ] รัน `npm run build && npm test` แล้วแนบผลพร้อมข้อจำกัด
-
-## ตัวอย่างสำหรับทดสอบ
-
-ตัวอย่างข้อมูลขั้นต่ำที่เสนอให้ใช้กับตัวรับจำลองก่อนเลือกผู้ให้บริการ
-
-```json
-{"event":"workshop_click","placement":"process","locale":"th"}
-```
-
-| การกระทำ | คลิก | เข้าถึงจาก Home |
-| --- | --- | --- |
-| กดแล้วปิดก่อนหน้าปลายทางโหลด | 1 | 0 |
-| กดแล้ว reload ปลายทาง | 1 | 1 |
-| เปิด Workshop โดยตรง | 0 | 0 |
-| คลิก anchor ภายใน Workshop | 0 | 0 |
-
-ทดสอบแยก session ต่อแถว หากต้องการวัด CTR รายตำแหน่ง ต้องมีจำนวนผู้เห็นแต่ละตำแหน่งเป็นฐานด้วย สัดส่วนคลิกทั้งหมดต่อจุดใช้แทน CTR ไม่ได้
-
-## แหล่งอ้างอิง
-
-[GA4 events & DebugView](https://developers.google.com/analytics/devguides/collection/ga4/events) · [GA4 parameters](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters)
+ตัววัดทำงานเฉพาะบน `uxacademy.in.th` ถ้าจะทดสอบในเครื่อง ให้เปิด Chrome ด้วย `--host-resolver-rules` ชี้โดเมนนี้มาที่เครื่อง และดักคำขอไป Google ไว้ จะได้ไม่ปนข้อมูลจริง
 
 สกิลใน repo · [$analytics](../../.agents/skills/analytics/SKILL.md) · [$conversion-tracking](../../.agents/skills/conversion-tracking/SKILL.md)
-
-เริ่มด้วย `$grill-with-docs issue 3` ตรวจข้อเท็จจริงจากโค้ดล่าสุด ถามเฉพาะเรื่องที่ยังเปิดอยู่ บันทึกข้อสรุปและปรับ checklist ก่อน implement เมื่อผู้ใช้ยืนยันแล้ว

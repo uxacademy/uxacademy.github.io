@@ -66,7 +66,7 @@ const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academ
   <section class="hero wrap">
     <h1 class="big" lang="en"><span class="opener">Anyone can build.</span> Let’s build something <br class="sm"><span class="ul">people love<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M7 24Q113 2 289 14Q245 8 63 26" fill="none" stroke="var(--coral)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>.<svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 39C9 28 3 20 6 12c3-8 14-8 18 2C29 3 41 4 43 13c1 9-7 17-19 26Z" fill="var(--coral)" stroke="var(--outline)" stroke-width="4" stroke-linejoin="round"/></svg></h1>
     <p class="intro">UX Academy ชวนคุณใช้ความเข้าใจคน ออกแบบผลิตภัณฑ์ บริการ และวิธีทำงานให้ดีขึ้น</p>
-    <a class="button" href="/workshop/">ดูเวิร์กช็อปทั้งหมด <ArrowRight /></a>
+    <a class="button" href="/workshop/" data-placement="hero">ดูเวิร์กช็อปทั้งหมด <ArrowRight /></a>
     <img src="/brand/lesson/people.svg" width="1000" height="516" alt="Coral, Mint, Sky และ Honey นั่งโต๊ะเดียวกัน กำลังคิดถึงบัตรคอนเสิร์ต วันงาน และวิธีเปิดบัตร">
     <a class="next" href="#lesson"><span class="note">เล่นเกมจับผิด AI Slop</span><ArrowDown /></a>
   </section>
@@ -114,7 +114,7 @@ const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academ
       </div>
       <div class="practice">
         <p class="lead">อยากลองสร้างโปรแกรมด้วย AI แล้วทดสอบกับผู้ใช้ดูบ้างไหม?</p>
-        <a class="button" href="/workshop/">เลือกเวิร์กช็อปที่อยากฝึก <ArrowRight /></a>
+        <a class="button" href="/workshop/" data-placement="process">เลือกเวิร์กช็อปที่อยากฝึก <ArrowRight /></a>
       </div>
     </div>
   </section>
@@ -152,7 +152,7 @@ const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academ
       <div class="wrap">
         <div>
           <p>อยากรู้แต่ละคำให้ลึกซึ้ง?</p>
-          <a class="button" href="/workshop/">ลองมาดู workshop กัน <ArrowRight /></a>
+          <a class="button" href="/workshop/" data-placement="universe">ลองมาดู workshop กัน <ArrowRight /></a>
         </div>
         <div class="bust"><img src="/brand/cast/mint-ask.svg" width="340" height="350" alt="" loading="lazy"></div>
       </div>
@@ -175,7 +175,7 @@ const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academ
         </ul>
         <div class="closing">
           <p>คุณมีความเชี่ยวชาญในงานของคุณอยู่แล้ว<br>เราชวนคุณมาเติมวิธีคิดแบบ UX<br>แล้วใช้ AI สร้างสิ่งที่แก้ปัญหาให้คนได้จริง</p>
-          <a class="button" href={canBuild}>มาลองสร้างด้วยกันใน Anyone Can Build <ArrowRight /></a>
+          <a class="button" href={canBuild} data-placement="anyone" data-workshop-id="anyone-can-build">มาลองสร้างด้วยกันใน Anyone Can Build <ArrowRight /></a>
         </div>
       </div>
     </div>
@@ -187,13 +187,13 @@ const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academ
       <ul class="ways card-grid">
         {workshops.map(workshop => (
           <li class="card" style={`border-color:var(--${workshop.tint})`}>
-            <h3><a href={`/workshop/#${workshop.id}`}>{workshop.task} <ArrowRight /></a></h3>
+            <h3><a href={`/workshop/#${workshop.id}`} data-placement="list" data-workshop-id={workshop.id}>{workshop.task} <ArrowRight /></a></h3>
             <p lang="en">{workshop.name}</p>
           </li>
         ))}
       </ul>
       <div class="options">
-        <a class="button" href="/workshop/"><span>เปรียบเทียบ<span class="keep">เวิร์กช็อป</span>ทั้งหมด</span> <ArrowRight /></a>
+        <a class="button" href="/workshop/" data-placement="compare"><span>เปรียบเทียบ<span class="keep">เวิร์กช็อป</span>ทั้งหมด</span> <ArrowRight /></a>
         <a class="text-link" href="/blog/">อ่านบทความ UX</a>
         <a class="text-link" href="/contact/#project">ปรึกษาโครงการ UX สำหรับองค์กร</a>
       </div>

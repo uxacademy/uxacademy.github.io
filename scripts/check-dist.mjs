@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { lint } from '@google/design.md/linter';
+import { GA_ID } from '../src/data/site.ts';
 
 const must = [
   '/', '/workshop/', '/blog/', '/contact/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
@@ -41,6 +42,21 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 // structured data ใส่เฉพาะข้อมูลที่ยืนยันแล้ว เพิ่ม Event เมื่อมีรอบเรียน และ Course เมื่อมีหน้าของแต่ละเวิร์กช็อป
 const ld = JSON.parse(readFileSync('dist/index.html', 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
 assert.deepEqual(ld?.['@graph'].map(x => x['@type']), ['Organization', 'WebSite'], 'Home: structured data ต้องมีเฉพาะ Organization และ WebSite');
+// จุดกดไป Workshop บนหน้าแรก ชื่อต้องคงเดิม ไม่งั้นรายงาน GA4 จะขาดช่วง (issue 3)
+const placements = p => [...readFileSync(p, 'utf8').matchAll(/<a\b[^>]*data-placement="[^>]*>/g)].map(([a]) => ['data-placement', 'href', 'data-workshop-id'].map(k => a.match(new RegExp(`\\s${k}="([^"]*)"`))?.[1] ?? '').join(' ').trim());
+assert.deepEqual(placements('dist/index.html'), [
+  'nav /workshop/', 'hero /workshop/', 'process /workshop/', 'universe /workshop/', 'anyone /workshop/#anyone-can-build anyone-can-build',
+  'list /workshop/#building-products-with-ai building-products-with-ai', 'list /workshop/#thinking-with-ai thinking-with-ai', 'list /workshop/#anyone-can-build anyone-can-build',
+  'compare /workshop/', 'footer /workshop/',
+], 'Home: จุดกดไป Workshop ไม่ตรงกับ issue 3');
+for (const p of pages) {
+  const html = readFileSync(p, 'utf8');
+  if (p !== 'dist/index.html') assert.deepEqual(placements(p), [], `${p}: data-placement ใช้เฉพาะหน้าแรก`);
+  assert(!/(?:src|href)="[^"]*(?:googletagmanager|google-analytics)/.test(html), `${p}: ห้ามโหลด GA จาก HTML ต้องรอความยินยอมก่อน`);
+  // ทุกหน้าที่มี footer กลางต้องขอความยินยอมได้เมื่อเปิดใช้ GA ส่วน admin ต้องไม่มีเลย
+  assert.equal(html.includes('id="consent"'), Boolean(GA_ID) && html.includes('class="site-foot'), `${p}: แถบขอความยินยอมไม่ตรงกับที่ตั้งไว้`);
+}
+assert.equal(existsSync(file('/privacy/')), Boolean(GA_ID), 'GA_ID กับหน้า /privacy/ ต้องเปิดพร้อมกัน');
 let bad = 0;
 for (const p of pages) {
   for (const [, u] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {

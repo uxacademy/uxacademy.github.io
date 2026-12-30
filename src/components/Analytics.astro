@@ -1,0 +1,98 @@
+---
+// แถบขอความยินยอมและตัววัด GA4 ข้อตกลงทั้งหมดอยู่ใน issue 3
+---
+<section id="consent" class="consent" aria-label="ความยินยอมเรื่องคุกกี้" tabindex="-1" hidden>
+  <div class="wrap">
+    <p>ขอใช้คุกกี้ Google Analytics ดูว่าคนใช้เว็บอย่างไร จะได้ปรับให้<span class="keep">ดีขึ้น</span> <a href="/privacy/" class="keep">อ่านรายละเอียด</a></p>
+    <div class="choices">
+      <button type="button" class="button secondary" data-consent="denied">ไม่ยอมรับ</button>
+      <button type="button" class="button secondary" data-consent="granted">ยอมรับ</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { GA_ID } from '../data/site';
+
+  type Gtag = (...args: unknown[]) => void;
+  const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[]; gtag?: Gtag };
+  const KEY = 'analytics-consent';
+  const banner = document.getElementById('consent')!;
+  const openers = document.querySelectorAll<HTMLElement>('[data-consent-open]');
+  const granted = () => localStorage.getItem(KEY) === 'granted';
+
+  function start() {
+    w[`ga-disable-${GA_ID}`] = false;
+    if (w.gtag) return;
+    const layer: unknown[] = (w.dataLayer = []);
+    // gtag.js อ่านเฉพาะ arguments object ส่ง array ธรรมดาแล้วจะไม่ทำงาน
+    const gtag: Gtag = (w.gtag = function () { layer.push(arguments); });
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.append(s);
+  }
+
+  function stop() {
+    w[`ga-disable-${GA_ID}`] = true;
+    for (const c of document.cookie.split('; ')) {
+      const name = c.split('=')[0];
+      if (name.startsWith('_ga')) document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
+    }
+  }
+
+  function apply() {
+    banner.hidden = localStorage.getItem(KEY) !== null;
+    if (granted()) start(); else stop();
+  }
+
+  function track(e: MouseEvent) {
+    const link = (e.target as Element).closest<HTMLElement>('[data-placement]');
+    if (!link || !granted()) return;
+    w.gtag?.('event', 'workshop_click', {
+      placement: link.dataset.placement,
+      workshop_id: link.dataset.workshopId,
+      locale: document.documentElement.lang,
+    });
+  }
+
+  // npm run preview ก็เป็น production build จึงต้องดูโดเมนแทน import.meta.env.PROD
+  if (location.hostname === 'uxacademy.in.th') {
+    let opener: HTMLElement | undefined;
+    apply();
+    addEventListener('storage', apply); // เปลี่ยนใจในแท็บหนึ่ง แท็บอื่นต้องหยุดด้วย
+    addEventListener('pageshow', e => { if (e.persisted) apply(); }); // กด Back กลับมาหน้าที่เบราว์เซอร์เก็บไว้ก่อนเปลี่ยนใจ
+    addEventListener('click', track);
+    addEventListener('auxclick', e => { if (e.button === 1) track(e); }); // คลิกปุ่มกลางเปิดแท็บใหม่ไม่ส่ง click
+
+    for (const o of openers) {
+      o.hidden = false;
+      o.addEventListener('click', () => { opener = o; banner.hidden = false; banner.focus(); });
+    }
+    for (const b of banner.querySelectorAll<HTMLElement>('[data-consent]')) {
+      b.addEventListener('click', () => {
+        const withdrawn = granted() && b.dataset.consent === 'denied';
+        localStorage.setItem(KEY, b.dataset.consent!);
+        apply();
+        opener?.focus();
+        if (withdrawn) location.reload(); // เอา gtag.js ที่โหลดแล้วออกจากหน้า
+      });
+    }
+  }
+</script>
+
+<style>
+  .consent{position:sticky;bottom:0;z-index:6;background:var(--surface-raised);border-top:3px solid var(--outline);padding:12px 0;font-size:var(--text-small);line-height:1.5}
+  .consent .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px}
+  .choices{display:flex;gap:8px;flex:none}
+  .choices .button{border:0;font:600 var(--text-small)/1.5 var(--body);cursor:pointer;justify-content:center;min-height:44px;padding:8px 20px}
+  /* กันแถบบังลิงก์ที่กำลังโฟกัสเมื่อเลื่อนด้วยคีย์บอร์ด */
+  :global(html:has(.consent:not([hidden]))){scroll-padding-bottom:140px}
+  @media(max-width:760px){
+    .consent .wrap{flex-direction:column;align-items:stretch}
+    .choices .button{flex:1}
+  }
+</style>

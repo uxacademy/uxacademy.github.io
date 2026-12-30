@@ -1,11 +1,14 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import '../styles/global.css';
-import { NAV, FOR, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
+import Analytics from '../components/Analytics.astro';
+import { NAV, FOR, GA_ID, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
 interface Props { title: string; description: string; noindex?: boolean; bare?: boolean; image?: string }
 const { title, description, noindex, bare, image = '/images/share/default.png' } = Astro.props;
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+// จุดกดไป Workshop วัดเฉพาะหน้าแรก (issue 3)
+const placement = (href: string, name: string) => (path === '/' && href === '/workshop/' ? name : undefined);
 const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
@@ -40,7 +43,7 @@ const canonical = new URL(path, Astro.site);
     <div class="wrap">
       <a class="logo" href="/" aria-label="UX Academy กลับหน้าแรก"><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
       <nav aria-label="เมนูหลัก">
-        {NAV.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        {NAV.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} data-placement={placement(n.href, 'nav')}>{n.label}</a>)}
       </nav>
     </div>
   </header>
@@ -53,7 +56,7 @@ const canonical = new URL(path, Astro.site);
       </div>
       <div>
         <b>ไปที่</b>
-        <ul>{NAV.map(n => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <ul>{NAV.map(n => <li><a href={n.href} data-placement={placement(n.href, 'footer')}>{n.label}</a></li>)}</ul>
       </div>
       <div>
         <b>สำหรับสายงาน</b>
@@ -68,9 +71,10 @@ const canonical = new URL(path, Astro.site);
           <li><a href="/brand/">โลโก้และแบรนด์ สำหรับสื่อและผู้สนับสนุน</a></li>
         </ul>
       </div>
-      <p class="fine">© UX Academy</p>
+      <p class="fine">© UX Academy{GA_ID && <> · <a href="/privacy/">ความเป็นส่วนตัว</a><button type="button" data-consent-open hidden>ตั้งค่าคุกกี้</button></>}</p>
     </div>
   </footer>
+  {GA_ID && <Analytics />}
   </>}
 </body>
 </html>
