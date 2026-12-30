@@ -1,6 +1,9 @@
 // ข้อมูลสำหรับหน้าเปรียบเทียบเวิร์กช็อป รายละเอียดการเปิดสอนแยกไว้ในหน้าของแต่ละหลักสูตร
+import type { Lang } from '../i18n';
+
+type WorkshopId = 'building-products-with-ai' | 'thinking-with-ai' | 'anyone-can-build';
 export interface Workshop {
-  id: string; // ใช้เป็น anchor และรหัสใน analytics ห้ามเปลี่ยนหลังเผยแพร่
+  id: WorkshopId; // ใช้เป็น anchor และรหัสใน analytics ห้ามเปลี่ยนหลังเผยแพร่
   oldAnchor?: string; // anchor เดิมที่แชร์ไปแล้ว ผูกกับเวิร์กช็อปนี้ ไม่ใช่ลำดับ เวิร์กช็อปใหม่ไม่ต้องมี
   name: string;
   task: string;
@@ -62,5 +65,35 @@ export const workshops: Workshop[] = [
     audience: 'ผู้เชี่ยวชาญในสายงาน',
   },
 ];
+
+// ข้อเท็จจริงต้องแก้พร้อมภาษาไทยด้านบน
+const english: Record<WorkshopId, Pick<Workshop, 'task' | 'outcome' | 'exercise' | 'artifact' | 'prepare' | 'audience'>> = {
+  'building-products-with-ai': {
+    task: 'Test a prototype drafted with AI',
+    outcome: 'Draft a prototype with AI, then test whether people can do what they came to do',
+    exercise: 'Customers book a ticket, then book it again. Have AI draft two confirmation screens, then ask a classmate to find the ticket without telling them where to tap.',
+    artifact: 'Two prototypes, with notes on where your classmate hesitated, to help you choose which screen to test next',
+    prepare: 'Pick one screen people often ask how to use. Remove any personal data first.',
+    audience: 'UX Designer · PM · PO',
+  },
+  'thinking-with-ai': {
+    task: 'Check the reasoning before you trust an AI answer',
+    outcome: 'Separate facts from assumptions in an AI answer before you decide',
+    exercise: 'AI suggests sending reminders because people forget appointments. Do they really forget? What else could explain it? Look for evidence that might change your mind.',
+    artifact: 'A one-page record of options and evidence, to help you decide whether to build the reminders or keep looking for the cause',
+    prepare: 'Think of a decision you’re weighing up. Describe it briefly, without sharing internal information.',
+    audience: 'Executives and knowledge workers',
+  },
+  'anyone-can-build': {
+    task: 'Build a web app for your organisation with AI',
+    outcome: 'Build a web app your organisation can use, with AI helping to write the code',
+    exercise: 'In the morning, interview the people who’ll use it, then make a persona and a sprint map to find where an app could help. In the afternoon, write a prototype brief for AI to build from, let a classmate try it, connect a database and login, and put it live on Vercel.',
+    artifact: 'A working web app your team can log in to and share data in, plus the prototype brief for carrying on with AI',
+    prepare: 'Choose one task at work you’d like to improve. Prepare an example using made-up data.',
+    audience: 'People who know their field',
+  },
+};
+
+export const workshopsIn = (lang: Lang) => (lang === 'en' ? workshops.map(w => ({ ...w, ...english[w.id] })) : workshops);
 
 export const canBuild = '/workshop/#anyone-can-build';

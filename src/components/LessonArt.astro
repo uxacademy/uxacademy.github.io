@@ -1,8 +1,11 @@
 ---
 import { readFileSync } from 'node:fs';
+import { langOf } from '../i18n';
+import { translateArt } from '../i18n/art';
 interface Props { name: string }
 const { name } = Astro.props;
-const svg = readFileSync(`public/brand/lesson/${name}.svg`, 'utf8')
+const source = readFileSync(`public/brand/lesson/${name}.svg`, 'utf8');
+const svg = (langOf(Astro.currentLocale) === 'en' ? translateArt(name, source) : source)
   .replace(/aria-labelledby="([^"]+)"/g, `aria-labelledby="${name}-$1"`)
   .replace(/id="([^"]+)"/g, `id="${name}-$1"`)
   .replace(/(url\(|href=")#/g, `$1#${name}-`);

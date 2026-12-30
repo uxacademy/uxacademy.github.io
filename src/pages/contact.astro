@@ -3,47 +3,48 @@ import { ArrowLeft } from '@lucide/astro';
 import LineQr from '../components/LineQr.astro';
 import Inquiry from '../components/Inquiry.astro';
 import Base from '../layouts/Base.astro';
+import { langOf, localHref } from '../i18n';
+import contact from '../i18n/contact';
 import { EMAIL } from '../data/site';
 
+const lang = langOf(Astro.currentLocale);
+const t = contact[lang];
 const topics = [
-  { id: 'individual', tag: '01 / บุคคล', title: 'สนใจเวิร์กช็อป', tint: 'coral', subject: 'สอบถามเวิร์กช็อป',
-    prepare: ['งานที่ทำอยู่ตอนนี้', 'สิ่งที่อยากฝึกหรือโจทย์ที่กำลังเจอ', 'ประสบการณ์ที่มีในเรื่องนี้'],
-    sample: 'สนใจเวิร์กช็อปสำหรับคนดูแลร้านค้าออนไลน์ อยากลองใช้ AI ร่างต้นแบบ แต่ยังไม่เคยทดสอบกับลูกค้า ควรเริ่มจากเรื่องไหนดี' },
-  { id: 'team', tag: '02 / องค์กร', title: 'จัดอบรมภายใน', tint: 'sky', subject: 'สนใจจัดอบรมภายใน',
-    prepare: ['โจทย์ของทีมหรือสิ่งที่อยากให้ทีมทำได้', 'จำนวนคนและบทบาทของผู้เรียน', 'ตัวอย่างงานที่อยากนำมาฝึก'],
-    sample: 'สนใจจัดอบรมภายในให้ทีมออกแบบและทีมบริการลูกค้า 8 คน อยากฝึกสัมภาษณ์ลูกค้าเพื่อนำมาปรับระบบจอง เริ่มต้นอย่างไรดี' },
-  { id: 'project', tag: '03 / โครงการ', title: 'หาที่ปรึกษา', tint: 'mint', subject: 'ปรึกษาโครงการ UX',
-    prepare: ['ผลิตภัณฑ์หรือบริการที่ทำอยู่', 'จุดที่ผู้ใช้ติดหรือสิ่งที่สังเกตเห็น', 'เรื่องที่ทีมกำลังต้องตัดสินใจ'],
-    sample: 'เรามีแอปนัดคิวคลินิก ลูกค้าหลายคนนัดแล้วยังโทรมายืนยันอีกรอบ ทีมกำลังตัดสินใจว่าจะแก้หน้าไหนก่อน อยากปรึกษาว่าควรเริ่มเก็บข้อมูลอย่างไรครับ' },
+  { id: 'individual', tint: 'coral', ...t.topics.individual },
+  { id: 'team', tint: 'sky', ...t.topics.team },
+  { id: 'project', tint: 'mint', ...t.topics.project },
 ];
 ---
-<Base title="Contact | ติดต่อ UX Academy" description="ติดต่อ UX Academy ทาง LINE และอีเมล สอบถามเวิร์กช็อปรายบุคคล จัดอบรมภายใน และปรึกษาโครงการ UX พร้อมตัวอย่างข้อความ">
+<Base title={t.title} description={t.description}>
   <div class="wrap">
     <header class="page-head">
       <div>
         <span class="eyebrow" lang="en">CONTACT</span>
-        <h1>อยากคุยเรื่องไหน<wbr/>กับเรา?</h1>
-        <p class="lead">เลือกเรื่องที่อยากคุย แล้วเพิ่มเพื่อนใน LINE หรือเปิดอีเมลเพื่อแก้ข้อความตัวอย่างก่อนส่ง</p>
+        <h1 set:html={t.heading} />
+        <p class="lead">{t.lead}</p>
       </div>
       <img src="/brand/cast/coral-listen.svg" width="340" height="350" alt="">
     </header>
 
     <ol class="topics">
-      {topics.map(t => (
-        <li id={t.id} class={t.tint}>
-          <span class="eyebrow">{t.tag}</span>
-          <h2>{t.title}</h2>
-          <h3>ลองเล่าให้เราฟัง</h3>
-          <ul>{t.prepare.map(p => <li>{p}</li>)}</ul>
-          <h3>ตัวอย่างข้อความ</h3>
-          <blockquote class="note">“{t.sample}”</blockquote>
-          <Inquiry title={t.title} subject={t.subject} message={t.sample} />
+      {topics.map(topic => (
+        <li id={topic.id} class={topic.tint}>
+          <span class="eyebrow">{topic.tag}</span>
+          <div>
+            <h2>{topic.title}</h2>
+            {topic.note && <p>{topic.note}</p>}
+          </div>
+          <h3>{t.tell}</h3>
+          <ul>{topic.prepare.map(p => <li>{p}</li>)}</ul>
+          <h3>{t.sample}</h3>
+          <blockquote class="note">“{topic.sample}”</blockquote>
+          <Inquiry title={topic.title} subject={topic.subject} message={topic.sample} />
         </li>
       ))}
     </ol>
     <LineQr />
     <div class="back">
-      <a href="/workshop/"><ArrowLeft /> กลับไปดูเวิร์กช็อป</a>
+      <a href={localHref(lang, '/workshop/')}><ArrowLeft /> {t.back}</a>
       <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
     </div>
   </div>

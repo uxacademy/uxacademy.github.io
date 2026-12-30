@@ -6,7 +6,7 @@ import { lint } from '@google/design.md/linter';
 import { GA_ID } from '../src/data/site.ts';
 
 const must = [
-  '/', '/workshop/', '/blog/', '/contact/', '/privacy/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
+  '/', '/workshop/', '/blog/', '/contact/', '/privacy/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/en/', '/en/workshop/', '/en/contact/', '/en/privacy/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
   '/case-study/ui/2015/08/03/outlook-new-look/', '/event/2015/05/04/ux-talk-first-skeaker-arnon-homepirom/',
   '/study/2014/10/22/case-study-olx-and-kaidee/', '/study/2015/04/01/question-as-ux/',
   '/study/2015/11/02/why-everyone-should-learn-ux-2/', '/study/prototype/2015/10/03/three-pillars-of-agile-discovery/',
@@ -40,18 +40,22 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(image.startsWith('https://uxacademy.in.th/') && existsSync(file(new URL(image).pathname)), `${url}: ไม่มีไฟล์ภาพแชร์ ${image}`);
 }
 // structured data ใส่เฉพาะข้อมูลที่ยืนยันแล้ว เพิ่ม Event เมื่อมีรอบเรียน และ Course เมื่อมีหน้าของแต่ละเวิร์กช็อป
-const ld = JSON.parse(readFileSync('dist/index.html', 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
-assert.deepEqual(ld?.['@graph'].map(x => x['@type']), ['Organization', 'WebSite'], 'Home: structured data ต้องมีเฉพาะ Organization และ WebSite');
+for (const home of ['dist/index.html', 'dist/en/index.html']) {
+  const ld = JSON.parse(readFileSync(home, 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+  assert.deepEqual(ld?.['@graph'].map(x => x['@type']), ['Organization', 'WebSite'], `${home}: structured data ต้องมีเฉพาะ Organization และ WebSite`);
+}
 // จุดกดไป Workshop บนหน้าแรก ชื่อต้องคงเดิม ไม่งั้นรายงาน GA4 จะขาดช่วง (issue 3)
 const placements = p => [...readFileSync(p, 'utf8').matchAll(/<a\b[^>]*data-placement="[^>]*>/g)].map(([a]) => ['data-placement', 'href', 'data-workshop-id'].map(k => a.match(new RegExp(`\\s${k}="([^"]*)"`))?.[1] ?? '').join(' ').trim());
-assert.deepEqual(placements('dist/index.html'), [
+const homePlacements = [
   'nav /workshop/', 'hero /workshop/', 'process /workshop/', 'universe /workshop/', 'anyone /workshop/#anyone-can-build anyone-can-build',
   'list /workshop/#building-products-with-ai building-products-with-ai', 'list /workshop/#thinking-with-ai thinking-with-ai', 'list /workshop/#anyone-can-build anyone-can-build',
   'compare /workshop/', 'footer /workshop/',
-], 'Home: จุดกดไป Workshop ไม่ตรงกับ issue 3');
+];
+assert.deepEqual(placements('dist/index.html'), homePlacements, 'Home: จุดกดไป Workshop ไม่ตรงกับ issue 3');
+assert.deepEqual(placements('dist/en/index.html'), homePlacements.map(x => x.replace(' /workshop/', ' /en/workshop/')), 'Home อังกฤษ: จุดกดไป Workshop ต้องเหมือนหน้าไทย');
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
-  if (p !== 'dist/index.html') assert.deepEqual(placements(p), [], `${p}: data-placement ใช้เฉพาะหน้าแรก`);
+  if (!['dist/index.html', 'dist/en/index.html'].includes(p)) assert.deepEqual(placements(p), [], `${p}: data-placement ใช้เฉพาะหน้าแรก`);
   assert(!/(?:src|href)="[^"]*(?:googletagmanager|google-analytics)/.test(html), `${p}: ห้ามโหลด GA จาก HTML ต้องรอความยินยอมก่อน`);
   // ทุกหน้าที่มี footer กลางต้องขอความยินยอมได้เมื่อเปิดใช้ GA ส่วน admin ต้องไม่มีเลย
   assert.equal(html.includes('id="consent"'), Boolean(GA_ID) && html.includes('class="site-foot'), `${p}: แถบขอความยินยอมไม่ตรงกับที่ตั้งไว้`);
@@ -62,6 +66,33 @@ for (const p of pages) {
   for (const [, u] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     if (!existsSync(file(u)) && !existsSync(join('dist', decodeURIComponent(u)))) { console.error(`${p}: ลิงก์เสีย ${u}`); bad++; }
   }
+}
+// หน้าสองภาษา (issue 4)
+const bilingual = ['/', '/workshop/', '/contact/', '/privacy/'];
+const ids = html => [...html.replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+for (const u of bilingual) {
+  const th = readFileSync(file(u), 'utf8'), en = readFileSync(file(`/en${u}`), 'utf8');
+  assert(th.includes('<html lang="th">') && en.includes('<html lang="en">') && en.includes('content="en_US"'), `/en${u}: lang หรือ og:locale ไม่ถูกต้อง`);
+  // ปุ่มสลับภาษาเป็นข้อความเดียวที่ใช้คนละภาษากับหน้า
+  const toThai = `<a class="lang" href="${u}" lang="th" hreflang="th">ไทย</a>`;
+  assert(th.includes(`<a class="lang" href="/en${u}" lang="en" hreflang="en">English</a>`) && en.includes(toThai), `${u}: ปุ่มสลับภาษาไม่ชี้หน้าคู่กัน`);
+  const left = en.replace(toThai, '').replace(/href="mailto:[^"]*"/g, decodeURIComponent).match(/.{0,30}[ก-๙]+/g);
+  assert.equal(left, null, `/en${u}: ยังมีข้อความไทย ${left}`);
+  assert.deepEqual(ids(en), ids(th), `${u}: id ต้องตรงกัน ไม่งั้นสลับภาษาแล้ว # หลุด`);
+  for (const [, href, text] of en.replace(toThai, '').matchAll(/<a\b[^>]*?href="(\/(?!en\/)[^"]*|https:\/\/medium[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) assert(/Thai/.test(text), `/en${u}: ลิงก์ ${href} ต้องบอกว่าเป็นหน้าไทย`);
+  for (const x of [u, `/en${u}`]) {
+    const entry = sitemap.split('<url>').find(e => e.includes(`<loc>https://uxacademy.in.th${x}</loc>`)) ?? '';
+    for (const [lang, href] of [['th', u], ['en', `/en${u}`]]) assert(entry.includes(`hreflang="${lang}" href="https://uxacademy.in.th${href}"`), `sitemap: ${x} ไม่มี hreflang ${lang}`);
+  }
+}
+assert.equal(sitemap.match(/hreflang=/g).length, bilingual.length * 4, 'sitemap: hreflang ใส่เฉพาะหน้าที่มีสองภาษา');
+for (const p of pages.filter(p => !bilingual.some(u => [file(u), file(`/en${u}`)].includes(p)))) assert(!readFileSync(p, 'utf8').includes('class="lang"'), `${p}: ไม่มีคำแปล ต้องไม่มีปุ่มสลับภาษา`);
+for (const w of ['Coming soon', 'No dates yet', 'Taught in Thai']) for (const p of ['dist/en/index.html', 'dist/en/workshop/index.html']) assert(new RegExp(w, 'i').test(readFileSync(p, 'utf8')), `${p}: ต้องบอกว่า ${w}`);
+// type ตรวจ key ที่ขาดแล้ว แต่ไม่เห็นรายการที่สั้นกว่า จึงเทียบรูปร่างของข้อความด้วย
+const shape = v => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
+for (const f of ['common', 'home', 'workshop', 'contact', 'privacy']) {
+  const { th, en } = (await import(`../src/i18n/${f}.ts`)).default;
+  assert.deepEqual(shape(en), shape(th), `src/i18n/${f}.ts: จำนวนข้อความสองภาษาไม่เท่ากัน`);
 }
 assert.equal(readFileSync('dist/index.html', 'utf8').includes('id="course"'), true, 'ขาด /#course');
 // anchor ที่แชร์ไปแล้วต้องชี้เวิร์กช็อปเดิมเสมอ แม้สลับลำดับใน workshops.ts
@@ -74,7 +105,7 @@ for (const [id, old, name] of [
   const card = cards.find(c => c.startsWith(`${id}"`));
   assert(card?.includes(`id="${old}"`) && new RegExp(`<h2[^>]*>${name}</h2>`).test(card), `#${id} และ #${old} ต้องชี้ไปที่ ${name}`);
 }
-for (const p of pages) for (const [, id] of readFileSync(p, 'utf8').matchAll(/href="\/workshop\/#([^"]+)"/g)) {
+for (const p of pages) for (const [, id] of readFileSync(p, 'utf8').matchAll(/href="(?:\/en)?\/workshop\/#([^"]+)"/g)) {
   assert(cards.some(c => c.startsWith(`${id}"`)), `${p}: ไม่มีเวิร์กช็อป #${id}`);
 }
 assert.equal(readFileSync('dist/workshop/index.html', 'utf8').includes('[รอข้อมูล]'), false, 'build เผยแพร่ต้องไม่มีช่องรอข้อมูล');

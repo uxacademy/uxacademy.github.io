@@ -1,10 +1,13 @@
 ---
+import { langOf } from '../i18n';
+import common from '../i18n/common';
 import { LINE_ID, LINE_URL } from '../data/site';
+const t = common[langOf(Astro.currentLocale)].qr;
 ---
-<aside aria-label="เพิ่มเพื่อนใน LINE">
+<aside aria-label={t.label}>
   <a href={LINE_URL} target="_blank" rel="noopener">
-    <img src="/images/line-uxacademy.png" width="180" height="180" alt="QR Code เพิ่มเพื่อน UX Academy ใน LINE" />
-    <span>สแกนเพื่อเพิ่มเพื่อนใน LINE<br/><strong>{LINE_ID}</strong></span>
+    <img src="/images/line-uxacademy.png" width="180" height="180" alt={t.alt} />
+    <span>{t.scan}<br/><strong>{LINE_ID}</strong></span>
   </a>
 </aside>
 <style>

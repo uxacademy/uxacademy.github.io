@@ -1,12 +1,16 @@
 ---
+import { langOf, localHref } from '../i18n';
+import common from '../i18n/common';
 // แถบขอความยินยอมและตัววัด GA4 ข้อตกลงทั้งหมดอยู่ใน issue 3
+const lang = langOf(Astro.currentLocale);
+const t = common[lang].consent;
 ---
-<section id="consent" class="consent" aria-label="ความยินยอมเรื่องคุกกี้" tabindex="-1" hidden>
+<section id="consent" class="consent" aria-label={t.label} tabindex="-1" hidden>
   <div class="wrap">
-    <p>ขอใช้คุกกี้ Google Analytics ดูว่าคนใช้เว็บอย่างไร จะได้ปรับให้<span class="keep">ดีขึ้น</span> <a href="/privacy/" class="keep">อ่านรายละเอียด</a></p>
+    <p><Fragment set:html={t.ask} /> <a href={localHref(lang, '/privacy/')} class="keep">{t.details}</a></p>
     <div class="choices">
-      <button type="button" class="button secondary" data-consent="denied">ไม่ยอมรับ</button>
-      <button type="button" class="button secondary" data-consent="granted">ยอมรับ</button>
+      <button type="button" class="button secondary" data-consent="denied">{t.decline}</button>
+      <button type="button" class="button secondary" data-consent="granted">{t.accept}</button>
     </div>
   </div>
 </section>

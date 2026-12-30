@@ -1,56 +1,59 @@
 ---
 import './Button.css';
+import { langOf } from '../../i18n';
+import home from '../../i18n/home';
 import { Check, Ticket, X, ArrowRight, RotateCcw, CalendarDays } from '@lucide/astro';
 
+const t = home[langOf(Astro.currentLocale)].booking;
 const choices = [
-  { title: 'ส่งข้อมูลเรียบร้อย', confirmed: false, reason: 'มั่นใจเพราะเห็นเครื่องหมายสำเร็จ' },
-  { title: 'จองบัตรสำเร็จ 1 ใบ', confirmed: true, reason: 'มั่นใจกว่าเพราะรู้ว่าได้บัตรแล้ว' },
+  { ...t.vague, confirmed: false },
+  { ...t.clear, confirmed: true },
 ];
 ---
 <div class="game">
 <div class="pair">
-  {choices.map(({ title, reason, confirmed }) => (
+  {choices.map(({ title, reason, detail, hint, button, confirmed }) => (
       <figure>
         <figcaption class="note" tabindex="-1">{reason}</figcaption>
         <div class="receipt ss-stage">
           <div class="stage" aria-live="polite" aria-atomic="true">
-            <button class="close" aria-label="ปิด"><X aria-hidden="true"/></button>
+            <button class="close" aria-label={t.close}><X aria-hidden="true"/></button>
             <div data-view="start">
               <div class="check"><Check aria-hidden="true"/></div>
               <strong>{title}</strong>
-              <p>{confirmed ? 'เสาร์ 6 มี.ค. 2570 · 19.00 น.' : 'ขอบคุณสำหรับการทำรายการ'}</p>
-              <p class="hint">{confirmed ? 'บัตรถูกส่งไปที่อีเมล์ของคุณแล้ว' : 'หมายเลขรายการ CT–024'}</p>
-              <button class="ss-button" data-to={confirmed?'ticket':'home'}>{confirmed ? 'ดูบัตร CT–024' : 'ตกลง'}{confirmed && <ArrowRight aria-hidden="true"/>}</button>
+              <p>{detail}</p>
+              <p class="hint">{hint}</p>
+              <button class="ss-button" data-to={confirmed?'ticket':'home'}>{button}{confirmed && <ArrowRight aria-hidden="true"/>}</button>
             </div>
             <div data-view="home" hidden>
               <div class="check"><CalendarDays aria-hidden="true"/></div>
-              <strong>คอนเสิร์ตเดือนมีนาคม</strong>
-              <p>เลือกดูงานที่คุณสนใจ</p>
-              <p class="hint">กลับมาที่หน้าแรกแล้ว</p>
-              <button class="ss-button" data-to="ticket"><Ticket aria-hidden="true"/> บัตรของฉัน</button>
+              <strong>{t.homeTitle}</strong>
+              <p>{t.homeText}</p>
+              <p class="hint">{t.homeHint}</p>
+              <button class="ss-button" data-to="ticket"><Ticket aria-hidden="true"/> {t.tickets}</button>
             </div>
             <div data-view="ticket" hidden>
-              <div class="stub"><Ticket aria-hidden="true"/> บัตรของฉัน · 1 ใบ
+              <div class="stub"><Ticket aria-hidden="true"/> {t.ticketCount}
                 <strong>CT–024</strong>
-                เสาร์ 6 มี.ค. 2570 · 19.00 น.
+                {t.date}
               </div>
-              <p class="hint">บัตรจำลอง ใช้เข้างานไม่ได้</p>
-              <button class="ss-button" data-to="start"><RotateCcw aria-hidden="true"/> ลองอีกครั้ง</button>
+              <p class="hint">{t.sample}</p>
+              <button class="ss-button" data-to="start"><RotateCcw aria-hidden="true"/> {t.again}</button>
             </div>
           </div>
         </div>
-        <button class="vote" hidden aria-label={`มั่นใจแบบนี้มากกว่า จากข้อความ “${title}”`}>มั่นใจแบบนี้มากกว่า</button>
-        <span class="chosen" hidden>คุณเลือกแบบนี้</span>
+        <button class="vote" hidden aria-label={t.voteLabel(title)}>{t.vote}</button>
+        <span class="chosen" hidden>{t.chosen}</span>
       </figure>
   ))}
 </div>
-<button class="show-answer" hidden>ดูเฉลยเลย</button>
+<button class="show-answer" hidden>{t.show}</button>
 <div class="compare" tabindex="-1" role="region" aria-labelledby="answer">
-  <h3 id="answer">เห็นเครื่องหมายถูก แล้วได้บัตรหรือยัง?</h3>
-  <p>คำว่า <b>“ส่งข้อมูลเรียบร้อย”</b> บอกว่าระบบรับข้อมูลแล้ว แต่เรายังต้องเดาว่าได้บัตรไหม</p>
-  <p>คำว่า <b>“จองบัตรสำเร็จ 1 ใบ”</b> บอกว่าเราได้บัตรแล้ว แถมยัง <b>เปิดดูบัตรได้ทันที</b></p>
-  <p class="note takeaway">AI สร้างหน้าจอที่ดูสำเร็จได้ แต่เราเป็นคนบอก AI ว่าความสำเร็จของผู้ใช้คืออะไร</p>
-  <button class="replay" hidden><RotateCcw size={18} aria-hidden="true"/> ลองเล่นอีกครั้ง</button>
+  <h3 id="answer">{t.question}</h3>
+  <p set:html={t.vagueAnswer} />
+  <p set:html={t.clearAnswer} />
+  <p class="note takeaway">{t.takeaway}</p>
+  <button class="replay" hidden><RotateCcw size={18} aria-hidden="true"/> {t.replay}</button>
 </div>
 </div>
 <script>
@@ -151,7 +154,7 @@ const choices = [
   .compare{margin:clamp(32px,4vw,56px) auto 0;max-width:650px;scroll-margin:16px}
   .compare:focus-visible{outline:2px solid var(--sky);outline-offset:8px}
   .compare h3{margin-bottom:16px;text-wrap:balance}
-  .compare b{background:var(--honey-t);padding:0 3px;white-space:nowrap}
+  .compare :global(b){background:var(--honey-t);padding:0 3px;white-space:nowrap}
   .compare p+p:not(.takeaway){margin-top:8px}
   .takeaway{font-size:23px;line-height:1.45;text-wrap:balance;margin:clamp(24px,2.25vw,32px) auto 0}
   @media(max-width:740px){

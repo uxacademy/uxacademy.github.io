@@ -6,9 +6,9 @@
 
 ## สถานะ
 
-ขึ้นเว็บจริงแล้ว 31 ธันวาคม 2026 งานที่เหลืออยู่ใน issue ถ้าแก้ข้อความใน [src/pages/privacy.astro](../../src/pages/privacy.astro) หรือแถบใน [src/components/Analytics.astro](../../src/components/Analytics.astro) ให้ผู้รับผิดชอบ PDPA ตรวจก่อนเผยแพร่
+ขึ้นเว็บจริงแล้ว 31 ธันวาคม 2026 งานที่เหลืออยู่ใน issue ถ้าแก้ข้อความใน [src/i18n/privacy.ts](../../src/i18n/privacy.ts) หรือแถบใน [src/i18n/common.ts](../../src/i18n/common.ts) ให้แก้ทั้งสองภาษา และให้ผู้รับผิดชอบ PDPA ตรวจก่อนเผยแพร่
 
-ถ้าต้องปิด GA4 ให้ลบค่า `GA_ID` ใน [src/data/site.ts](../../src/data/site.ts) เปลี่ยนชื่อ `privacy.astro` เป็น `_privacy.astro` และเอา `/privacy/` ออกจาก `must`
+ถ้าต้องปิด GA4 ให้ลบค่า `GA_ID` ใน [src/data/site.ts](../../src/data/site.ts) เปลี่ยนชื่อ `privacy.astro` ทั้งใน `src/pages/` และ `src/pages/en/` เป็น `_privacy.astro` แล้วแก้ import ในไฟล์อังกฤษตาม จากนั้นเอา `/privacy/` ออกจาก `TRANSLATED` ใน `src/i18n/index.ts` และจาก `must` กับ `bilingual` ใน `scripts/check-dist.mjs` รวมถึง `/en/privacy/` ใน `must`
 
 ทดสอบกับรหัสจริงแล้ว 31 ธันวาคม 2026 โดยดักข้อมูลไว้ไม่ให้เข้าบัญชี `gtag/js` คู่กับ `gtag('config')` ในโค้ดนี้ส่งข้อมูลเหมือน snippet `gtm.js` ที่หน้า GA ให้มา จึงไม่ต้องวาง snippet นั้นเพิ่ม ถ้าวางจะนับก่อนได้รับความยินยอม
 

@@ -2,21 +2,27 @@
 import Base from '../layouts/Base.astro';
 import LineQr from '../components/LineQr.astro';
 import Inquiry from '../components/Inquiry.astro';
-import { workshops } from '../data/workshops';
+import { langOf } from '../i18n';
+import copy from '../i18n/workshop';
+import { workshopsIn } from '../data/workshops';
+const lang = langOf(Astro.currentLocale);
+const t = copy[lang];
+const workshops = workshopsIn(lang);
 ---
-<Base title="เวิร์กช็อป UX และ AI สำหรับคนทำงาน | UX Academy" description="อบรมแบบเจอกันในห้อง 3 เวิร์กช็อปที่กำลังจะเปิด ฝึกทดสอบต้นแบบที่ AI ช่วยร่าง ตรวจเหตุผลในคำตอบของ AI และสร้าง Web App ใช้ในองค์กร">
+<Base title={t.title} description={t.description}>
   <div class="wrap">
     <header class="page-head">
       <span class="eyebrow" lang="en">WORKSHOP</span>
-      <h1>อยากฝึกอะไรไปใช้กับงาน?</h1>
-      <p class="lead">เวิร์กช็อปของเราเป็นการอบรมแบบเจอกันในห้อง ลองเทียบโจทย์กับงานของคุณ <span class="keep">ทั้งสามเวิร์กช็อป</span>กำลังจะเปิด ยังไม่มีกำหนดวันเรียน สนใจเรื่องไหน สอบถามเราได้ทาง LINE หรืออีเมล</p>
-      <nav aria-label="เลือกเวิร์กช็อปตามโจทย์" class="chooser">
+      <h1>{t.heading}</h1>
+      <p class="lead" set:html={t.lead} />
+      {t.language && <p class="lead" set:html={t.language} />}
+      <nav aria-label={t.chooser} class="chooser">
         {workshops.map(w => <a href={'#'+w.id}>{w.task} ↓</a>)}
       </nav>
     </header>
     <ol class="cards">
       {workshops.map(w => {
-        const message = `สนใจเรียน ${w.name} อยากทราบรายละเอียดและวิธีสมัคร`;
+        const message = t.message(w.name);
         return (
           <li id={w.id} class={w.tint}>
             {w.oldAnchor && <span id={w.oldAnchor} class="old-anchor"></span>}
@@ -31,12 +37,12 @@ import { workshops } from '../data/workshops';
               <h3>{w.audience}</h3>
               <p>{w.outcome}</p>
             </div>
-            <div><h3>ตัวอย่างโจทย์ฝึก</h3><p>{w.exercise}</p></div>
-            <div><h3>ชิ้นงานที่ได้ลองทำ</h3><p>{w.artifact}</p></div>
+            <div><h3>{t.exercise}</h3><p>{w.exercise}</p></div>
+            <div><h3>{t.artifact}</h3><p>{w.artifact}</p></div>
             <div class="send">
-              <h3>ส่งข้อความประมาณนี้หาเราได้เลย</h3>
+              <h3>{t.send}</h3>
               <blockquote class="quote">“{message}”</blockquote>
-              <Inquiry title={w.name} subject={`สนใจเรียน ${w.name}`} message={message} />
+              <Inquiry title={w.name} subject={t.subject(w.name)} message={message} />
             </div>
           </li>
         );

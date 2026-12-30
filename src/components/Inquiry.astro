@@ -1,12 +1,15 @@
 ---
 import { Mail, MessageCircle } from '@lucide/astro';
+import { langOf } from '../i18n';
+import common from '../i18n/common';
 import { LINE_ID, LINE_URL, mailto } from '../data/site';
 interface Props { title: string; subject: string; message: string }
 const { title, subject, message } = Astro.props;
+const t = common[langOf(Astro.currentLocale)].inquiry;
 ---
 <div class="inquiry">
-  <a class="button" href={mailto(subject, [message])} aria-label={`ส่งอีเมลเรื่อง${title}`}><Mail aria-hidden="true" />ส่งอีเมล</a>
-  <a class="button secondary" href={LINE_URL} target="_blank" rel="noopener" aria-label={`เพิ่มเพื่อน LINE ${LINE_ID} เพื่อสอบถามเรื่อง${title} (เปิดในแท็บใหม่)`}><MessageCircle aria-hidden="true" />เพิ่มเพื่อน LINE</a>
+  <a class="button" href={mailto(subject, [message])} aria-label={t.emailLabel(title)}><Mail aria-hidden="true" />{t.email}</a>
+  <a class="button secondary" href={LINE_URL} target="_blank" rel="noopener" aria-label={t.lineLabel(LINE_ID, title)}><MessageCircle aria-hidden="true" />{t.line}</a>
 </div>
 <style>
   .inquiry{display:flex;flex-wrap:wrap;align-items:center;gap:10px}

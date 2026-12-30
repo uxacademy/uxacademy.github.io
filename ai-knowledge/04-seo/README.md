@@ -48,17 +48,9 @@ title เอาเรื่องที่คนค้นขึ้นก่อ�
 - [ ] แชร์ลิงก์ Home และ `/for/hrd/` ใน LINE และ Facebook ถ้ายังเห็นข้อมูลเก่า ล้างด้วย [Sharing Debugger](https://developers.facebook.com/tools/debug/)
 - [ ] เมื่อมีข้อมูลคำค้นใน Search Console แล้ว กลับมาทบทวน title
 
-## ตัวอย่างสำหรับ #4
+## ภาษาอังกฤษ
 
-ตัวอย่างใน head ของหน้าไทยเมื่อแปล Contact ครบแล้ว
-
-```html
-<link rel="canonical" href="https://uxacademy.in.th/contact/">
-<link rel="alternate" hreflang="th" href="https://uxacademy.in.th/contact/">
-<link rel="alternate" hreflang="en" href="https://uxacademy.in.th/en/contact/">
-```
-
-ฝั่งอังกฤษใช้ alternate ชุดเดียวกันและเปลี่ยน canonical เป็น /en/contact/ แบบ URL เต็ม อย่าสร้างตัวอย่างนี้ใน production ก่อนทั้งสอง URL ใช้ได้จริง
+ทำใน #4 แล้ว hreflang อยู่ใน sitemap ไม่ได้อยู่ใน `<head>` ดู [คู่มือ i18n](../03-i18n/README.md)
 
 ## แหล่งอ้างอิง
 

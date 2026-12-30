@@ -1,6 +1,6 @@
 # uxacademy.in.th (Astro)
 
-เว็บ UX Academy ภาษาไทย สร้างแบบ static ด้วย Astro + TypeScript
+เว็บ UX Academy ภาษาไทย และหน้าอังกฤษ 4 หน้าใน `/en/` สร้างแบบ static ด้วย Astro + TypeScript
 เว็บ Jekyll เดิมเก็บไว้ที่ branch `jekyll`
 
 [คู่มือสำหรับ AI](AGENTS.md) · [Design system](DESIGN.md) · [GitHub issues](ai-knowledge/README.md) · [คำศัพท์ UX Academy](GLOSSARY.md)
@@ -19,10 +19,11 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 
 | เรื่อง | ไฟล์ |
 | --- | --- |
-| การ์ดเวิร์กช็อป 3 รายการและภาพ Many Minds | `src/data/workshops.ts` และ `public/brand/courses/many/` |
+| การ์ดเวิร์กช็อป 3 รายการทั้งสองภาษาและภาพ Many Minds | `src/data/workshops.ts` และ `public/brand/courses/many/` |
 | บทความและภาพแรกจากฟีด Medium | `src/data/articles.ts` และ `public/images/medium/` |
+| ข้อความสองภาษาของ Home, Workshop, Contact, Privacy เมนู footer และแถบคุกกี้ | `src/i18n/*.ts` คำแปลในภาพบทเรียนอยู่ที่ `src/i18n/art.ts` วิธีเพิ่มหน้าอยู่ใน `ai-knowledge/03-i18n/README.md` |
 | LINE อีเมล เมนู ลิงก์ Medium | `src/data/site.ts` |
-| รหัส GA4 แถบขอความยินยอม และหน้าความเป็นส่วนตัว | `src/data/site.ts`, `src/components/Analytics.astro`, `src/pages/privacy.astro` รายละเอียดอยู่ใน `ai-knowledge/02-analytics/README.md` |
+| รหัส GA4 แถบขอความยินยอม และหน้าความเป็นส่วนตัว | `src/data/site.ts`, `src/components/Analytics.astro`, `src/i18n/privacy.ts` รายละเอียดอยู่ใน `ai-knowledge/02-analytics/README.md` |
 | ปุ่มติดต่อและข้อความตัวอย่าง | `src/components/Inquiry.astro`, `src/pages/contact.astro`, `src/pages/workshop.astro` |
 | ภาพเปิดเรื่องและภาพบทเรียน 10 ภาพ | `public/brand/lesson/` และ `src/components/LessonArt.astro` |
 | หน้าจอจองบัตรและเฉลย | `src/components/booking/Booking.astro` |

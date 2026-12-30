@@ -2,17 +2,24 @@
 import { ArrowUpRight } from '@lucide/astro';
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
+import { hasEnglish, inThai, langOf, localHref } from '../i18n';
+import common from '../i18n/common';
 import { NAV, FOR, GA_ID, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
 interface Props { title: string; description: string; noindex?: boolean; bare?: boolean; image?: string }
 const { title, description, noindex, bare, image = '/images/share/default.png' } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = common[lang];
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const thaiPath = lang === 'en' ? path.slice(3) : path; // หน้าเดียวกันสองภาษาต่างกันแค่ /en
+const isCurrent = (href: string) => (href === '/' ? thaiPath === '/' : thaiPath.startsWith(href));
+const other = hasEnglish(thaiPath) && (lang === 'en' ? { lang: 'th', href: thaiPath, label: 'ไทย' } : { lang: 'en', href: `/en${path}`, label: 'English' });
+const glyphs = lang === 'en' ? 'latin' : 'thai';
 // จุดกดไป Workshop วัดเฉพาะหน้าแรก (issue 3)
-const placement = (href: string, name: string) => (path === '/' && href === '/workshop/' ? name : undefined);
+const placement = (href: string, name: string) => (thaiPath === '/' && href === '/workshop/' ? name : undefined);
 const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
-<html lang="th">
+<html lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,13 +30,13 @@ const canonical = new URL(path, Astro.site);
   <link rel="icon" type="image/svg+xml" href="/brand/logos/symbol.svg">
   <link rel="alternate" type="application/rss+xml" title="UX Academy" href="/feed.xml">
   <link rel="sitemap" href="/sitemap-index.xml">
-  <link rel="preload" href="/fonts/sarabun-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/ibm-plex-sans-thai-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={`/fonts/sarabun-${glyphs}-400-normal.woff2`} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={`/fonts/ibm-plex-sans-thai-${glyphs}-700-normal.woff2`} as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
-  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale" content={t.ogLocale}>
   <meta property="og:site_name" content="UX Academy">
   <meta property="og:image" content={new URL(image, Astro.site)}>
   <meta property="og:image:width" content="1200">
@@ -37,14 +44,15 @@ const canonical = new URL(path, Astro.site);
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+  <a class="skip" href="#main">{t.skip}</a>
   {bare ? <slot /> : <>
   <header class="site-head">
     <div class="wrap">
-      <a class="logo" href="/" aria-label="UX Academy กลับหน้าแรก"><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
-      <nav aria-label="เมนูหลัก">
-        {NAV.map(n => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined} data-placement={placement(n.href, 'nav')}>{n.label}</a>)}
+      <a class="logo" href={localHref(lang, '/')} aria-label={t.home}><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
+      <nav aria-label={t.menu}>
+        {NAV.map(n => <a href={localHref(lang, n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined} data-placement={placement(n.href, 'nav')}>{n.label}{inThai(lang, n.href)}</a>)}
       </nav>
+      {other && <a class="lang" href={other.href} lang={other.lang} hreflang={other.lang}>{other.label}</a>}
     </div>
   </header>
   <main id="main"><slot /></main>
@@ -55,26 +63,33 @@ const canonical = new URL(path, Astro.site);
         <p class="motto" lang="en">Understand people.<br>Design better experiences.</p>
       </div>
       <div>
-        <b>ไปที่</b>
-        <ul>{NAV.map(n => <li><a href={n.href} data-placement={placement(n.href, 'footer')}>{n.label}</a></li>)}</ul>
+        <b>{t.explore}</b>
+        <ul>{NAV.map(n => <li><a href={localHref(lang, n.href)} data-placement={placement(n.href, 'footer')}>{n.label}{inThai(lang, n.href)}</a></li>)}</ul>
       </div>
       <div>
-        <b>สำหรับสายงาน</b>
-        <ul>{FOR.map(n => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <b>{t.fields}</b>
+        <ul>{FOR.map(n => <li><a href={n.href}>{n.label}{inThai(lang, n.href)}</a></li>)}</ul>
       </div>
       <div>
-        <b>ติดต่อและสื่อ</b>
+        <b>{t.media}</b>
         <ul>
           <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
           <li><a href={LINE_URL} target="_blank" rel="noopener">LINE {LINE_ID} <ArrowUpRight /></a></li>
-          <li><a href={MEDIUM} rel="noopener">บทความบน Medium <ArrowUpRight /></a></li>
-          <li><a href="/brand/">โลโก้และแบรนด์ สำหรับสื่อและผู้สนับสนุน</a></li>
+          <li><a href={MEDIUM} rel="noopener">{t.medium} <ArrowUpRight /></a></li>
+          <li><a href="/brand/">{t.brand}{inThai(lang, '/brand/')}</a></li>
         </ul>
       </div>
-      <p class="fine">© UX Academy{GA_ID && <> · <a href="/privacy/">ความเป็นส่วนตัว</a><button type="button" data-consent-open hidden>ตั้งค่าคุกกี้</button></>}</p>
+      <p class="fine">© UX Academy{GA_ID && <> · <a href={localHref(lang, '/privacy/')}>{t.privacy}</a><button type="button" data-consent-open hidden>{t.cookies}</button></>}</p>
     </div>
   </footer>
   {GA_ID && <Analytics />}
   </>}
+  <script>
+    // สลับภาษาแล้วยังอยู่ที่ # เดิม
+    const link = document.querySelector<HTMLAnchorElement>('.lang');
+    const keepHash = () => { if (link) link.hash = location.hash; };
+    keepHash();
+    addEventListener('hashchange', keepHash);
+  </script>
 </body>
 </html>

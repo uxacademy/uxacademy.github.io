@@ -1,21 +1,24 @@
 ---
 import LessonArt from './LessonArt.astro';
+import { langOf } from '../i18n';
+import home from '../i18n/home';
+const t = home[langOf(Astro.currentLocale)].tools;
 const tools = [
-  ['interview','User Interview','ผู้ใช้คิดอย่างไร เมื่อจองบัตร?', 'ถามถึงครั้งล่าสุด แล้วฟังว่าเขาเปิดหน้าไหนต่อ อะไรทำให้ตัดสินใจแบบนั้น'],
-  ['journey','Journey Map','ผู้ใช้สะดุดตอนไหน?', 'ไล่ตั้งแต่เลือกวันไปจนถึงเข้างาน ลองหาช่วงที่ผู้ใช้ต้องรอโดยไม่รู้ผล'],
-  ['ia','Information Architecture','จะเก็บบัตรไว้ที่ไหน?', 'ลองจัดเมนูให้เห็นว่าบัตรอยู่ใต้หัวข้อไหน แล้วถามว่าถ้าเป็นเขาจะไปหาที่ไหน'],
-  ['heuristics','Usability Heuristics','จอบอกสถานะชัดหรือยัง?', 'ลองตรวจทีละสถานะ ผู้ใช้แยกออกไหมว่าควรรอ เปิดบัตร หรือลองใหม่'],
-  ['prototype','Prototype','จัดลำดับหน้าจออย่างไร?', 'เชื่อมจอที่ร่างไว้ให้ลองกดจากหน้าจองไปถึงบัตรได้ ก่อนลงทุนสร้างระบบจริง'],
-  ['testing','Usability Testing','วันงาน เขาเปิดบัตรได้ไหม?', 'ให้โจทย์ว่า “คุณมาถึงหน้างานแล้ว ลองเปิดบัตรให้เจ้าหน้าที่ดู” สังเกตทางที่เขาเลือกโดยไม่ชี้เมนู'],
-];
+  ['interview', 'User Interview'],
+  ['journey', 'Journey Map'],
+  ['ia', 'Information Architecture'],
+  ['heuristics', 'Usability Heuristics'],
+  ['prototype', 'Prototype'],
+  ['testing', 'Usability Testing'],
+] as const;
 ---
 <section class="wrap tools">
-  <h3>คำถามแบบนี้ ใช้เครื่องมือไหนดี?</h3>
+  <h3>{t.title}</h3>
   <div class="explore">
-    {tools.map(([slug, name, question, explanation],i) => (
+    {tools.map(([slug, name],i) => (
       <details name="tools" open={i===0}>
-        <summary>{question}<small lang="en">{name}</small></summary>
-        <div class="answer"><LessonArt name={slug}/><p>{explanation}</p></div>
+        <summary>{t.items[slug][0]}<small lang="en">{name}</small></summary>
+        <div class="answer"><LessonArt name={slug}/><p>{t.items[slug][1]}</p></div>
       </details>
     ))}
   </div>
