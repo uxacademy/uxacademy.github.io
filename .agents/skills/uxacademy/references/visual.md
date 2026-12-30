@@ -22,6 +22,6 @@
 
 - public/brand/logos/wordmark.svg เป็นโลโก้หลักบนพื้นอ่อน ใช้ outline.svg เมื่อต้องการเส้นสีเดียว และ light.svg บนพื้นเข้ม ใช้ stacked.svg ในพื้นที่แนวตั้ง คงรูปทรงและสัดส่วน เว้นที่ว่างอย่างน้อยเท่าความสูงตัว U เป็นแนวทางทดลอง ห้ามยืด พิมพ์ชื่อทับ หรือให้เส้นตกแต่งพาดผ่าน
 - public/brand/tokens.css กำหนดสีและฟอนต์สำหรับแม่แบบ ส่วนหน้าเว็บใช้ค่าชุดเดียวกันใน src/styles/global.css ใช้กรมท่าบนกระดาษอุ่น สีทั้งสี่เป็นจุดเน้น หลีกเลี่ยงตัวอักษรสีอ่อนบนพื้นขาว ใส่คำหรือสัญลักษณ์กำกับสี ใช้ arrow.svg, ring.svg, underline.svg และ water.svg เป็นเส้นวาดตัวอย่าง
-- public/brand/cast/{coral,mint,sky,honey}-{think,build,listen,point,hello,idea,read,inspect,type,walk,love,yay}.svg และ public/brand/journey/{ชื่ออังกฤษตัวเล็ก}-{1 ถึง 8}.svg ใช้เป็นต้นแบบ จัดกลุ่มแยกเส้น สี และคำบรรยาย เพิ่มชื่อภาพและข้อความทดแทน
+- public/brand/cast/{coral,mint,sky,honey}-{think,build,listen,point,hello,idea,read,inspect,type,walk,love,yay}.svg (มี mint-ask.svg และ honey-ask.svg สำหรับตอนสงสัย) และ public/brand/story/{ชื่ออังกฤษตัวเล็ก}-{1 ถึง 8}.svg (ท่าทางตามนิสัยของแต่ละคน ส่วน public/brand/journey/ เป็นชุดเดิมที่แม่แบบยังใช้) ใช้เป็นต้นแบบ จัดกลุ่มแยกเส้น สี และคำบรรยาย เพิ่มชื่อภาพและข้อความทดแทน
 - public/brand/source/ เก็บภาพวาดต้นทาง ใช้เทียบเมื่อปรับตัวละครและลายเส้น
 - public/brand/templates มี social.html, slides.html และ executive.html แม่แบบการสื่อสาร คัดลอกก่อนแก้และตรวจเส้นทาง /brand/ เปิดผ่าน npm run dev

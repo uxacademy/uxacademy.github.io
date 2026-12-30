@@ -23,7 +23,7 @@ const people = [
 const sets = [
   { dir: 'cast', title: 'ตัวละคร 4 คน 12 ท่า', lead: 'แต่ละคนเปลี่ยนอาชีพตามเรื่องได้ แต่นิสัยคงเดิม เลือกคนที่นิสัยตรงกับเรื่องที่จะเล่า',
     items: [['think', 'คิด'], ['build', 'ลงมือทำ'], ['listen', 'ฟัง'], ['point', 'ชี้'], ['hello', 'ทักทาย'], ['idea', 'มีไอเดีย'], ['read', 'อ่าน'], ['inspect', 'ตรวจดู'], ['type', 'พิมพ์'], ['walk', 'เดิน'], ['love', 'ชอบ'], ['yay', 'ดีใจ']] },
-  { dir: 'journey', title: 'ภาพเล่าเรื่อง 8 ฉาก', lead: 'เรื่องสมมติของคนที่ลองใช้แอปช่วยจัดเวลานอน ใช้ทั้งเรื่องหรือหยิบบางฉากก็ได้',
+  { dir: 'story', title: 'ภาพเล่าเรื่อง 8 ฉาก', lead: 'เรื่องสมมติของคนที่ลองใช้แอปช่วยจัดเวลานอน แต่ละคนทำตามนิสัยของตัวเอง ใช้ทั้งเรื่องหรือหยิบบางฉากก็ได้',
     items: ['ง่วงจัง', 'หาตัวช่วย', 'เพื่อนแนะนำแอป', 'ลองเปิดแอป', 'ตั้งเวลาเข้านอน', 'วางแผนพรุ่งนี้', 'หลับสบาย', 'ตื่นมาสดใส'].map((n, i) => [`${i + 1}`, n]) },
 ];
 const sources = [
@@ -52,7 +52,7 @@ const visuals = [
   { name: 'ตัวละครทำให้ดู', when: 'เมื่อเล่าพฤติกรรมของคน', how: 'ใช้หนึ่งหรือสองคนในเรื่องสั้น ให้ท่าทางเล่าแทนคำบรรยาย', img: [['/brand/lesson/interview.svg', 'Coral ถามว่าจองเสร็จแล้วทำอะไรต่อ Sky ตอบว่าแคปจอไว้แล้วทักถามเพจ']] },
   { name: 'ลำดับและความสัมพันธ์', when: 'เมื่อมีหลายอย่างเชื่อมกัน', how: 'ใช้เส้น กลุ่ม หรือลูกศร แล้วลงสีเฉพาะเส้นทางที่อยากให้มอง', img: [['/brand/lesson/ia.svg', 'แผนผังหน้าเว็บที่เน้นทางไปบัตรของฉัน'], ['/brand/lesson/journey.svg', 'เส้นอารมณ์ตั้งแต่เลือกวันจนเข้างาน ต่ำสุดตอนรอผล']] },
   { name: 'หน้าจอ', when: 'เมื่อพูดถึงแอปหรือเว็บ', how: 'ใช้จอจริงที่มีสิทธิ์ใช้และปิดข้อมูลส่วนตัว ถ้าเป็นจอจำลองอย่างในภาพนี้ให้เขียนบอก', img: [['/brand/lesson/prototype.svg', 'จอจำลองสามจอ จองบัตร จองสำเร็จ และบัตร']] },
-  { name: 'เล่าทีละภาพ', when: 'เมื่อทำคารูเซลหรือสไลด์', how: 'หนึ่งภาพต่อหนึ่งจังหวะ เว้นให้คนตอบในใจก่อนเปิดภาพถัดไป', img: [1, 2, 3, 4].map(n => [`/brand/journey/sky-${n}.svg`, `Sky ฉากที่ ${n} ${sets[1].items[n - 1][1]}`]) },
+  { name: 'เล่าทีละภาพ', when: 'เมื่อทำคารูเซลหรือสไลด์', how: 'หนึ่งภาพต่อหนึ่งจังหวะ เว้นให้คนตอบในใจก่อนเปิดภาพถัดไป', img: [1, 2, 3, 4].map(n => [`/brand/story/sky-${n}.svg`, `Sky ฉากที่ ${n} ${sets[1].items[n - 1][1]}`]) },
 ];
 
 const strategyParts = page === 'strategy'
@@ -132,7 +132,7 @@ const review = reviewDoc.rawContent();
     <section>
       <h2>ใช้ภาพมากน้อยแค่ไหน</h2>
       <div class="two">
-        <figure><img src="/brand/journey/mint-3.svg" alt="Mint เดินดูมือถือ"><figcaption><b>Social และสไลด์</b>ให้ท่าทางนำเรื่องได้เต็มที่</figcaption></figure>
+        <figure><img src="/brand/story/mint-3.svg" alt="Mint ก้าวเดินพร้อมชูมือถือที่เปิดแอป"><figcaption><b>Social และสไลด์</b>ให้ท่าทางนำเรื่องได้เต็มที่</figcaption></figure>
         <figure><img src="/brand/lesson/heuristics.svg" alt="แผนภาพสถานะการจองสามแบบ"><figcaption><b>เว็บไซต์และเอกสารผู้บริหาร</b>ใช้ภาพน้อยลง แต่คงลายเส้นเดิม</figcaption></figure>
       </div>
     </section>
@@ -237,7 +237,7 @@ const review = reviewDoc.rawContent();
   .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .sources img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);margin-bottom:6px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-  .grid.journey{grid-template-columns:repeat(4,1fr)}
+  .grid.story{grid-template-columns:repeat(4,1fr)}
   .grid a{display:block;text-align:center;padding:8px;border-radius:12px}
   .grid a:hover{background:#fff}
   .grid img{width:100%}
@@ -289,7 +289,7 @@ const review = reviewDoc.rawContent();
     .fonts,.motto,.visual,.two,.fix{grid-template-columns:minmax(0,1fr)}
     .visual,.fix{gap:12px}
     .fix{margin-top:24px}
-    .sources,.grid.journey,.colors{grid-template-columns:1fr 1fr}
+    .sources,.grid.story,.colors{grid-template-columns:1fr 1fr}
     .bars li{grid-template-columns:130px 1fr 44px;font-size:15px}
   }
 </style>
