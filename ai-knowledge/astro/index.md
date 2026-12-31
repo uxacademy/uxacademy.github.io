@@ -9,10 +9,10 @@
 | งาน | เอกสาร Astro | ของจริงในเว็บ |
 | --- | --- | --- |
 | เพิ่มหน้า | [astro-pages.mdx](astro-pages.mdx) | `src/pages/workshop.astro` |
-| URL ที่สร้างจากข้อมูล หรือแบ่งหน้า | [routing.mdx](routing.mdx) | `src/pages/[...path].astro`, `src/data/legacy.ts` |
+| URL ที่สร้างจากข้อมูล | [routing.mdx](routing.mdx) | `src/pages/[...path].astro`, `src/data/legacy.ts` |
 | โครงหน้า `<head>` เมนู และ footer | [layouts.mdx](layouts.mdx) | `src/layouts/Base.astro` |
 | component, props และ slot | [astro-components.mdx](astro-components.mdx) | `src/components/SectionHead.astro` |
-| `client:*`, `set:html`, `is:inline`, `define:vars` | [directives-reference.mdx](directives-reference.mdx) | `src/components/LangBar.astro` |
+| `client:*`, `set:html`, `is:inline`, `define:vars` | [directives-reference.mdx](directives-reference.mdx) | `client:only` ใน `src/pages/for/hrd.astro`, `set:html` ใน `src/components/Analytics.astro`, อีกสองตัวใน `src/components/LangBar.astro` |
 | บทความเก่า | [content-collections.mdx](content-collections.mdx) | `src/content.config.ts`, `src/content/posts/` |
 | CSS เฉพาะหน้าและ CSS กลาง | [styling.mdx](styling.mdx) | `src/styles/global.css` ค่าที่ใช้ได้อยู่ใน [DESIGN.md](../../DESIGN.md) |
 | สคริปต์ในเบราว์เซอร์ | [client-side-scripts.mdx](client-side-scripts.mdx) | `src/components/Analytics.astro` |

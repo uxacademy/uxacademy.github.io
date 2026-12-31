@@ -19,11 +19,13 @@
 | คิดโฆษณา | [ads-thinking.md](landing-pages/ads-thinking.md) |
 | เข้าใจคนแต่ละอาชีพ (เป็นสมมติฐาน) | [HRD](landing-pages/hrd-context.md) · [ขายและการตลาด](landing-pages/sales-marketing-context.md) · [จัดซื้อ](landing-pages/procurement-context.md) |
 | แก้เกมจองบัตรหรือจอสาธิต | [booking/REHEARSAL.md](../src/components/booking/REHEARSAL.md) · [stageshow/REHEARSAL.md](../src/stageshow/REHEARSAL.md) |
+| วาดภาพประกอบหน้าแรก | [home-illustration-prompt.md](../docs/home-illustration-prompt.md) |
+| ดูแบบร่างภาพของ Anyone Can Build | [docs/anyone-can-build/](../docs/anyone-can-build/) |
 | ดูภาพและผลรีวิวเดิม | [docs/review/README.md](../docs/review/README.md) |
 
 ## รับ issue ต่อ
 
-อ่านทั้งเนื้อหาและความคิดเห็น เช่น `gh issue view 6` แล้ว `gh issue view 6 --comments` ข้อตกลงใน issue ที่ยังเปิดอยู่มาก่อนเอกสารในโฟลเดอร์นี้ ตรวจข้อเท็จจริงกับโค้ดล่าสุดก่อนลงมือ และบันทึกวิธีดูแลกับเหตุผลที่ยังใช้อยู่ลงที่นี่ก่อนปิดงาน
+อ่านทั้งเนื้อหาและความคิดเห็น เช่น `gh issue view 6` แล้ว `gh issue view 6 --comments` ข้อตกลงใน issue ที่ยังเปิดอยู่มาก่อนเอกสารในโฟลเดอร์นี้ ตรวจข้อเท็จจริงกับโค้ดล่าสุดก่อนลงมือ ถ้าขอบเขตยังไม่ชัด ใช้ [grill-with-docs](../.agents/skills/grill-with-docs/SKILL.md) แล้วให้ผู้ใช้ยืนยันขอบเขต สิ่งที่ไม่ทำ และเกณฑ์ผ่านก่อน เขียน [ADR](../.agents/skills/domain-modeling/ADR-FORMAT.md) เฉพาะเมื่อช่วยให้เข้าใจเร็วขึ้นและไม่ซ้ำกับเอกสารหัวข้อนั้น สุดท้ายบันทึกวิธีดูแลกับเหตุผลที่ยังใช้อยู่ลงที่นี่ก่อนปิดงาน
 
 ## เอกสารที่คัดลอกมา
 

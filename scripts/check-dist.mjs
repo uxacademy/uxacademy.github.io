@@ -45,14 +45,14 @@ for (const home of ['dist/index.html', 'dist/en/index.html']) {
   const ld = JSON.parse(readFileSync(home, 'utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
   assert.deepEqual(ld?.['@graph'].map(x => x['@type']), ['Organization', 'WebSite'], `${home}: structured data ต้องมีเฉพาะ Organization และ WebSite`);
 }
-// จุดกดไป Workshop บนหน้าแรก ชื่อต้องคงเดิม ไม่งั้นรายงาน GA4 จะขาดช่วง (issue 3)
+// จุดกดไป Workshop บนหน้าแรก ชื่อต้องคงเดิม ไม่งั้นรายงาน GA4 จะขาดช่วง (ai-knowledge/analytics.md)
 const placements = p => [...readFileSync(p, 'utf8').matchAll(/<a\b[^>]*data-placement="[^>]*>/g)].map(([a]) => ['data-placement', 'href', 'data-workshop-id'].map(k => a.match(new RegExp(`\\s${k}="([^"]*)"`))?.[1] ?? '').join(' ').trim());
 const homePlacements = [
   'nav /workshop/', 'hero /workshop/', 'process /workshop/', 'universe /workshop/', 'anyone /workshop/#anyone-can-build anyone-can-build',
   'list /workshop/#building-products-with-ai building-products-with-ai', 'list /workshop/#thinking-with-ai thinking-with-ai', 'list /workshop/#anyone-can-build anyone-can-build',
   'compare /workshop/', 'footer /workshop/',
 ];
-assert.deepEqual(placements('dist/index.html'), homePlacements, 'Home: จุดกดไป Workshop ไม่ตรงกับ issue 3');
+assert.deepEqual(placements('dist/index.html'), homePlacements, 'Home: จุดกดไป Workshop ไม่ตรงกับ ai-knowledge/analytics.md');
 assert.deepEqual(placements('dist/en/index.html'), homePlacements.map(x => x.replace(' /workshop/', ' /en/workshop/')), 'Home อังกฤษ: จุดกดไป Workshop ต้องเหมือนหน้าไทย');
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
