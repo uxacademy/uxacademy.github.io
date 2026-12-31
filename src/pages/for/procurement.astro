@@ -37,7 +37,7 @@ const middle = [
       <li class="panel w7" style="--bg:var(--mint-t)"><p class="cap">ได้แอปที่ค้นจากของที่อยากได้</p><div class="row"><AppWindow name="ขอราคา" search="โน้ตบุ๊ก" items={['ร้าน Sky', 'ร้านข้างออฟฟิศ', 'ร้านออนไลน์']} action="ขอราคาทุกเจ้า" result="ส่งอีเมลครบแล้ว" /><div><Say>เจอครบเลย!</Say><img src="/brand/cast/coral-love.svg" width="340" height="350" alt=""></div></div></li>
       <li class="panel w5" style="--bg:var(--honey-t)"><p class="cap">ให้ Honey หัวหน้าทีม ลองใช้ด้วย</p><Say>ไม่ต้องจำแล้ว!</Say><img src="/brand/cast/honey-type.svg" width="340" height="350" alt=""></li>
       <li class="panel w8" style="--bg:var(--sky-t)"><p class="cap">ขอราคาครบทุกเจ้า ไม่ต้องไล่ส่งอีเมลเอง</p><div class="cheer">{['mint', 'coral', 'honey'].map(c => <img src={`/brand/cast/${c}-yay.svg`} width="340" height="350" alt="">)}</div></li>
-      <li class="panel w4 blank" style="--bg:#fff"><p class="note">ช่องนี้เว้นไว้<br>ให้แอปของคุณ</p><a class="button" href={canBuild}>มาลองสร้างด้วยกัน <ArrowRight /></a></li>
+      <li class="panel w4 blank" style="--bg:var(--surface-raised)"><p class="note">ช่องนี้เว้นไว้<br>ให้แอปของคุณ</p><a class="button" href={canBuild}>มาลองสร้างด้วยกัน <ArrowRight /></a></li>
     </ol>
   </section>
   <Ending
@@ -52,11 +52,11 @@ const middle = [
 </Base>
 <style>
   header{padding:clamp(48px,6vw,88px) 0 28px}
-  header h2{font-size:clamp(30px,3.7vw,52px);text-wrap:balance}
-  header .note{font-size:clamp(21px,2.2vw,30px);margin-top:8px}
+  header h2{text-wrap:balance}
+  header .note{font-size:var(--text-title-s);margin-top:8px}
   .page{list-style:none;padding:0;margin:0 0 clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-  .panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;overflow:hidden;background:var(--bg);border:5px solid var(--ink);border-radius:6px;padding:0 14px 14px;min-height:360px;font-size:21px}
-  .cap{align-self:start;margin:0 auto auto -14px;background:#fff;border:solid var(--ink);border-width:0 4px 4px 0;padding:6px 14px;font-weight:600;font-size:17px;line-height:1.5}
+  .panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;overflow:hidden;background:var(--bg);border:5px solid var(--outline);border-radius:6px;padding:0 14px 14px;min-height:360px;font-size:var(--text-lead)}
+  .cap{align-self:start;margin:0 auto auto -14px;background:var(--surface-raised);border:solid var(--outline);border-width:0 4px 4px 0;padding:6px 14px;font-weight:600;font-size:var(--text-small);line-height:1.5}
   .w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}.w7{grid-column:span 7}.w8{grid-column:span 8}
   .panel :global(.say){margin-top:14px}
   .panel img{width:min(100%,235px);margin:6px auto -26px}
@@ -66,16 +66,15 @@ const middle = [
   .cheer{display:flex;justify-content:center;width:100%}
   .cheer img{width:33%;min-width:0;margin-inline:0}
   .blank{justify-content:center;gap:20px;text-align:center;border-style:dashed}
-  .blank .note{font-size:30px;line-height:1.4}
-  .blank .button{font-size:17px}
+  .blank .note{font-size:var(--text-title-s);line-height:1.4}
   @media(max-width:960px){.w3{grid-column:span 6}.w4,.w5,.w7,.w8{grid-column:1/-1}}
   @media(max-width:760px){header{text-align:center}}
   @media(max-width:540px){
     .page{gap:10px}
-    .panel{min-height:300px;padding-inline:8px;font-size:17px}
+    .panel{min-height:300px;padding-inline:8px;font-size:var(--text-small)}
     .panel :global(.say){padding:7px 12px;border-radius:20px}
     .panel:has(.cheer){min-height:210px}
-    .cap{margin-left:-8px;font-size:15px;padding:5px 9px}
+    .cap{margin-left:-8px;font-size:var(--text-label);padding:5px 9px}
     .row{gap:8px}
   }
 </style>

@@ -178,24 +178,11 @@ for (const p of walk('public/brand').filter(p => p.endsWith('.html'))) {
 }
 
 // ห้ามเขียนรหัสสีหรือขนาดตัวอักษรเองในหน้าเว็บ อนุญาต em, % และ cqi ที่อิงข้อความหรือภาพรอบตัว
-const own = ['src/components/booking/', 'src/stageshow/', 'src/pages/admin/ads.astro', 'src/pages/404.astro']; // จอสาธิต โฆษณาจำลอง และฉากภาพวาด ไม่อยู่ใน design system
+const own = ['src/components/booking/', 'src/stageshow/', 'src/pages/admin/ads.astro']; // จอสาธิตและโฆษณาจำลอง ไม่อยู่ใน design system
 // หน้าที่ยังไม่ย้าย ลบชื่อออกเมื่อย้ายแล้ว ห้ามเพิ่ม
 const notYet = [
-  'src/components/Archive.astro',
   'src/components/admin/Gate.astro',
-  'src/components/landing/AppWindow.astro',
-  'src/components/landing/Ending.astro',
-  'src/components/landing/Opening.astro',
-  'src/components/landing/Say.astro',
-  'src/components/landing/Scraps.astro',
-  'src/pages/[...path].astro',
   'src/pages/admin/brand/[...page].astro',
-  'src/pages/blog/index.astro',
-  'src/pages/brand.astro',
-  'src/pages/contact.astro',
-  'src/pages/for/hrd.astro',
-  'src/pages/for/procurement.astro',
-  'src/pages/for/sales-marketing.astro',
 ];
 const raw = s => {
   const code = s.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

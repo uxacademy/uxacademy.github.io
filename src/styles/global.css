@@ -155,6 +155,8 @@ p{margin:0}
 .tone-mint{background:var(--mint-t)}
 .tone-sky{background:var(--sky-t)}
 .tone-honey{background:var(--honey-t)}
+/* จอสาธิตคงสว่างทั้งสองธีม */
+.light{color-scheme:light;background:var(--surface-raised);color:var(--text)}
 /* พื้นกรมท่าทั้งสองธีม ต้องตั้ง color ซ้ำ เพราะสีที่สืบทอดมาถูกคำนวณเป็นค่าสว่างไปแล้ว */
 .dark{color-scheme:dark;background:var(--navy);color:var(--text)}
 .card-grid{list-style:none;padding:0;margin:var(--space-l) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}

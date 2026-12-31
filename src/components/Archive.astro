@@ -17,7 +17,7 @@ const items = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   .archive li{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
   .archive a{font-weight:600;text-decoration:none}
   .archive a:hover{text-decoration:underline}
-  .archive time{font-size:15px;color:var(--ink);white-space:nowrap}
+  .archive time{font-size:var(--text-small);white-space:nowrap}
   .pager{margin-top:20px;font-weight:600}
   @media(max-width:640px){.archive li{flex-direction:column;gap:4px}}
 </style>

@@ -11,7 +11,7 @@ interface Beat { bg: string; cast: string[]; say?: string[]; scraps?: string[]; 
 // คำสัญญาชุดเดียวกับใน Ad ที่พามาลงหน้านี้
 const promises = ['เป็นของเราเอง', 'แก้ได้ตลอด', 'ไม่ต้องรอใคร', 'ใช้ได้ทันที'];
 const beats: Beat[] = [
-  { bg: 'paper', cast: ['coral-hello'], head: 'นี่คือ Coral', text: 'ทำงาน HRD คอยต้อนรับพนักงานใหม่ทุกเดือน' },
+  { bg: 'surface', cast: ['coral-hello'], head: 'นี่คือ Coral', text: 'ทำงาน HRD คอยต้อนรับพนักงานใหม่ทุกเดือน' },
   { bg: 'sky-t', cast: ['sky-think'], say: ['จอดรถได้ที่ไหน?', 'มีรถรับส่งไหม?', 'เบิกค่าเดินทางยังไง?'], head: 'ถามเรื่องการเดินทาง', text: 'วันแรกยังไม่รู้ด้วยซ้ำ ว่าต้องเข้าตึกทางไหน' },
   { bg: 'honey-t', cast: ['honey-ask'], say: ['ค่ารักษาพยาบาลเบิกยังไง?', 'ประกันเริ่มใช้ได้เมื่อไร?'], head: 'ถามเรื่องค่ารักษาพยาบาล', text: 'สวัสดิการมีครบ แต่ไม่รู้ว่าต้องเริ่มที่ใคร' },
   { bg: 'mint-t', cast: ['mint-ask'], say: ['ลาพักร้อนได้กี่วัน?', 'ขอคอมที่ไหน?', 'บัตรพนักงานได้วันไหน?'], head: 'ถามเรื่องวันลาและอุปกรณ์', text: 'เรื่องเล็กๆ ที่ทุกคนต้องถามสักครั้ง' },
@@ -76,10 +76,10 @@ const beats: Beat[] = [
   beats.forEach(b => io.observe(b));
 </script>
 <style>
-  .beat h2{font-size:clamp(26px,2.8vw,40px);text-wrap:balance}
-  .scrolly{display:grid;grid-template-columns:1.15fr 1fr;background:var(--paper);transition:background .5s}
+  .beat h2{font-size:var(--text-title-m);text-wrap:balance}
+  .scrolly{display:grid;grid-template-columns:1.15fr 1fr;background:var(--surface);transition:background .5s}
   .stage{position:sticky;top:var(--head);height:calc(100vh - var(--head));height:calc(100svh - var(--head));overflow:hidden;background:inherit}
-  .layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;visibility:hidden;opacity:0;font-size:clamp(19px,2vw,28px)}
+  .layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;visibility:hidden;opacity:0;font-size:var(--text-title-s)}
   .layer.on{visibility:visible;opacity:1}
   .says{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 12px;margin-bottom:10px}
   .row{display:flex;align-items:center;justify-content:center;width:100%}
@@ -87,7 +87,7 @@ const beats: Beat[] = [
   /* บนเวทีใหญ่ ขยายของประกอบฉากให้สมกับตัวละคร */
   .row :global(.app),.row :global(.scraps){zoom:1.35}
   .beat{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:0 10%}
-  .beat .note{font-size:clamp(22px,2.1vw,30px);line-height:1.5;margin-top:12px;text-wrap:balance}
+  .beat .note{font-size:var(--text-title-s);line-height:1.5;margin-top:12px;text-wrap:balance}
   /* ฉากแรกและฉากสุดท้ายสูงเท่าเวที ข้อความจึงอยู่กลางระดับเดียวกับรูปตอนเวทีเริ่มและเลิกค้าง */
   @media(min-width:761px){.beat:first-child,.beat:last-child{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head))}}
   @media(prefers-reduced-motion:no-preference){
@@ -99,11 +99,11 @@ const beats: Beat[] = [
     .scrolly{display:block}
     /* มือถือ: รูปยืนชิดขอบล่างของเวที ประโยคอยู่ใต้รูปพอดี แล้วจางหายเมื่อเลื่อนขึ้นไปใต้เวที ไม่ถูกตัดคม */
     .stage{height:52vh;height:52svh;z-index:1;overflow:visible}
-    .stage::after{content:'';position:absolute;inset:100% 0 auto;height:44px;background:inherit;mask-image:linear-gradient(#000,#0000);pointer-events:none}
+    .stage::after{content:'';position:absolute;inset:100% 0 auto;height:44px;background:inherit;mask-image:linear-gradient(black,transparent);pointer-events:none}
     .beat{min-height:50vh;justify-content:flex-start;padding:28px 6% 0;text-align:center}
     .beat:last-child{min-height:30vh}
     .says{gap:14px 6px}
-    .layer{padding:12px 12px 4px;font-size:17px;justify-content:flex-end}
+    .layer{padding:12px 12px 4px;font-size:var(--text-small);justify-content:flex-end}
     .layer :global(.say){padding:6px 12px}
     .row img{max-width:210px}
     .row :global(.app),.row :global(.scraps){zoom:1}
