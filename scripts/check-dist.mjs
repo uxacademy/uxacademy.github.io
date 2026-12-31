@@ -79,7 +79,7 @@ for (const u of bilingual) {
     const links = [...html.matchAll(/<a\b[^>]*data-language="[^>]*>/g)].map(([a]) => ['hreflang', 'data-language', 'href'].map(k => a.match(new RegExp(`\\s${k}="([^"]*)"`))?.[1]).join(' '));
     assert.deepEqual(links.sort(), [`en en /en${u}`, `en en /en${u}`, `th th ${u}`, `th th ${u}`], `${u} (${lang}): ลิงก์ภาษาในแถบและ footer ไม่ชี้หน้าคู่กัน`);
   }
-  const enOnly = en.replace(/<section class="ask-lang"[\s\S]*?<\/section>|<div class="langs"[\s\S]*?<\/div>/g, '');
+  const enOnly = en.replace(/<section class="ask-lang dark"[\s\S]*?<\/section>|<div class="langs"[\s\S]*?<\/div>/g, '');
   const left = enOnly.replace(/href="mailto:[^"]*"/g, decodeURIComponent).match(/.{0,30}[ก-๙]+/g);
   assert.equal(left, null, `/en${u}: ยังมีข้อความไทย ${left}`);
   assert.deepEqual(ids(en), ids(th), `${u}: id ต้องตรงกัน ไม่งั้นสลับภาษาแล้ว # หลุด`);

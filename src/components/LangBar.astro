@@ -5,7 +5,7 @@ interface Props { page: string; hrefs: { th: string; en: string } }
 const { page, hrefs } = Astro.props;
 const other = page === 'th' ? 'en' : 'th';
 ---
-<section class="ask-lang" aria-label="ภาษา / Language" data-nosnippet>
+<section class="ask-lang dark" aria-label="ภาษา / Language" data-nosnippet>
   <div class="wrap">
     <p><span lang="th">อยากอ่านเว็บนี้เป็นภาษาอะไร</span><span lang="en">Which language would you like to read in?</span></p>
     <div class="choices">
@@ -50,7 +50,7 @@ const other = page === 'th' ? 'en' : 'th';
 </script>
 
 <style>
-  .ask-lang{display:none;background:var(--surface-quiet);padding:10px 0;font-size:var(--text-small);line-height:1.5}
+  .ask-lang{display:none;padding:10px 0;font-size:var(--text-small);line-height:1.5}
   :global(html[data-ask-lang]) .ask-lang{display:block}
   .ask-lang .wrap{display:flex;align-items:center;gap:8px 16px}
   .ask-lang p{margin-right:auto}
