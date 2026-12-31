@@ -3,7 +3,7 @@ export const LINE_ID = '@uxacademy';
 export const LINE_URL = `https://line.me/R/ti/p/${encodeURIComponent(LINE_ID)}`;
 export const MEDIUM = 'https://medium.com/ux-academy-th';
 
-export const GA_ID: string = 'G-0X33YLFL27'; // ปล่อยว่างเพื่อปิด GA4 วิธีปิดอยู่ใน ai-knowledge/02-analytics/README.md
+export const GA_ID: string = 'G-0X33YLFL27'; // ปล่อยว่างเพื่อปิด GA4 วิธีปิดอยู่ใน ai-knowledge/analytics.md
 // ผู้ควบคุมข้อมูลใน /privacy/ ยืนยันโดย Apirak 31 ธ.ค. 2569
 export const CONTROLLER = {
   th: {

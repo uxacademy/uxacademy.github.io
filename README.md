@@ -3,7 +3,7 @@
 เว็บ UX Academy ภาษาไทย และหน้าอังกฤษ 4 หน้าใน `/en/` สร้างแบบ static ด้วย Astro + TypeScript
 เว็บ Jekyll เดิมเก็บไว้ที่ branch `jekyll`
 
-[คู่มือสำหรับ AI](AGENTS.md) · [Design system](DESIGN.md) · [GitHub issues](ai-knowledge/README.md) · [คำศัพท์ UX Academy](GLOSSARY.md)
+[คู่มือสำหรับ AI](AGENTS.md) · [Design system](DESIGN.md) · [คลังความรู้](ai-knowledge/index.md) · [คำศัพท์ UX Academy](GLOSSARY.md)
 
 ## เปิดดูในเครื่อง
 
@@ -21,15 +21,15 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 | --- | --- |
 | การ์ดเวิร์กช็อป 3 รายการทั้งสองภาษาและภาพ Many Minds | `src/data/workshops.ts` และ `public/brand/courses/many/` |
 | บทความและภาพแรกจากฟีด Medium | `src/data/articles.ts` และ `public/images/medium/` |
-| ข้อความสองภาษาของ Home, Workshop, Contact, Privacy เมนู footer และแถบคุกกี้ | `src/i18n/*.ts` คำแปลในภาพบทเรียนอยู่ที่ `src/i18n/art.ts` วิธีเพิ่มหน้าอยู่ใน `ai-knowledge/03-i18n/README.md` |
+| ข้อความสองภาษาของ Home, Workshop, Contact, Privacy เมนู footer และแถบคุกกี้ | `src/i18n/*.ts` คำแปลในภาพบทเรียนอยู่ที่ `src/i18n/art.ts` วิธีเพิ่มหน้าอยู่ใน `ai-knowledge/i18n.md` |
 | LINE อีเมล เมนู ลิงก์ Medium | `src/data/site.ts` |
-| รหัส GA4 แถบขอความยินยอม และหน้าความเป็นส่วนตัว | `src/data/site.ts`, `src/components/Analytics.astro`, `src/i18n/privacy.ts` รายละเอียดอยู่ใน `ai-knowledge/02-analytics/README.md` |
+| รหัส GA4 แถบขอความยินยอม และหน้าความเป็นส่วนตัว | `src/data/site.ts`, `src/components/Analytics.astro`, `src/i18n/privacy.ts` รายละเอียดอยู่ใน `ai-knowledge/analytics.md` |
 | ปุ่มติดต่อและข้อความตัวอย่าง | `src/components/Inquiry.astro`, `src/pages/contact.astro`, `src/pages/workshop.astro` |
 | ภาพเปิดเรื่องและภาพบทเรียน 10 ภาพ | `public/brand/lesson/` และ `src/components/LessonArt.astro` |
 | หน้าจอจองบัตรและเฉลย | `src/components/booking/Booking.astro` |
 | แผนภาพศัพท์และตัวอย่างเครื่องมือ | `src/pages/index.astro` และ `src/components/Toolbox.astro` |
 | บทความเดิมปี 2557–2558 | `src/content/posts/*.md` |
-| ภาพตอนแชร์ลิงก์ | `docs/share/index.html` และ `public/images/share/` วิธีสร้างอยู่ใน `ai-knowledge/04-seo/README.md` |
+| ภาพตอนแชร์ลิงก์ | `docs/share/index.html` และ `public/images/share/` วิธีสร้างอยู่ใน `ai-knowledge/seo.md` |
 | สี ฟอนต์ ส่วนประกอบกลาง | `src/styles/global.css` วิธีใช้อยู่ใน `DESIGN.md` ดูของจริงที่ `/admin/design/` |
 | โลโก้ ตัวละคร ภาพเล่าเรื่อง แม่แบบ ภาพต้นทาง ฟอนต์ | `public/brand/`, `public/fonts/` |
 | กฎแบรนด์ น้ำเสียง Social และการตรวจงาน ที่แสดงใน `/admin/brand/` | `.agents/skills/uxacademy/references/*.md` |

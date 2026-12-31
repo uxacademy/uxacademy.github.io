@@ -8,7 +8,8 @@
 - เขียนข้อความ: [voice.md](.agents/skills/uxacademy/references/voice.md)
 - ใช้โลโก้ ตัวละคร หรือวาดภาพ: [visual.md](.agents/skills/uxacademy/references/visual.md)
 - ใช้คำว่าเวิร์กช็อป รอบเรียน หรือการจอง: [GLOSSARY.md](GLOSSARY.md)
-- รับ issue ต่อ: [ai-knowledge/README.md](ai-knowledge/README.md)
+- ตัดสินใจเรื่องแบรนด์ กลุ่มเป้าหมาย หรือข้อความหลัก: [strategy.md](.agents/skills/uxacademy/references/strategy.md)
+- งานอื่น เช่น Astro, analytics, SEO, สองภาษา, หน้า `/for/*` หรือรับ issue ต่อ: [ai-knowledge/index.md](ai-knowledge/index.md)
 
 ## กติกา
 
