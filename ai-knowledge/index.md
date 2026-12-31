@@ -14,7 +14,7 @@
 | แก้ GA4 แถบขอความยินยอม หรือปุ่มไป Workshop บนหน้าแรก | [analytics.md](analytics.md) |
 | แก้ title, description, ภาพแชร์ หรือ structured data และตรวจหลัง deploy | [seo.md](seo.md) |
 | แก้ข้อความสองภาษา หรือเพิ่มหน้าอังกฤษ | [i18n.md](i18n.md) |
-| แก้ธีมสว่าง มืด หรือปุ่มเลือกธีม | [theme.md](theme.md) |
+| แก้ธีมสว่าง มืด หรือตัวเลือกธีมใน footer | [theme.md](theme.md) |
 | ทำหน้า `/for/*` | [landing-page-lessons.md](landing-pages/landing-page-lessons.md) |
 | คิดโฆษณา | [ads-thinking.md](landing-pages/ads-thinking.md) |
 | เข้าใจคนแต่ละอาชีพ (เป็นสมมติฐาน) | [HRD](landing-pages/hrd-context.md) · [ขายและการตลาด](landing-pages/sales-marketing-context.md) · [จัดซื้อ](landing-pages/procurement-context.md) |

@@ -57,7 +57,6 @@ const canonical = new URL(path, Astro.site);
       <nav aria-label={t.menu}>
         {NAV.map(n => <a href={localHref(lang, n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined} data-placement={placement(n.href, 'nav')}>{n.label}{inThai(lang, n.href)}</a>)}
       </nav>
-      <ThemeSwitch />
     </div>
   </header>
   <main id="main"><slot /></main>
@@ -91,7 +90,10 @@ const canonical = new URL(path, Astro.site);
           <li><a href={hrefs.th} lang="th" hreflang="th" data-language="th" aria-current={lang === 'th' ? 'true' : undefined}>ไทย{lang === 'th' && <Check />}</a></li>
         </ul>
       </div>}
-      <p class="fine">© UX Academy{GA_ID && <> · <a href={localHref(lang, '/privacy/')}>{t.privacy}</a><button type="button" data-consent-open hidden>{t.cookies}</button></>}</p>
+      <div class="fine">
+        <p>© UX Academy{GA_ID && <> · <a href={localHref(lang, '/privacy/')}>{t.privacy}</a><button type="button" data-consent-open hidden>{t.cookies}</button></>}</p>
+        <ThemeSwitch />
+      </div>
     </div>
   </footer>
   {GA_ID && <Analytics />}

@@ -122,7 +122,7 @@ for (const [u, who, expected] of [
 const themeScript = p => readFileSync(p, 'utf8').split('</head>')[0].match(/<script data-theme-init[^>]*>([\s\S]*?)<\/script>/)?.[1];
 for (const p of pages) {
   const html = readFileSync(p, 'utf8'), isPublic = html.includes('class="site-head"');
-  assert.equal(Boolean(themeScript(p)) && html.includes('class="theme"'), isPublic, `${p}: ปุ่มเลือกธีมกับสคริปต์ใน head ต้องมีเฉพาะหน้าสาธารณะ`);
+  assert.equal(Boolean(themeScript(p)) && html.includes('class="theme"'), isPublic, `${p}: ตัวเลือกธีมกับสคริปต์ใน head ต้องมีเฉพาะหน้าสาธารณะ`);
   if (p.startsWith('dist/admin/')) assert(/<html[^>]* data-color-mode="light"/.test(html), `${p}: หน้า admin ต้องคงสว่าง`);
 }
 for (const [saved, expected] of [[null, undefined], ['light', 'light'], ['dark', 'dark'], ['อื่น ๆ', undefined], [new Error('ปิด storage'), undefined]]) {
