@@ -15,7 +15,7 @@ const choices = [
   {choices.map(({ title, reason, detail, hint, button, confirmed }) => (
       <figure>
         <figcaption class="note" tabindex="-1">{reason}</figcaption>
-        <div class="receipt ss-stage">
+        <div class="receipt light ss-stage">
           <div class="stage" aria-live="polite" aria-atomic="true">
             <button class="close" aria-label={t.close}><X aria-hidden="true"/></button>
             <div data-view="start">
@@ -145,9 +145,9 @@ const choices = [
   .ss-button{--ss-radius-sm:12px;--ss-surface:var(--navy);--ss-text-strong:white;--ss-button-height:50px;font:600 17px var(--body);margin-top:auto;width:100%;width:round(down,100%,2px);cursor:pointer;border:none}
   .ss-button:hover{background:#114b69}
   .ss-button:active{transform:scale(.98)}
-  :is(.vote,.show-answer,.replay){cursor:pointer;color:var(--navy);font:600 18px/1.5 var(--body);border:0;background:transparent;min-height:46px}
-  button.vote{border:2px solid var(--navy);border-radius:40px;width:min(100%,240px)}
-  .vote:hover{background:var(--navy);color:white}
+  :is(.vote,.show-answer,.replay){cursor:pointer;color:var(--text);font:600 18px/1.5 var(--body);border:0;background:transparent;min-height:46px}
+  button.vote{border:2px solid var(--text);border-radius:40px;width:min(100%,240px)}
+  .vote:hover{background:var(--action);color:var(--on-action)}
   .chosen{font-weight:600}
   .show-answer,.replay{margin-top:12px;text-decoration:underline;text-underline-offset:5px}
   .replay svg{display:inline-block;vertical-align:middle}

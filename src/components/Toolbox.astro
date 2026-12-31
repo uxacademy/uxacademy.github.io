@@ -18,7 +18,7 @@ const tools = [
     {tools.map(([slug, name],i) => (
       <details name="tools" open={i===0}>
         <summary>{t.items[slug][0]}<small lang="en">{name}</small></summary>
-        <div class="answer"><LessonArt name={slug}/><p>{t.items[slug][1]}</p></div>
+        <div class="answer"><div class="on-paper"><LessonArt name={slug}/></div><p>{t.items[slug][1]}</p></div>
       </details>
     ))}
   </div>
@@ -37,7 +37,7 @@ const tools = [
   summary:hover{background:var(--surface-raised)}
   small{display:block;font-size:var(--text-small);font-weight:400}
   .answer{position:absolute;top:0;right:0;width:50%}
-  .answer p{max-width:28em;margin:14px auto 0}
+  .answer p{max-width:28em;margin:calc(14px + var(--sheet-gap,0px)) auto 0}
   @media(max-width:820px){
     details{width:100%}
     .answer{position:static;width:100%;max-width:520px;margin:10px auto 28px}

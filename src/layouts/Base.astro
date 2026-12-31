@@ -50,7 +50,7 @@ const canonical = new URL(path, Astro.site);
   {hrefs && <LangBar page={lang} hrefs={hrefs} />}
   <header class="site-head">
     <div class="wrap">
-      <a class="logo" href={localHref(lang, '/')} aria-label={t.home}><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
+      <a class="logo" href={localHref(lang, '/')} aria-label={t.home}><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"><img src="/brand/logos/light.svg" alt="UX Academy" width="174" height="50" loading="lazy"></a>
       <nav aria-label={t.menu}>
         {NAV.map(n => <a href={localHref(lang, n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined} data-placement={placement(n.href, 'nav')}>{n.label}{inThai(lang, n.href)}</a>)}
       </nav>

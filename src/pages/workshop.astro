@@ -61,8 +61,8 @@ const workshops = workshopsIn(lang);
   .cards .coral{--tint:var(--coral-t)}
   .cards .sky{--tint:var(--sky-t)}
   .cover{container-type:inline-size;position:relative;align-self:start;color:var(--ink)}
-  /* รูปปกมีขอบว่าง 28.5/640 รอบเส้นกรอบ ขยายรูปให้เส้นกรอบชนขอบคอลัมน์พอดี */
-  .cover img{width:109.78%;max-width:none;margin:-4.89%}
+  /* รูปปกมีขอบว่าง 28.5/640 รอบเส้นกรอบ ขยายรูปให้เส้นกรอบชนขอบคอลัมน์พอดี แล้วตัดกระดาษนอกกรอบทิ้ง ไม่งั้นเห็นเป็นแผ่นขาวในธีมมืด */
+  .cover img{width:109.78%;max-width:none;margin:-4.89%;clip-path:inset(2.87% 3.59% round 3.28%/2.62%)}
   .cover div{position:absolute;inset:72.6% 5.4% auto}
   .cover h2{font:700 6.59cqi/1.1 var(--title);letter-spacing:-.025em;text-transform:uppercase}
   .coral .cover h2{font-size:5.65cqi}
