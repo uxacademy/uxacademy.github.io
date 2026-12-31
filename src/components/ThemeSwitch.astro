@@ -1,0 +1,66 @@
+---
+import { Monitor, Moon, Sun } from '@lucide/astro';
+import { langOf } from '../i18n';
+import common from '../i18n/common';
+// ปุ่มเลือกธีม ค่าที่บันทึกไว้ถูกอ่านก่อนวาดหน้าด้วยสคริปต์ใน <head> ของ Base.astro
+const t = common[langOf(Astro.currentLocale)].theme;
+const modes = [['system', Monitor], ['light', Sun], ['dark', Moon]] as const;
+---
+<div class="theme">
+  <button type="button" popovertarget="theme-menu">
+    {modes.map(([mode, Icon]) => <span data-mode={mode}><Icon /><span class="name">{t.label}: {t[mode]}</span></span>)}
+  </button>
+  <fieldset id="theme-menu" popover>
+    <legend class="name">{t.label}</legend>
+    {modes.map(([mode, Icon]) => <label><input type="radio" name="theme" value={mode} autocomplete="off"><Icon />{t[mode]}</label>)}
+  </fieldset>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const menu = document.getElementById('theme-menu')!;
+  const apply = (mode?: string | null) => {
+    if (mode === 'light' || mode === 'dark') root.dataset.colorMode = mode;
+    else delete root.dataset.colorMode;
+    for (const radio of menu.querySelectorAll('input')) radio.checked = radio.value === (root.dataset.colorMode ?? 'system');
+  };
+  apply(root.dataset.colorMode);
+  menu.addEventListener('change', e => {
+    const mode = (e.target as HTMLInputElement).value;
+    apply(mode);
+    try {
+      if (mode === 'system') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', mode);
+    } catch { /* บันทึกไม่ได้ก็ยังเปลี่ยนในหน้านี้ */ }
+  });
+  // เลือกด้วยเมาส์หรือนิ้วแล้วปิดเมนู ลูกศรบนคีย์บอร์ดก็ส่ง click แต่ detail เป็น 0
+  menu.addEventListener('click', e => { if (e.detail && (e.target as Element).closest('label')) menu.hidePopover(); });
+  menu.addEventListener('keydown', e => { if (e.key === 'Enter') menu.hidePopover(); });
+  // เปลี่ยนจากแท็บอื่น หรือกดย้อนกลับมาหน้าที่เบราว์เซอร์เก็บไว้ทั้งหน้า
+  addEventListener('storage', e => { if (e.key === 'theme' || e.key === null) apply(e.newValue); });
+  addEventListener('pageshow', e => { if (e.persisted) try { apply(localStorage.getItem('theme')); } catch { /* ใช้ค่าเดิมของหน้านี้ */ } });
+</script>
+
+<style>
+  .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  button{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;border-radius:var(--radius-pill);color:inherit;cursor:pointer}
+  button:hover{background:var(--surface-quiet)}
+  button :global(svg.lucide){display:block;width:24px;height:24px}
+  /* แสดงไอคอนและชื่อตามค่าที่เลือกด้วย CSS จึงถูกตั้งแต่ก่อนสคริปต์ทำงาน */
+  [data-mode]{display:none}
+  :global(html:not([data-color-mode])) [data-mode=system],
+  :global(html[data-color-mode=light]) [data-mode=light],
+  :global(html[data-color-mode=dark]) [data-mode=dark]{display:block}
+  fieldset{min-width:176px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface-raised);color:var(--text);box-shadow:0 8px 24px color-mix(in srgb,var(--navy) 25%,transparent)}
+  label{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:var(--radius-s);font-size:var(--text-small);cursor:pointer}
+  label:hover{background:var(--surface-quiet)}
+  label:has(:checked){font-weight:700}
+  label:has(:focus-visible){outline:3px solid var(--text);outline-offset:-3px}
+  input{margin:0;width:18px;height:18px;accent-color:var(--action);outline:none}
+  /* เบราว์เซอร์ที่ยังไม่มี anchor positioning ใช้ตำแหน่งขวาบนใต้ header แทน */
+  fieldset{inset:72px max(5%,calc(50% - 620px)) auto auto;margin:0}
+  @supports (position-area:block-end span-inline-start){
+    fieldset{inset:auto;margin-top:4px;position-area:block-end span-inline-start;position-try-fallbacks:flip-block}
+  }
+  @media(scripting:none){.theme{display:none}}
+</style>

@@ -118,6 +118,21 @@ for (const [u, who, expected] of [
   ['/contact/', { saved: 'en', referrer: 'https://uxacademy.in.th/en/contact/' }, 'อ่านต่อ'],
   ['/contact/', { saved: 'en', referrer: 'https://uxacademy.in.th/blog/' }, '/en/contact/?a=1#team'],
 ]) assert.equal(visit(u, who), expected, `${u} ${JSON.stringify(who)}: เลือกภาษาไม่ตรงกับ issue 4`);
+// ธีม (issue 6): หน้าสาธารณะเลือกธีมได้และตามเครื่องเมื่อยังไม่เลือก หน้าภายในกับแม่แบบแบรนด์คงสว่าง
+const themeScript = p => readFileSync(p, 'utf8').split('</head>')[0].match(/<script data-theme-init[^>]*>([\s\S]*?)<\/script>/)?.[1];
+for (const p of pages) {
+  const html = readFileSync(p, 'utf8'), isPublic = html.includes('class="site-head"');
+  assert.equal(Boolean(themeScript(p)) && html.includes('class="theme"'), isPublic, `${p}: ปุ่มเลือกธีมกับสคริปต์ใน head ต้องมีเฉพาะหน้าสาธารณะ`);
+  if (p.startsWith('dist/admin/')) assert(/<html[^>]* data-color-mode="light"/.test(html), `${p}: หน้า admin ต้องคงสว่าง`);
+}
+for (const [saved, expected] of [[null, undefined], ['light', 'light'], ['dark', 'dark'], ['อื่น ๆ', undefined], [new Error('ปิด storage'), undefined]]) {
+  const dataset = {};
+  runInNewContext(themeScript('dist/index.html'), {
+    document: { documentElement: { dataset } },
+    localStorage: { getItem: k => { if (saved instanceof Error) throw saved; return k === 'theme' ? saved : null; } },
+  });
+  assert.equal(dataset.colorMode, expected, `ธีมที่บันทึกไว้ ${saved}: ตั้งค่าตอนโหลดไม่ถูก`);
+}
 for (const w of ['Coming soon', 'No dates yet', 'Taught in Thai']) for (const p of ['dist/en/index.html', 'dist/en/workshop/index.html']) assert(new RegExp(w, 'i').test(readFileSync(p, 'utf8')), `${p}: ต้องบอกว่า ${w}`);
 // type ตรวจ key ที่ขาดแล้ว แต่ไม่เห็นรายการที่สั้นกว่า จึงเทียบรูปร่างของข้อความด้วย
 const shape = v => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
@@ -184,6 +199,11 @@ const notYet = [
   'src/components/admin/Gate.astro',
   'src/pages/admin/brand/[...page].astro',
 ];
+// เปิดธีมมืดแล้ว หน้าสาธารณะที่ใช้สีนอกระบบจะอ่านไม่ออก
+assert(/^ *color-scheme:light dark;/m.test(root), 'global.css: ค่าเริ่มต้นต้องตามเครื่อง');
+assert.deepEqual(notYet.filter(p => !p.includes('/admin/')), [], 'เปิดธีมมืดแล้ว notYet ต้องไม่มีหน้าสาธารณะ');
+const darkOnly = [...css.matchAll(/:root(?:\[data-color-mode=dark\]|:not\(\[data-color-mode=light\]\))\{([^}]*)\}/g)].map(m => [...m[1].matchAll(/--[^;]+;/g)].join('\n'));
+assert(darkOnly.length === 2 && darkOnly[0] && darkOnly[0] === darkOnly[1], 'global.css: ค่าของธีมมืดที่ไม่ใช่สีต้องเหมือนกันทั้งตอนเลือกเองและตามเครื่อง');
 const raw = s => {
   const code = s.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   const color = (code.match(/(?<!&|href=["'`])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?!-)|\b(?:rgba?|hsla?|oklch)\([^)]*\)|(?:color|background|fill|stroke)(?::|=")\s*(?:white|black)\b/gi) ?? []);

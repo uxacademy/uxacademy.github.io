@@ -24,7 +24,7 @@ const tones = ['quiet', 'coral', 'mint', 'sky', 'honey'];
 
   <section>
     <h2>สีตามหน้าที่</h2>
-    <p>ชุดมืดเป็นค่าร่าง เว็บจริงยังใช้ชุดสว่างอย่างเดียว</p>
+    <p>หน้าสาธารณะใช้ชุดตามเครื่อง หรือตามที่ผู้เข้าชมเลือก หน้า admin คงสว่าง</p>
     <div class="modes">
       {(['light', 'dark'] as const).map(mode => <div class="sheet" style={`color-scheme:${mode}`}>
         <b>{mode === 'light' ? 'สว่าง' : 'มืด'}</b>
