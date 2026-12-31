@@ -10,10 +10,9 @@ export const CONTROLLER = {
     name: 'บริษัท ยูเอ็กซ์เอ จำกัด',
     address: '8/66 หมู่ 6 ถนนศาลาธรรมสพน์ แขวงศาลาธรรมสพน์ เขตทวีวัฒนา กรุงเทพมหานคร 10170',
   },
-  // ยังต้องเทียบตัวสะกดกับเอกสารจดทะเบียนก่อนเผยแพร่ (issue 4)
   en: {
     name: 'UXA Co., Ltd.',
-    address: '8/66 Moo 6, Sala Thammasop Road, Sala Thammasop, Thawi Watthana, Bangkok 10170',
+    address: '8/66 Moo 6, Salathammasop, Taveewattana, Bangkok 10170',
   },
 };
 

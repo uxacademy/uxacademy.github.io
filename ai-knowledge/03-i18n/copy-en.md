@@ -2,17 +2,17 @@
 
 [กลับคู่มือ i18n](README.md) · [GitHub #4](https://github.com/uxacademy/uxacademy.github.io/issues/4)
 
-**สถานะ: ขึ้นเว็บจริงแล้ว ยังรอเจ้าของเว็บอนุมัติ** แปลตามความหมายด้วยเสียง Curious Mentor ไม่แปลคำต่อคำ ไฟล์นี้ใช้อ่านเทียบเท่านั้น แก้ข้อความจริงที่ `src/i18n/` เครื่องหมาย ➕ คือข้อความที่หน้าไทยไม่มี
+**สถานะ: ขึ้นเว็บจริงแล้ว เจ้าของเว็บอนุมัติแล้ว 31 ธันวาคม 2026** แปลตามความหมายด้วยเสียง Curious Mentor ไม่แปลคำต่อคำ ไฟล์นี้ใช้อ่านเทียบเท่านั้น แก้ข้อความจริงที่ `src/i18n/` เครื่องหมาย ➕ คือข้อความที่หน้าไทยไม่มี
 
 ข้อความที่เป็นอังกฤษอยู่แล้วบนหน้าไทยใช้เหมือนเดิม เช่น หัวเรื่องใหญ่ ชื่อและ tagline ของเวิร์กช็อป ชื่อเครื่องมือ และชื่อสายงาน
 
 ## อนุมัติทีละส่วน
 
-- [ ] ส่วนกลาง
-- [ ] Home รวมเกมและภาพ
-- [ ] Workshop
-- [ ] Contact
-- [ ] Privacy และแถบคุกกี้ (ผู้รับผิดชอบ PDPA ตรวจด้วย)
+- [x] ส่วนกลาง
+- [x] Home รวมเกมและภาพ
+- [x] Workshop
+- [x] Contact
+- [x] Privacy และแถบคุกกี้ (ผู้รับผิดชอบ PDPA ตรวจด้วย)
 
 ## ส่วนกลาง
 
@@ -364,7 +364,7 @@
 | เราอยากรู้ว่าหน้าไหนช่วยให้คนเลือกเวิร์กช็อปได้ จึงขอนับการเข้าชมด้วย Google Analytics ถ้าคุณไม่ยอมรับ เราจะไม่โหลดเครื่องมือนี้ และคุณยังใช้เว็บได้ครบทุกอย่าง | We’d like to know which pages help people choose a workshop, so we ask to count visits with Google Analytics. If you decline, we won’t load it, and everything on the site will still work. |
 | ใครดูแลข้อมูล | Who is responsible for your data |
 | … เป็นผู้ควบคุมข้อมูลส่วนบุคคลของเว็บนี้ ติดต่อได้ที่ … | UXA Co., Ltd. is the data controller for this website. Contact us at admin@uxacademy.in.th |
-| ที่อยู่ตามหน้าไทย | 8/66 Moo 6, Sala Thammasop Road, Sala Thammasop, Thawi Watthana, Bangkok 10170 |
+| ที่อยู่ตามหน้าไทย | 8/66 Moo 6, Salathammasop, Taveewattana, Bangkok 10170 |
 | ถ้าคุณยอมรับ เราเก็บอะไร | What we collect if you accept |
 | หน้าที่เปิด รวมข้อความต่อท้ายที่อยู่เว็บ และหน้าที่คุณมาจากก่อนหน้า | The pages you open, including anything added to the end of the web address, and the page you came from |
 | จุดที่กดบนหน้าแรกเพื่อไปดูเวิร์กช็อป | Which link on the home page you used to reach the workshops |
