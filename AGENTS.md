@@ -4,7 +4,7 @@
 
 ## อ่านก่อนทำ
 
-- แก้หรือเพิ่มหน้าเว็บ: [DESIGN.md](DESIGN.md) แล้วดูตัวอย่างจริงจาก `src/pages/index.astro` และ `src/pages/workshop.astro`
+- เพิ่ม แก้ หรือลบหน้าเว็บ: ขั้นตอนใน [README.md](README.md#เพิ่ม-แก้-หรือลบหน้า) และแบบหน้าใน [DESIGN.md](DESIGN.md#แบบหน้า) แล้วดูตัวอย่างจริงจาก `src/pages/privacy.astro` (หน้าเรียบง่าย) และ `src/pages/workshop.astro` (หน้าที่มีข้อมูล)
 - เขียนข้อความ: [voice.md](.agents/skills/uxacademy/references/voice.md)
 - ใช้โลโก้ ตัวละคร หรือวาดภาพ: [visual.md](.agents/skills/uxacademy/references/visual.md)
 - ใช้คำว่าเวิร์กช็อป รอบเรียน หรือการจอง: [GLOSSARY.md](GLOSSARY.md)
