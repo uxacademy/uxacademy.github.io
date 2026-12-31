@@ -165,7 +165,7 @@ p{margin:0}
 .button{display:inline-flex;align-items:center;gap:8px;background:var(--action);color:var(--on-action);text-decoration:none;font-weight:600;border-radius:var(--radius-pill);padding:12px 24px;min-height:48px}
 .button:hover{background:var(--action-hover)}
 .button.secondary{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px currentColor}
-.button.secondary:hover{background:var(--sky-t)}
+.button.secondary:hover{background:var(--sky-t);box-shadow:inset 0 0 0 3px currentColor}
 .text-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:44px}
 .page-head{padding:clamp(44px,7vw,96px) 0 clamp(24px,4vw,48px)}
 .band{padding:var(--space-xl) 0}

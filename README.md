@@ -24,6 +24,7 @@ npm run preview  # เปิด dist/ ดูเหมือนเว็บจร
 | ข้อความสองภาษาของ Home, Workshop, Contact, Privacy เมนู footer และแถบคุกกี้ | `src/i18n/*.ts` คำแปลในภาพบทเรียนอยู่ที่ `src/i18n/art.ts` วิธีเพิ่มหน้าอยู่ใน `ai-knowledge/i18n.md` |
 | LINE อีเมล เมนู ลิงก์ Medium | `src/data/site.ts` |
 | รหัส GA4 แถบขอความยินยอม และหน้าความเป็นส่วนตัว | `src/data/site.ts`, `src/components/Analytics.astro`, `src/i18n/privacy.ts` รายละเอียดอยู่ใน `ai-knowledge/analytics.md` |
+| ธีมสว่าง มืด และปุ่มเลือกธีม | `src/styles/global.css`, `src/components/ThemeSwitch.astro` รายละเอียดอยู่ใน `ai-knowledge/theme.md` |
 | ปุ่มติดต่อและข้อความตัวอย่าง | `src/components/Inquiry.astro`, `src/pages/contact.astro`, `src/pages/workshop.astro` |
 | ภาพเปิดเรื่องและภาพบทเรียน 10 ภาพ | `public/brand/lesson/` และ `src/components/LessonArt.astro` |
 | หน้าจอจองบัตรและเฉลย | `src/components/booking/Booking.astro` |

@@ -259,7 +259,8 @@ const website = { '@type': 'WebSite', '@id': `${site}#website`, name: 'UX Academ
   .map li{margin-top:16px;line-height:1.45}
   .map li span{display:block;font-size:var(--text-small)}
   .key{font-size:var(--text-small)}
-  .on{background:linear-gradient(transparent 45%,var(--coral-t) 45% 90%,transparent 90%)}
+  /* ธีมมืด --coral-t กลืนกับพื้น จึงขีดเส้นใต้เพิ่ม ไม่งั้นไม่รู้ว่าคำไหนถูกไฮไลต์ */
+  .on{background:linear-gradient(transparent 90%,light-dark(transparent,var(--coral)) 90%),linear-gradient(transparent 45%,var(--coral-t) 45% 90%,transparent 90%)}
   .legend{font-size:var(--text-small);max-width:62em}
   @media(max-width:960px){.map{grid-template-columns:1fr 1fr}}
   @media(max-width:760px){

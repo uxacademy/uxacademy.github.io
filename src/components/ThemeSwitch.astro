@@ -51,7 +51,7 @@ const modes = [['system', Monitor], ['light', Sun], ['dark', Moon]] as const;
   :global(html:not([data-color-mode])) [data-mode=system],
   :global(html[data-color-mode=light]) [data-mode=light],
   :global(html[data-color-mode=dark]) [data-mode=dark]{display:block}
-  fieldset{min-width:176px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface-raised);color:var(--text);box-shadow:0 8px 24px color-mix(in srgb,var(--navy) 25%,transparent)}
+  fieldset{min-width:176px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface-raised);color:var(--text)}
   label{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:var(--radius-s);font-size:var(--text-small);cursor:pointer}
   label:hover{background:var(--surface-quiet)}
   label:has(:checked){font-weight:700}
