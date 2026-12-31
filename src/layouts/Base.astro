@@ -1,7 +1,8 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, Check, Languages } from '@lucide/astro';
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
+import LangBar from '../components/LangBar.astro';
 import { hasEnglish, inThai, langOf, localHref } from '../i18n';
 import common from '../i18n/common';
 import { NAV, FOR, GA_ID, EMAIL, LINE_ID, LINE_URL, MEDIUM } from '../data/site';
@@ -12,7 +13,7 @@ const t = common[lang];
 const path = Astro.url.pathname;
 const thaiPath = lang === 'en' ? path.slice(3) : path; // หน้าเดียวกันสองภาษาต่างกันแค่ /en
 const isCurrent = (href: string) => (href === '/' ? thaiPath === '/' : thaiPath.startsWith(href));
-const other = hasEnglish(thaiPath) && (lang === 'en' ? { lang: 'th', href: thaiPath, label: 'ไทย' } : { lang: 'en', href: `/en${path}`, label: 'English' });
+const hrefs = hasEnglish(thaiPath) && { th: thaiPath, en: localHref('en', thaiPath) };
 const glyphs = lang === 'en' ? 'latin' : 'thai';
 // จุดกดไป Workshop วัดเฉพาะหน้าแรก (issue 3)
 const placement = (href: string, name: string) => (thaiPath === '/' && href === '/workshop/' ? name : undefined);
@@ -46,13 +47,13 @@ const canonical = new URL(path, Astro.site);
 <body>
   <a class="skip" href="#main">{t.skip}</a>
   {bare ? <slot /> : <>
+  {hrefs && <LangBar page={lang} hrefs={hrefs} />}
   <header class="site-head">
     <div class="wrap">
       <a class="logo" href={localHref(lang, '/')} aria-label={t.home}><img src="/brand/logos/wordmark.svg" alt="UX Academy" width="174" height="50"></a>
       <nav aria-label={t.menu}>
         {NAV.map(n => <a href={localHref(lang, n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined} data-placement={placement(n.href, 'nav')}>{n.label}{inThai(lang, n.href)}</a>)}
       </nav>
-      {other && <a class="lang" href={other.href} lang={other.lang} hreflang={other.lang}>{other.label}</a>}
     </div>
   </header>
   <main id="main"><slot /></main>
@@ -79,6 +80,13 @@ const canonical = new URL(path, Astro.site);
           <li><a href="/brand/">{t.brand}{inThai(lang, '/brand/')}</a></li>
         </ul>
       </div>
+      {hrefs && <div class="langs">
+        <b><Languages /> <span lang="th">ภาษา</span> / <span lang="en">Language</span></b>
+        <ul>
+          <li><a href={hrefs.en} lang="en" hreflang="en" data-language="en" aria-current={lang === 'en' ? 'true' : undefined}>English{lang === 'en' && <Check />}</a></li>
+          <li><a href={hrefs.th} lang="th" hreflang="th" data-language="th" aria-current={lang === 'th' ? 'true' : undefined}>ไทย{lang === 'th' && <Check />}</a></li>
+        </ul>
+      </div>}
       <p class="fine">© UX Academy{GA_ID && <> · <a href={localHref(lang, '/privacy/')}>{t.privacy}</a><button type="button" data-consent-open hidden>{t.cookies}</button></>}</p>
     </div>
   </footer>
@@ -86,8 +94,8 @@ const canonical = new URL(path, Astro.site);
   </>}
   <script>
     // สลับภาษาแล้วยังอยู่ที่ # เดิม
-    const link = document.querySelector<HTMLAnchorElement>('.lang');
-    const keepHash = () => { if (link) link.hash = location.hash; };
+    const links = document.querySelectorAll<HTMLAnchorElement>('a[data-language]');
+    const keepHash = () => { for (const a of links) a.hash = location.hash; };
     keepHash();
     addEventListener('hashchange', keepHash);
   </script>

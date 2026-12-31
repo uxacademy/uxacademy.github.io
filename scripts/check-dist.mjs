@@ -1,6 +1,7 @@
 // ตรวจหลัง build: URL ที่ต้องคงไว้มีครบ และลิงก์ภายในทุกหน้าไม่เสีย (รัน: npm test)
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import { lint } from '@google/design.md/linter';
 import { GA_ID } from '../src/data/site.ts';
@@ -73,20 +74,50 @@ const ids = html => [...html.replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/\sid=
 for (const u of bilingual) {
   const th = readFileSync(file(u), 'utf8'), en = readFileSync(file(`/en${u}`), 'utf8');
   assert(th.includes('<html lang="th">') && en.includes('<html lang="en">') && en.includes('content="en_US"'), `/en${u}: lang หรือ og:locale ไม่ถูกต้อง`);
-  // ปุ่มสลับภาษาเป็นข้อความเดียวที่ใช้คนละภาษากับหน้า
-  const toThai = `<a class="lang" href="${u}" lang="th" hreflang="th">ไทย</a>`;
-  assert(th.includes(`<a class="lang" href="/en${u}" lang="en" hreflang="en">English</a>`) && en.includes(toThai), `${u}: ปุ่มสลับภาษาไม่ชี้หน้าคู่กัน`);
-  const left = en.replace(toThai, '').replace(/href="mailto:[^"]*"/g, decodeURIComponent).match(/.{0,30}[ก-๙]+/g);
+  // แถบถามภาษาและลิงก์ใน footer เป็นส่วนเดียวที่ใช้สองภาษาพร้อมกัน
+  for (const [lang, html] of [['th', th], ['en', en]]) {
+    const links = [...html.matchAll(/<a\b[^>]*data-language="[^>]*>/g)].map(([a]) => ['hreflang', 'data-language', 'href'].map(k => a.match(new RegExp(`\\s${k}="([^"]*)"`))?.[1]).join(' '));
+    assert.deepEqual(links.sort(), [`en en /en${u}`, `en en /en${u}`, `th th ${u}`, `th th ${u}`], `${u} (${lang}): ลิงก์ภาษาในแถบและ footer ไม่ชี้หน้าคู่กัน`);
+  }
+  const enOnly = en.replace(/<section class="ask-lang"[\s\S]*?<\/section>|<div class="langs"[\s\S]*?<\/div>/g, '');
+  const left = enOnly.replace(/href="mailto:[^"]*"/g, decodeURIComponent).match(/.{0,30}[ก-๙]+/g);
   assert.equal(left, null, `/en${u}: ยังมีข้อความไทย ${left}`);
   assert.deepEqual(ids(en), ids(th), `${u}: id ต้องตรงกัน ไม่งั้นสลับภาษาแล้ว # หลุด`);
-  for (const [, href, text] of en.replace(toThai, '').matchAll(/<a\b[^>]*?href="(\/(?!en\/)[^"]*|https:\/\/medium[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) assert(/Thai/.test(text), `/en${u}: ลิงก์ ${href} ต้องบอกว่าเป็นหน้าไทย`);
+  for (const [, href, text] of enOnly.matchAll(/<a\b[^>]*?href="(\/(?!en\/)[^"]*|https:\/\/medium[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) assert(/Thai/.test(text), `/en${u}: ลิงก์ ${href} ต้องบอกว่าเป็นหน้าไทย`);
   for (const x of [u, `/en${u}`]) {
     const entry = sitemap.split('<url>').find(e => e.includes(`<loc>https://uxacademy.in.th${x}</loc>`)) ?? '';
     for (const [lang, href] of [['th', u], ['en', `/en${u}`]]) assert(entry.includes(`hreflang="${lang}" href="https://uxacademy.in.th${href}"`), `sitemap: ${x} ไม่มี hreflang ${lang}`);
   }
 }
 assert.equal(sitemap.match(/hreflang=/g).length, bilingual.length * 4, 'sitemap: hreflang ใส่เฉพาะหน้าที่มีสองภาษา');
-for (const p of pages.filter(p => !bilingual.some(u => [file(u), file(`/en${u}`)].includes(p)))) assert(!readFileSync(p, 'utf8').includes('class="lang"'), `${p}: ไม่มีคำแปล ต้องไม่มีปุ่มสลับภาษา`);
+for (const p of pages.filter(p => !bilingual.some(u => [file(u), file(`/en${u}`)].includes(p)))) assert(!readFileSync(p, 'utf8').includes('data-language='), `${p}: ไม่มีคำแปล ต้องไม่ถามหรือให้สลับภาษา`);
+// รันสคริปต์เลือกภาษาจากหน้าที่ build แล้วกับผู้เข้าชมแต่ละแบบ
+const visit = (u, { languages = ['en-US'], timeZone = 'Europe/London', saved = null, referrer = '' } = {}) => {
+  const code = readFileSync(file(u), 'utf8').match(/<script data-lang-choice[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  assert(code, `${u}: ไม่มีสคริปต์เลือกภาษา`);
+  const root = { dataset: {}, hidden: false };
+  let to = null;
+  runInNewContext(code, {
+    navigator: { languages }, addEventListener() {}, localStorage: { getItem: () => saved },
+    Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone }) }) },
+    document: { documentElement: root, referrer },
+    location: { origin: 'https://uxacademy.in.th', search: '?a=1', hash: '#team', replace: x => { to = x; } },
+  });
+  assert.equal(root.hidden, to !== null, `${u}: ต้องซ่อนหน้าเมื่อกำลังพาไปอีกภาษาเท่านั้น`);
+  return to ?? root.dataset.askLang ?? 'อ่านต่อ';
+};
+const thai = { languages: ['en-US', 'th-TH'] }, inThailand = { timeZone: 'Asia/Bangkok' };
+for (const [u, who, expected] of [
+  ['/contact/', thai, 'อ่านต่อ'], ['/en/contact/', thai, 'th'],
+  ['/contact/', inThailand, 'th'], ['/en/contact/', inThailand, 'th'],
+  ['/contact/', {}, 'en'], ['/en/contact/', {}, 'อ่านต่อ'],
+  ['/contact/', { saved: 'en' }, '/en/contact/?a=1#team'], ['/en/contact/', { saved: 'th' }, '/contact/?a=1#team'],
+  ['/contact/', { saved: 'th' }, 'อ่านต่อ'], ['/en/contact/', { ...thai, saved: 'en' }, 'อ่านต่อ'],
+  ['/contact/', { saved: 'dismissed' }, 'อ่านต่อ'], ['/en/contact/', { ...thai, saved: 'dismissed' }, 'อ่านต่อ'],
+  // กดลิงก์ไปอีกภาษาจากหน้าคู่กัน เช่น "Thai version" ใน /en/privacy/ ต้องไม่ถูกพากลับ
+  ['/contact/', { saved: 'en', referrer: 'https://uxacademy.in.th/en/contact/' }, 'อ่านต่อ'],
+  ['/contact/', { saved: 'en', referrer: 'https://uxacademy.in.th/blog/' }, '/en/contact/?a=1#team'],
+]) assert.equal(visit(u, who), expected, `${u} ${JSON.stringify(who)}: เลือกภาษาไม่ตรงกับ issue 4`);
 for (const w of ['Coming soon', 'No dates yet', 'Taught in Thai']) for (const p of ['dist/en/index.html', 'dist/en/workshop/index.html']) assert(new RegExp(w, 'i').test(readFileSync(p, 'utf8')), `${p}: ต้องบอกว่า ${w}`);
 // type ตรวจ key ที่ขาดแล้ว แต่ไม่เห็นรายการที่สั้นกว่า จึงเทียบรูปร่างของข้อความด้วย
 const shape = v => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);

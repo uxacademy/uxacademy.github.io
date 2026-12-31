@@ -1,0 +1,68 @@
+---
+import { X } from '@lucide/astro';
+// แถบถามภาษาและการจำภาษา ข้อตกลงทั้งหมดอยู่ใน issue 4
+interface Props { page: string; hrefs: { th: string; en: string } }
+const { page, hrefs } = Astro.props;
+const other = page === 'th' ? 'en' : 'th';
+---
+<section class="ask-lang" aria-label="ภาษา / Language" data-nosnippet>
+  <div class="wrap">
+    <p><span lang="th">อยากอ่านเว็บนี้เป็นภาษาอะไร</span><span lang="en">Which language would you like to read in?</span></p>
+    <div class="choices">
+      <a class="button" href={hrefs.th} lang="th" hreflang="th" data-language="th">ไทย</a>
+      <a class="button" href={hrefs.en} lang="en" hreflang="en" data-language="en">English</a>
+    </div>
+    <button type="button" class="close" data-language="dismissed" aria-label="ปิด / Close"><X /></button>
+  </div>
+</section>
+
+{/* ต้องรันก่อนหน้าแสดง ไม่งั้นแถบดันเนื้อหาลง หรือเห็นภาษาเดิมแวบหนึ่งก่อนย้าย
+   คอมเมนต์ในสคริปต์นี้ถูกส่งไปกับหน้าเว็บ จึงอธิบายไว้ตรงนี้
+   - มาจากหน้าคู่กัน แปลว่าตั้งใจเปิดอีกภาษา จึงไม่พากลับ
+   - อยู่ไทยแต่เบราว์เซอร์ไม่มีภาษาไทย อาจเป็นคนต่างชาติ จึงถามแม้อยู่หน้าไทย
+   - language-answered บอกแถบคุกกี้ใน Analytics.astro ว่าขึ้นได้แล้ว */}
+<script data-lang-choice is:inline define:vars={{ page, other, otherHref: hrefs[other] }}>
+  const root = document.documentElement;
+  function choose() {
+    delete root.dataset.askLang;
+    const saved = localStorage.getItem('language');
+    if (saved === other) {
+      if (document.referrer.split(/[?#]/)[0] === location.origin + otherHref) return;
+      root.hidden = true;
+      location.replace(otherHref + location.search + location.hash);
+    } else if (!saved) {
+      const readsThai = navigator.languages.some(l => /^th\b/i.test(l));
+      const guess = readsThai || Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Bangkok' ? 'th' : 'en';
+      if (guess !== page || (page === 'th' && !readsThai)) root.dataset.askLang = guess;
+    }
+  }
+  choose();
+  addEventListener('pageshow', e => { if (e.persisted) choose(); });
+  addEventListener('click', e => {
+    const pick = e.target.closest('[data-language]')?.dataset.language;
+    if (!pick) return;
+    localStorage.setItem('language', pick);
+    if (pick === other) return;
+    e.preventDefault();
+    delete root.dataset.askLang;
+    dispatchEvent(new Event('language-answered'));
+  });
+</script>
+
+<style>
+  .ask-lang{display:none;background:var(--surface-quiet);padding:10px 0;font-size:var(--text-small);line-height:1.5}
+  :global(html[data-ask-lang]) .ask-lang{display:block}
+  .ask-lang .wrap{display:flex;align-items:center;gap:8px 16px}
+  .ask-lang p{margin-right:auto}
+  .ask-lang span{display:block}
+  .choices{display:flex;gap:8px}
+  .choices .button{font-size:var(--text-small);line-height:1.5;justify-content:center;min-height:44px;min-width:104px;padding:8px 20px}
+  :global(html[data-ask-lang=th]) .button[lang=en],:global(html[data-ask-lang=en]) .button[lang=th]{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px currentColor}
+  .close{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;background:none;border:0;color:inherit;cursor:pointer}
+  @media(max-width:640px){
+    .ask-lang .wrap{flex-wrap:wrap;gap:6px 8px}
+    .ask-lang p{width:100%}
+    .choices{flex:1}
+    .choices .button{flex:1}
+  }
+</style>

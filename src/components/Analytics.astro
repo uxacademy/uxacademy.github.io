@@ -49,7 +49,8 @@ const t = common[lang].consent;
   }
 
   function apply() {
-    banner.hidden = localStorage.getItem(KEY) !== null;
+    // ถามภาษาก่อน จะได้อ่านเรื่องความยินยอมในภาษาที่เลือก (issue 4)
+    banner.hidden = localStorage.getItem(KEY) !== null || 'askLang' in document.documentElement.dataset;
     if (granted()) start(); else stop();
   }
 
@@ -64,9 +65,11 @@ const t = common[lang].consent;
   }
 
   // npm run preview ก็เป็น production build จึงต้องดูโดเมนแทน import.meta.env.PROD
-  if (location.hostname === 'uxacademy.in.th') {
+  // หน้าที่ซ่อนอยู่กำลังพาไปอีกภาษา ต้องไม่นับ
+  if (location.hostname === 'uxacademy.in.th' && !document.documentElement.hidden) {
     let opener: HTMLElement | undefined;
     apply();
+    addEventListener('language-answered', apply);
     addEventListener('storage', apply); // เปลี่ยนใจในแท็บหนึ่ง แท็บอื่นต้องหยุดด้วย
     addEventListener('pageshow', e => { if (e.persisted) apply(); }); // กด Back กลับมาหน้าที่เบราว์เซอร์เก็บไว้ก่อนเปลี่ยนใจ
     addEventListener('click', track);

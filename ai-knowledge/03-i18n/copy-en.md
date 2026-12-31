@@ -21,7 +21,8 @@
 | ข้ามไปที่เนื้อหา | Skip to content |
 | UX Academy กลับหน้าแรก | UX Academy home |
 | เมนูหลัก | Main menu |
-| ➕ ปุ่มสลับภาษา | บนหน้าไทย: English · บนหน้าอังกฤษ: ไทย |
+| ➕ แถบถามภาษา ใช้ชุดเดียวกันทั้งสองหน้า | อยากอ่านเว็บนี้เป็นภาษาอะไร · Which language would you like to read in? · ปุ่ม ไทย, English และ ✕ |
+| ➕ ลิงก์ภาษาใน footer | ภาษา / Language · English · ไทย |
 | ➕ ป้ายหน้าที่ยังไม่แปล | (in Thai) |
 | ไปที่ | Explore |
 | สำหรับสายงาน | For your field (in Thai) |
@@ -378,4 +379,4 @@
 | กด “ตั้งค่าคุกกี้” ท้ายหน้าเว็บ แล้วเลือก “ไม่ยอมรับ” เราจะหยุดเก็บและลบคุกกี้ `_ga` ในเบราว์เซอร์นี้ ข้อมูลที่เก็บไปก่อนหน้านั้นไม่ได้ถูกลบไปด้วย | Select “Cookie settings” at the bottom of the page, then “Decline”. We’ll stop collecting data and delete the `_ga` cookies in this browser. Data collected before then isn’t deleted. |
 | คุณขอดู ขอสำเนา ขอแก้ไข ขอลบ หรือคัดค้านการใช้ข้อมูลของคุณได้ทางอีเมลด้านบน และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลได้ | You can ask to see, copy, correct or delete your data, or object to its use, by writing to the email address above. You can also complain to Thailand’s Personal Data Protection Committee (PDPC) office. |
 | สิ่งที่เกิดขึ้นแม้ไม่ยอมรับ | What happens even if you decline |
-| เราจำคำตอบของคุณไว้ในเบราว์เซอร์ จะได้ไม่ถามซ้ำ ส่วน GitHub Pages ที่ให้บริการเว็บนี้ บันทึก IP ของผู้เข้าชมเพื่อความปลอดภัย | We remember your answer in your browser so we don’t ask again. GitHub Pages, which hosts this site, logs visitors’ IP addresses for security. |
+| เราจำภาษาและคำตอบเรื่องคุกกี้ไว้ในเบราว์เซอร์ จะได้ไม่ถามซ้ำ ส่วน GitHub Pages ที่ให้บริการเว็บนี้ บันทึก IP ของผู้เข้าชมเพื่อความปลอดภัย | We remember your language and cookie choices in your browser so we don’t ask again. GitHub Pages, which hosts this site, logs visitors’ IP addresses for security. |

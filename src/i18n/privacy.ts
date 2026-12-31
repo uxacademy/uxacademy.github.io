@@ -22,7 +22,7 @@ const th = {
   withdraw: 'กด “ตั้งค่าคุกกี้” ท้ายหน้าเว็บ แล้วเลือก “ไม่ยอมรับ” เราจะหยุดเก็บและลบคุกกี้ <code>_ga</code> ในเบราว์เซอร์นี้ ข้อมูลที่เก็บไปก่อนหน้านั้นไม่ได้ถูกลบไปด้วย',
   rights: 'คุณขอดู ขอสำเนา ขอแก้ไข ขอลบ หรือคัดค้านการใช้ข้อมูลของคุณได้ทางอีเมลด้านบน และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลได้',
   anyway: 'สิ่งที่เกิดขึ้นแม้ไม่ยอมรับ',
-  hosting: 'เราจำคำตอบของคุณไว้ในเบราว์เซอร์ จะได้ไม่ถามซ้ำ ส่วน GitHub Pages ที่ให้บริการเว็บนี้ <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">บันทึก IP ของผู้เข้าชมเพื่อความปลอดภัย</a>',
+  hosting: 'เราจำภาษาและคำตอบเรื่องคุกกี้ไว้ในเบราว์เซอร์ จะได้ไม่ถามซ้ำ ส่วน GitHub Pages ที่ให้บริการเว็บนี้ <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">บันทึก IP ของผู้เข้าชมเพื่อความปลอดภัย</a>',
 };
 
 const en: typeof th = {
@@ -48,7 +48,7 @@ const en: typeof th = {
   withdraw: 'Select “Cookie settings” at the bottom of the page, then “Decline”. We’ll stop collecting data and delete the <code>_ga</code> cookies in this browser. Data collected before then isn’t deleted.',
   rights: 'You can ask to see, copy, correct or delete your data, or object to its use, by writing to the email address above. You can also complain to Thailand’s Personal Data Protection Committee (PDPC) office.',
   anyway: 'What happens even if you decline',
-  hosting: 'We remember your answer in your browser so we don’t ask again. GitHub Pages, which hosts this site, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">logs visitors’ IP addresses for security</a>.',
+  hosting: 'We remember your language and cookie choices in your browser so we don’t ask again. GitHub Pages, which hosts this site, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">logs visitors’ IP addresses for security</a>.',
 };
 
 export default { th, en };
