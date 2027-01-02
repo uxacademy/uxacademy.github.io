@@ -1,0 +1,10 @@
+---
+import Gate from '../../components/admin/Gate.astro';
+import guide from '../../content/guide/anyone-can-code.html?raw';
+---
+<Gate title="คู่มือ Anyone Can Code" immersive>
+  <link rel="stylesheet" href="/guides/anyone-can-code/style.css">
+  <div class="faq-guide" data-os="mac" data-agent="claude" set:html={guide}></div>
+  <noscript>กรุณาเปิด JavaScript เพื่อเลือกบทและคำแนะนำสำหรับเครื่องของคุณ</noscript>
+  <script is:inline defer src="/guides/anyone-can-code/app.js"></script>
+</Gate>

@@ -7,7 +7,7 @@ import { lint } from '@google/design.md/linter';
 import { GA_ID } from '../src/data/site.ts';
 
 const must = [
-  '/', '/workshop/', '/blog/', '/contact/', '/privacy/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/en/', '/en/workshop/', '/en/contact/', '/en/privacy/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME',
+  '/', '/workshop/', '/blog/', '/contact/', '/privacy/', '/brand/', '/for/hrd/', '/for/sales-marketing/', '/for/procurement/', '/en/', '/en/workshop/', '/en/contact/', '/en/privacy/', '/blog/page2/', '/feed.xml', '/sitemap-index.xml', '/CNAME', '/admin/anyone-can-code/',
   '/case-study/ui/2015/08/03/outlook-new-look/', '/event/2015/05/04/ux-talk-first-skeaker-arnon-homepirom/',
   '/study/2014/10/22/case-study-olx-and-kaidee/', '/study/2015/04/01/question-as-ux/',
   '/study/2015/11/02/why-everyone-should-learn-ux-2/', '/study/prototype/2015/10/03/three-pillars-of-agile-discovery/',
